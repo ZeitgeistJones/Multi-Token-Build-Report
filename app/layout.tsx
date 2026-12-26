@@ -7,10 +7,9 @@ import { ColorThemeProvider } from '@/components/ColorThemeProvider'
 import { NormieModeProvider, NORMIE_MODE_STORAGE_KEY } from '@/components/NormieModeProvider'
 import AppChrome from '@/components/AppChrome'
 import { COLOR_THEME_STORAGE_KEY, CUSTOM_THEME_STORAGE_KEY } from '@/lib/colorThemes'
-import { SITE_TITLE } from '@/lib/project'
+import { SITE_DESCRIPTION, SITE_TITLE } from '@/lib/project'
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://matrioshka-build-report.vercel.app'
-const SITE_DESCRIPTION = 'A plain English look at Matrioshka Brain and Murmuration, scored and sourced.'
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://multi-token-build-report.vercel.app'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

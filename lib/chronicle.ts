@@ -2,7 +2,7 @@ import { generateText, hasLlmApiKey } from '@/lib/llm'
 import { getRedis } from '@/lib/redis'
 
 const CHRONICLE_REPO = 'metavert-io/matrioshka-brain'
-const SUMMARY_KEY_PREFIX = 'matrioshka-build-report:chronicle-summary:'
+const SUMMARY_KEY_PREFIX = 'multi-token-build-report:chronicle-summary:'
 const GITHUB_TOKEN = process.env.GITHUB_TOKEN
 
 export interface ChronicleCommit {

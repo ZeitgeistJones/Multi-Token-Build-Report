@@ -9,7 +9,7 @@ import { getRedis } from '@/lib/redis'
 import type { HolderBenefit, HolderBenefitKind } from '@/lib/holderBenefits'
 
 const GITHUB_ORG = 'metavert-io'
-const SCAN_KEY = 'matrioshka-build-report:holder-benefits:repo-scan'
+const SCAN_KEY = 'multi-token-build-report:holder-benefits:repo-scan'
 const README_FILES = ['README.md', 'readme.md', 'Readme.md']
 const FETCH_CONCURRENCY = 10
 

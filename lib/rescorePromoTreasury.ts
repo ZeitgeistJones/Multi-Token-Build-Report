@@ -28,7 +28,7 @@ const BASE_HTTP_RPCS = [
   'https://1rpc.io/base',
 ].filter((url): url is string => Boolean(url?.trim()))
 
-const TREASURY_SEND_LOCK_KEY = 'matrioshka-build-report:promo-treasury-send-lock'
+const TREASURY_SEND_LOCK_KEY = 'multi-token-build-report:promo-treasury-send-lock'
 const TREASURY_LOCK_TTL_SEC = 90
 const TREASURY_LOCK_WAIT_MS = 85_000
 

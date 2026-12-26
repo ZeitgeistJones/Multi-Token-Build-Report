@@ -34,7 +34,7 @@ const BURN_INDEX_BUDGET_MS = 45_000
 const LOG_CHUNK_BLOCKS = BigInt(9_000)
 /** Homepage path — keep catch-up short; cron/sync finishes backfill. */
 const DISPLAY_MAX_CHUNKS = 6
-const BURN_RPC_INDEX_KEY = 'matrioshka-build-report:burns:hub:rpc-index'
+const BURN_RPC_INDEX_KEY = 'multi-token-build-report:burns:hub:rpc-index'
 const LOG_RETRY_MAX = 6
 const LOG_CHUNK_PAUSE_MS = 75
 

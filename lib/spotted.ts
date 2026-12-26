@@ -6,9 +6,9 @@ import { REPOS } from '@/lib/scores'
 import { stripMarkdown } from '@/lib/textCleanup'
 import { normieVoiceGuidance } from '@/lib/normieVoice'
 
-const KEY_PREFIX = 'matrioshka-build-report:spotted:'
-const PENDING_SET_KEY = 'matrioshka-build-report:spotted-pending'
-const PUBLISHED_SET_KEY = 'matrioshka-build-report:spotted-published'
+const KEY_PREFIX = 'multi-token-build-report:spotted:'
+const PENDING_SET_KEY = 'multi-token-build-report:spotted-pending'
+const PUBLISHED_SET_KEY = 'multi-token-build-report:spotted-published'
 
 export type SpottedEntry = {
   id: string

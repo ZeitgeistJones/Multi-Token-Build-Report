@@ -1,7 +1,7 @@
 import { getRedis } from '@/lib/redis'
 import { SCORING_CONTEXT_VERSION } from '@/lib/scoringContext'
 
-const ECOSYSTEM_CONTEXT_KEY = 'matrioshka-build-report:ecosystem-context'
+const ECOSYSTEM_CONTEXT_KEY = 'multi-token-build-report:ecosystem-context'
 
 export const DEFAULT_ECOSYSTEM_CONTEXT = `
 Matrioshka Brain is an open-source two-speed AI brain for Solana markets, built by Jon Radoff (Metavert).

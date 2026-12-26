@@ -14,8 +14,8 @@ import {
 /** Max repos to commit-scan on a homepage catch-up (newest behind first). */
 const PAGE_CATCHUP_SLUG_CAP = 15
 
-const SNAPSHOT_KEY = 'matrioshka-build-report:github-stats:snapshot'
-const SNAPSHOT_UPDATED_AT_KEY = 'matrioshka-build-report:github-stats:snapshot:updatedAt'
+const SNAPSHOT_KEY = 'multi-token-build-report:github-stats:snapshot'
+const SNAPSHOT_UPDATED_AT_KEY = 'multi-token-build-report:github-stats:snapshot:updatedAt'
 
 function normalizeStats(raw: unknown): GitHubStats | null {
   if (!raw) return null

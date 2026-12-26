@@ -6,33 +6,22 @@ import NormieToggle from './NormieToggle'
 import { useIsMobile } from '@/hooks/useIsMobile'
 import { MIN_TAP } from '@/lib/responsive'
 
+const LINKS = [
+  { href: '/', label: "What's New" },
+  { href: '/following', label: 'Following' },
+  { href: '/compare', label: 'Compare' },
+  { href: '/tokens', label: 'Token Reports' },
+  { href: '/how-we-score', label: 'How We Score' },
+]
+
 function DesktopNavLinks() {
   return (
     <div style={{ display: 'flex', gap: '20px', alignItems: 'center' }}>
-      <a href="/" style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-        Repos
-      </a>
-      <a href="/archives" style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-        Archives
-      </a>
-      <a href="/mentions" style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-        Mentions
-      </a>
-      <a href="/sky" style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-        Night Sky
-      </a>
-      <a href="/start" style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-        Start Here
-      </a>
-      <a href="/dictionary" style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-        Dictionary
-      </a>
-      <a href="/how-we-score" style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-        How we score
-      </a>
-      <a href="/about" style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-        About
-      </a>
+      {LINKS.map(link => (
+        <a key={link.href} href={link.href} style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
+          {link.label}
+        </a>
+      ))}
       <NormieToggle />
       <ColorThemePicker />
     </div>
@@ -64,30 +53,11 @@ function MobileNavMenu({ open, onClose }: { open: boolean; onClose: () => void }
         onClick={onClose}
       />
       <div id="mobile-nav-menu" className="mobile-nav-panel">
-        <a href="/" className="mobile-nav-link" onClick={onClose}>
-          Repos
-        </a>
-        <a href="/archives" className="mobile-nav-link" onClick={onClose}>
-          Archives
-        </a>
-        <a href="/mentions" className="mobile-nav-link" onClick={onClose}>
-          $MATRIOSHKA Mentions
-        </a>
-        <a href="/sky" className="mobile-nav-link" onClick={onClose}>
-          Night Sky
-        </a>
-        <a href="/start" className="mobile-nav-link" onClick={onClose}>
-          Start Here
-        </a>
-        <a href="/dictionary" className="mobile-nav-link" onClick={onClose}>
-          Dictionary
-        </a>
-        <a href="/how-we-score" className="mobile-nav-link" onClick={onClose}>
-          How we score
-        </a>
-        <a href="/about" className="mobile-nav-link" onClick={onClose}>
-          About
-        </a>
+        {LINKS.map(link => (
+          <a key={link.href} href={link.href} className="mobile-nav-link" onClick={onClose}>
+            {link.label}
+          </a>
+        ))}
       </div>
     </>
   )
@@ -128,7 +98,7 @@ export default function NavBar() {
           letterSpacing: '0.02em',
         }}
       >
-        Matrioshka Build Report
+        Multi-Token Build Report
       </a>
 
       {isMobile ? (

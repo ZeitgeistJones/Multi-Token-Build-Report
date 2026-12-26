@@ -4,8 +4,8 @@ import { getRedis } from '@/lib/redis'
 export const dynamic = 'force-dynamic'
 export const maxDuration = 60
 
-const WALLET_PREFIX = 'matrioshka-build-report:promo:wallet-payouts:'
-const PAYOUT_PREFIX = 'matrioshka-build-report:promo-payout:'
+const WALLET_PREFIX = 'multi-token-build-report:promo:wallet-payouts:'
+const PAYOUT_PREFIX = 'multi-token-build-report:promo-payout:'
 
 async function scanPrefix(match: string): Promise<string[]> {
   const r = getRedis()
@@ -46,8 +46,8 @@ export async function GET(req: NextRequest) {
     }
     wallets.sort((a, b) => b.payouts - a.payouts)
 
-    const sponsoredCount = await r.get<number | string>('matrioshka-build-report:promo:sponsored-count')
-    const ethPaidTotal = await r.get<number | string>('matrioshka-build-report:promo:eth-paid-total')
+    const sponsoredCount = await r.get<number | string>('multi-token-build-report:promo:sponsored-count')
+    const ethPaidTotal = await r.get<number | string>('multi-token-build-report:promo:eth-paid-total')
 
     const payload = {
       ok: true,

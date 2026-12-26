@@ -5,7 +5,7 @@ import NavBar from '@/components/NavBar'
 
 // Routes that should render edge-to-edge with no nav or footer.
 // Matches the route itself and any sub-paths (e.g. "/sky/foo").
-const FULLSCREEN_ROUTES = ['/sky']
+const FULLSCREEN_ROUTES: string[] = []
 
 /** Keep nav/footer, but drop the centered content max-width. */
 const FULL_BLEED_CONTENT_ROUTES: string[] = []
@@ -68,7 +68,7 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
           color: 'var(--text-muted)',
         }}
       >
-        The Build Report is an independent community project. Not affiliated with Jon Radoff, Metavert, or the Matrioshka Brain team. Not financial advice.
+        The Build Report · Multi-token is an independent community project. Not financial advice. Scores are interpretive.
       </footer>
     </>
   )

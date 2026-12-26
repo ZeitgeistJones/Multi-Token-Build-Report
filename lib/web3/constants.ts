@@ -55,4 +55,4 @@ export const RECEIVER_BUY_AND_BURN_ABI = [
 export const CLAWD_TOKEN_ADDRESS = '0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07' as const
 export const CLAWD_BUY_URL = 'https://token.clawdbotatg.eth.limo' as const
 
-export const PAID_TX_KEY_PREFIX = 'matrioshka-build-report:paid-tx:'
+export const PAID_TX_KEY_PREFIX = 'multi-token-build-report:paid-tx:'

@@ -28,12 +28,12 @@ async function getReposForMentionScan(): Promise<Array<{ githubSlug: string; nam
   }))
 }
 
-const MENTION_KEY_PREFIX = 'matrioshka-build-report:podcast-mention:'
-const PENDING_SET_KEY = 'matrioshka-build-report:podcast-mentions-pending'
-const CANDIDATE_SET_KEY = 'matrioshka-build-report:podcast-mentions-candidate'
-const PUBLISHED_SET_KEY = 'matrioshka-build-report:podcast-mentions-published'
-const SCANNED_EPISODES_KEY = 'matrioshka-build-report:podcast-scanned-episodes'
-const MODE_KEY = 'matrioshka-build-report:overheard-mode'
+const MENTION_KEY_PREFIX = 'multi-token-build-report:podcast-mention:'
+const PENDING_SET_KEY = 'multi-token-build-report:podcast-mentions-pending'
+const CANDIDATE_SET_KEY = 'multi-token-build-report:podcast-mentions-candidate'
+const PUBLISHED_SET_KEY = 'multi-token-build-report:podcast-mentions-published'
+const SCANNED_EPISODES_KEY = 'multi-token-build-report:podcast-scanned-episodes'
+const MODE_KEY = 'multi-token-build-report:overheard-mode'
 
 export type OverheardMode = 'automatic' | 'manual'
 

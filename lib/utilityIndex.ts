@@ -12,9 +12,9 @@ import {
   type TrackableRepoPush,
 } from '@/lib/github'
 
-const SNAPSHOT_KEY = 'matrioshka-build-report:utility-index:snapshot'
-const UPDATED_AT_KEY = 'matrioshka-build-report:utility-index:updatedAt'
-const LOCK_KEY = 'matrioshka-build-report:utility-index:lock'
+const SNAPSHOT_KEY = 'multi-token-build-report:utility-index:snapshot'
+const UPDATED_AT_KEY = 'multi-token-build-report:utility-index:updatedAt'
+const LOCK_KEY = 'multi-token-build-report:utility-index:lock'
 const LOCK_TTL_SEC = 90
 const TIME_BUDGET_MS = 270_000
 const DEFAULT_LLM_CAP = 15

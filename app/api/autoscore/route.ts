@@ -9,13 +9,13 @@ export const maxDuration = 300
 const ratelimit = new Ratelimit({
   redis: getRedis(),
   limiter: Ratelimit.slidingWindow(5, '1 h'),
-  prefix: 'matrioshka-build-report:rl:admin-autoscore',
+  prefix: 'multi-token-build-report:rl:admin-autoscore',
 })
 
 const failLimit = new Ratelimit({
   redis: getRedis(),
   limiter: Ratelimit.slidingWindow(15, '1 h'),
-  prefix: 'matrioshka-build-report:rl:admin-autoscore-fail',
+  prefix: 'multi-token-build-report:rl:admin-autoscore-fail',
 })
 
 export async function POST(req: NextRequest) {

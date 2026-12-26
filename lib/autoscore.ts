@@ -34,9 +34,9 @@ import { SCORING_CONTEXT_VERSION } from './scoringContext'
 import { normieVoiceGuidance } from './normieVoice'
 import { attachRubricSourceNormies } from './rubricSourceNormie'
 
-const CACHE_KEY_PREFIX = 'matrioshka-build-report:autoscore:v3:'
-const CACHE_KEY_PREFIX_V2 = 'matrioshka-build-report:autoscore:v2:'
-const CACHE_KEY_PREFIX_V1 = 'matrioshka-build-report:autoscore:'
+const CACHE_KEY_PREFIX = 'multi-token-build-report:autoscore:v3:'
+const CACHE_KEY_PREFIX_V2 = 'multi-token-build-report:autoscore:v2:'
+const CACHE_KEY_PREFIX_V1 = 'multi-token-build-report:autoscore:'
 
 const CRON_CACHE_TTL_SEC = 60 * 60 * 24 * 7
 const STALE_PERSISTENT_MS = 30 * 24 * 60 * 60 * 1000

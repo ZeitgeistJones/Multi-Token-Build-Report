@@ -12,10 +12,10 @@ import { getGitHubStatsForDisplay } from '@/lib/githubStatsSnapshot'
 import { isUnscoredRecent } from '@/lib/recentRepos'
 import { COMMIT_CAP } from '@/lib/commitsSinceScore'
 
-const NONCE_PREFIX = 'matrioshka-build-report:promo-nonce:'
-const PAYOUT_PREFIX = 'matrioshka-build-report:promo-payout:'
-const SPONSORED_COUNT_KEY = 'matrioshka-build-report:promo:sponsored-count'
-const SPONSORED_ETH_KEY = 'matrioshka-build-report:promo:eth-paid-total'
+const NONCE_PREFIX = 'multi-token-build-report:promo-nonce:'
+const PAYOUT_PREFIX = 'multi-token-build-report:promo-payout:'
+const SPONSORED_COUNT_KEY = 'multi-token-build-report:promo:sponsored-count'
+const SPONSORED_ETH_KEY = 'multi-token-build-report:promo:eth-paid-total'
 const NONCE_TTL_SEC = 600
 /** Per stale commit: half to wallet, half to receiver-buy-and-burn (burn fuel). */
 export const PROMO_WALLET_SHARE_BPS = 5000
@@ -328,7 +328,7 @@ export async function markPromoPayout(
     r.set(payoutKey, payoutTxHash, { ex: 60 * 60 * 24 * 30 }),
     r.incr(SPONSORED_COUNT_KEY),
     r.incrbyfloat(SPONSORED_ETH_KEY, totalTreasuryEth),
-    r.incr(`matrioshka-build-report:promo:wallet-payouts:${walletAddress.toLowerCase()}`),
+    r.incr(`multi-token-build-report:promo:wallet-payouts:${walletAddress.toLowerCase()}`),
   ])
 }
 
@@ -346,7 +346,7 @@ export async function hasPromoPayout(
 export async function getWalletPromoPayoutCount(walletAddress: string): Promise<number> {
   try {
     const r = getRedis()
-    const raw = await r.get<number>(`matrioshka-build-report:promo:wallet-payouts:${walletAddress.toLowerCase()}`)
+    const raw = await r.get<number>(`multi-token-build-report:promo:wallet-payouts:${walletAddress.toLowerCase()}`)
     return typeof raw === 'number' ? raw : 0
   } catch {
     return 0

@@ -1,7 +1,7 @@
 import { getRedis } from '@/lib/redis'
 
-const RATE_KEY = 'matrioshka-build-report:eth-usd:rate'
-const UPDATED_AT_KEY = 'matrioshka-build-report:eth-usd:updatedAt'
+const RATE_KEY = 'multi-token-build-report:eth-usd:rate'
+const UPDATED_AT_KEY = 'multi-token-build-report:eth-usd:updatedAt'
 const COINGECKO_URL =
   'https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd'
 const FETCH_TIMEOUT_MS = 8_000

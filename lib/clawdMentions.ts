@@ -32,9 +32,9 @@ export interface ClawdMentionCollectResult {
   podcastEpisodesTotal: number
 }
 
-const MENTIONS_KEY = 'matrioshka-build-report:clawd-mentions'
+const MENTIONS_KEY = 'multi-token-build-report:clawd-mentions'
 /** v2: rescan after filtering room-event lines; legacy "podcast:" ids are dropped on the next run. */
-const PODCAST_SCANNED_KEY = 'matrioshka-build-report:clawd-mentions:podcast-scanned-v2'
+const PODCAST_SCANNED_KEY = 'multi-token-build-report:clawd-mentions:podcast-scanned-v2'
 const PODCAST_ID_PREFIX = 'podcast2:'
 const LEGACY_PODCAST_ID_PREFIX = 'podcast:'
 const MAX_STORED = 3000

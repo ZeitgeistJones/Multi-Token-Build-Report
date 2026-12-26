@@ -3,8 +3,8 @@ import { getRedis } from '@/lib/redis'
 /** Keep Brief + Needle editions for Archives (~90 days). */
 export const ARCHIVE_TTL_SEC = 90 * 24 * 3600
 
-export const BRIEF_DATES_INDEX_KEY = 'matrioshka-build-report:archive:brief-dates'
-export const NEEDLE_DATES_INDEX_KEY = 'matrioshka-build-report:archive:needle-dates'
+export const BRIEF_DATES_INDEX_KEY = 'multi-token-build-report:archive:brief-dates'
+export const NEEDLE_DATES_INDEX_KEY = 'multi-token-build-report:archive:needle-dates'
 
 const EDITION_TZ = 'America/Denver'
 

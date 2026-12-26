@@ -22,8 +22,8 @@ import type { GitHubStats } from '@/lib/github'
 import { shouldSkipRepo } from '@/lib/repoFilters'
 import { listBehindRescoreSlugs } from '@/lib/staleRescoreBatch'
 
-const QUEUE_KEY_PREFIX = 'matrioshka-build-report:overnight-rescore:queue:'
-const DONE_KEY_PREFIX = 'matrioshka-build-report:overnight-rescore:done:'
+const QUEUE_KEY_PREFIX = 'multi-token-build-report:overnight-rescore:queue:'
+const DONE_KEY_PREFIX = 'multi-token-build-report:overnight-rescore:done:'
 const TTL_SEC = 3 * 24 * 3600
 
 /** Keep batches small — each rescore is a heavy Gemini call. */

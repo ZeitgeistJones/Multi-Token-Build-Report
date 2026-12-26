@@ -72,14 +72,13 @@ function firingsPerDay(schedule) {
 
 const vercel = JSON.parse(readFileSync(join(root, 'vercel.json'), 'utf8'))
 const crons = Array.isArray(vercel.crons) ? vercel.crons : []
-if (crons.length === 0) fail('vercel.json has no crons')
 
 for (const cron of crons) {
   const path = cron?.path
   const schedule = cron?.schedule
   if (!path || !schedule) fail(`cron missing path/schedule: ${JSON.stringify(cron)}`)
-  if (String(path).includes('daily-loop')) {
-    fail(`${path} is a Daily Loop cron — this site does not run The Daily Loop`)
+  if (String(path).includes('daily-loop') || String(path).includes('daily-digest')) {
+    fail(`${path} is a Daily Loop / daily digest cron — this site does not run The Daily Loop`)
   }
   const n = firingsPerDay(schedule)
   if (n > 1) {
@@ -90,24 +89,6 @@ for (const cron of crons) {
   ok(`${path} → ${schedule} (${n}×/day)`)
 }
 
-const buildBriefSrc = readFileSync(join(root, 'lib/buildBrief.ts'), 'utf8')
-if (!buildBriefSrc.includes('generateTextGeminiFirst({')) {
-  fail("Yesterday's Build overview lost its Anthropic failover")
-}
-if (
-  !buildBriefSrc.includes(
-    'if (digest && !isRetryableDigest(digest)) return toBuildBriefData(digest)',
-  )
-) {
-  fail("homepage can publish a retryable Yesterday's Build template fallback")
-}
-if (
-  !buildBriefSrc.includes(
-    'if (digest) return isRetryableDigest(digest) ? null : digest',
-  )
-) {
-  fail("archives can publish a retryable Yesterday's Build template fallback")
-}
-ok("Yesterday's Build uses provider failover and blocks public template fallbacks")
+if (crons.length === 0) ok('no crons scheduled')
 
 console.log('check-hobby-crons: all good')

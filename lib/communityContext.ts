@@ -15,10 +15,10 @@ import {
   type CommunityContextHighlight,
 } from '@/lib/communityContextTypes'
 
-const SUBMISSION_KEY = 'matrioshka-build-report:ctx:submission:'
-const BY_REPO_KEY = 'matrioshka-build-report:ctx:by-repo:'
-const VOTES_KEY = 'matrioshka-build-report:ctx:votes:'
-const REPOS_INDEX_KEY = 'matrioshka-build-report:ctx:repos'
+const SUBMISSION_KEY = 'multi-token-build-report:ctx:submission:'
+const BY_REPO_KEY = 'multi-token-build-report:ctx:by-repo:'
+const VOTES_KEY = 'multi-token-build-report:ctx:votes:'
+const REPOS_INDEX_KEY = 'multi-token-build-report:ctx:repos'
 
 function submissionKey(id: string) {
   return `${SUBMISSION_KEY}${id}`

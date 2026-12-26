@@ -1,71 +1,54 @@
-# Matrioshka Brain Build Report
+# Multi-Token Build Report
 
-A plain English look at two public GitHub repos — `metavert-io/matrioshka-brain` and `metavert-io/murmuration` — scored and sourced.
+A plain-English cross-token report. Open **What’s New** first: what changed, what users can do now, and whether holders have a reason to care.
 
-This site tracks those two repos only. It does not list or score the rest of the metavert-io org.
+This site follows six core projects — Swarm (BZZ), Nym (NYM), Olas (OLAS), Aleph Cloud (ALEPH), Helium (HNT), and Livepeer (LPT). CLAWD and MATRIOSHKA appear only as labeled **Reference Reports**. They are excluded from core averages, core What’s New counts, and core compare rankings.
 
 ## What it does
 
-- Tracks GitHub activity for the brain repo and Murmuration (commits, active days, repos with commits)
-- Shows four Ecosystem Grades: Builder activity, Brain quality, Public leverage, and Evidence standards
-- Scores `matrioshka-brain` on Brain quality and Evidence standards
-- Scores `murmuration` on Public leverage and Evidence standards
-- Each repo score is broken into weighted rubric rows, cited to public sources
-- v1 is readable with no wallet, no paid rescore, and no burn flow
+- Shows a cross-token What’s New feed with local unread markers
+- Lets you follow projects on this device
+- Compares up to four core projects with aligned cutoff, coverage, and rubric
+- Opens a token report with latest change, user benefit, token economics, named developers, repo cards, evidence timeline, and the roster question
+- Documents the v1 rubric on How we score
+
+v1 is readable with no wallet.
 
 ## Scoring
 
-- **Builder activity** — shipping pace across the two fixed repos
-- **Brain quality** — whether the core repo is a real two-speed, evidence-backed, paper-first brain
-- **Public leverage** — whether Murmuration is a real product on the brain's public read API
-- **Evidence standards** — honesty, safety, transparency, architecture alignment, and tests
+Three shared software grades, same rules for every project:
 
-Launch baseline grades are a fixed Dec 26 snapshot. Live AI scores refresh from cached overnight autoscores when Redis is configured.
+- **Builder Activity** — four complete trailing seven-day blocks
+- **Product Utility** — access, core task, external use, repeat or paid demand
+- **Builder Standards** — tests, review history, releases, failure handling
 
-This report does not score `$MATRIOSHKA` burns, staking yield, or CLAWD-style holder economics.
+If any required check is unknown, the grade is withheld and coverage is shown. Roster grades start null. This site does not invent letter grades.
+
+**Holder Economics** is a separate badge: Required, Staking, Buyback, Optional, Indirect, Unproven.
 
 ## Setup
 
-```bash
-npm install
-cp .env.example .env.local
-# fill in your env vars
-npm run dev
-```
-
-The homepage is built to render even when Redis and `GITHUB_TOKEN` are missing. Live scores and commit counts are better with both configured.
+Install dependencies, then start the app from your usual project runner. The homepage renders from the seeded roster even when Redis and `GITHUB_TOKEN` are missing.
 
 ## Environment variables
 
 | Variable | Required | Description |
 |---|---|---|
-| `GITHUB_TOKEN` | Recommended | GitHub PAT — no scopes needed. Prevents rate limiting. |
-| `UPSTASH_REDIS_REST_URL` | Recommended | Upstash Redis URL for cached scores, admin notes, and GitHub snapshots |
-| `UPSTASH_REDIS_REST_TOKEN` | Recommended | Upstash Redis token |
-| `ADMIN_PASSWORD` | Yes, for `/admin` | Password for the admin page |
-| `ANTHROPIC_API_KEY` | For autoscore | Claude API key for auto-inferred repo scores |
-| `GEMINI_API_KEY` | For overnight digest | Gemini key for Yesterday's Build and The Needle |
-| `CRON_SECRET` | For cron | Random string; Vercel sends it as `Authorization: Bearer …` on cron routes |
+| `GITHUB_TOKEN` | Optional | GitHub PAT for live repo enrichment. Pages still render without it. |
+| `UPSTASH_REDIS_REST_URL` | Optional | Upstash Redis URL |
+| `UPSTASH_REDIS_REST_TOKEN` | Optional | Upstash Redis token |
+| `ADMIN_PASSWORD` | For `/admin` | Password for the admin page |
+| `CRON_SECRET` | For cron | Used only if a cron route is called |
 
-Redis keys use the prefix `matrioshka-build-report:`.
-
-## Deploy
-
-Push to GitHub, connect to Vercel, add env vars in the Vercel dashboard. Auto-deploys on push.
-
-**Vercel Hobby:** cron jobs may run **once per day** only. `npm run build` checks `vercel.json` for that limit.
-
-## Updating scores
-
-Baseline scores live in `lib/scores.ts`. Rubric weights and the public handbook live in How we score. Add changelog entries in the `CHANGELOG` array at the bottom of `lib/scores.ts`.
+Redis keys use the prefix `multi-token-build-report:`.
 
 ## Stack
 
 - Next.js 14 (App Router)
-- Upstash Redis (score cache, admin notes, GitHub snapshot)
-- GitHub public API (activity for the two tracked repos)
-- Vercel (deployment)
+- Seeded roster in `docs/Build_Report_Roster.json`
+- Optional GitHub public API enrichment
+- Optional Upstash Redis
 
 ## Disclaimer
 
-Independent community project. Not affiliated with Jon Radoff, Metavert, or the Matrioshka Brain team. Not financial advice. Scores are interpretive. See `/about` for the full disclaimer.
+Independent community project. Not financial advice. Scores are interpretive. Public developer attribution is not legal identity.

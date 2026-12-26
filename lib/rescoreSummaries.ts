@@ -14,7 +14,7 @@ function formatEconomicLabel(repo: Repo | null | undefined): string | null {
   return null
 }
 
-const KEY_PREFIX = 'matrioshka-build-report:rescore-summary:'
+const KEY_PREFIX = 'multi-token-build-report:rescore-summary:'
 
 export type RescoreSummaryRecord = {
   summary: string

@@ -30,8 +30,8 @@ export const REPO_COLLECTIONS: RepoCollectionDef[] = [
   },
 ]
 
-const COLLECTIONS_KEY = 'matrioshka-build-report:repo-collections'
-const FORCE_INCLUDE_KEY = 'matrioshka-build-report:repo-trackable-force-include'
+const COLLECTIONS_KEY = 'multi-token-build-report:repo-collections'
+const FORCE_INCLUDE_KEY = 'multi-token-build-report:repo-trackable-force-include'
 
 type CollectionPatch = { added: string[]; removed: string[] }
 type CollectionsStore = Partial<Record<RepoCollectionId, CollectionPatch>>

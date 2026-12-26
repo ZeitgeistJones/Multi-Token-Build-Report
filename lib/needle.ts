@@ -18,7 +18,7 @@ import {
 } from '@/lib/buildBrief'
 import { indexArchiveDate, NEEDLE_DATES_INDEX_KEY } from '@/lib/archiveIndex'
 
-const NEEDLE_KEY_PREFIX = 'matrioshka-build-report:needle:'
+const NEEDLE_KEY_PREFIX = 'multi-token-build-report:needle:'
 const NEEDLE_TTL_SEC = 90 * 24 * 3600
 
 export interface NeedleData {

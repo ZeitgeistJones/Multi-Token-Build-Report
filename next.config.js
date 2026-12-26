@@ -4,12 +4,37 @@ const nextConfig = {
     return [
       {
         source: '/context',
-        destination: '/how-we-score#context',
+        destination: '/how-we-score#coverage',
         permanent: false,
       },
       {
-        source: '/benefits',
-        destination: '/admin#admin-benefits',
+        source: '/start',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/archives',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/mentions',
+        destination: '/',
+        permanent: false,
+      },
+      {
+        source: '/dictionary',
+        destination: '/how-we-score',
+        permanent: false,
+      },
+      {
+        source: '/utility',
+        destination: '/tokens',
+        permanent: false,
+      },
+      {
+        source: '/sky',
+        destination: '/',
         permanent: false,
       },
       {

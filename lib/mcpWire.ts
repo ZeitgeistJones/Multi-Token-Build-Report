@@ -15,8 +15,8 @@ import {
 import { selectPublicWireItems } from '@/lib/mcpWirePublic'
 
 const REGISTRY = 'https://registry.modelcontextprotocol.io/v0.1/servers'
-const WIRE_KEY = 'matrioshka-build-report:mcp-wire'
-const WIRE_ADMIN_KEY = 'matrioshka-build-report:mcp-wire:admin'
+const WIRE_KEY = 'multi-token-build-report:mcp-wire'
+const WIRE_ADMIN_KEY = 'multi-token-build-report:mcp-wire:admin'
 const TTL_SECONDS = 60 * 60 * 24 * 90
 
 export const PAGE_CAP = 40

@@ -5,7 +5,7 @@ import {
 } from '@/lib/podcastMentions'
 import { REPOS } from '@/lib/scores'
 
-const OVERHEARD_DIGEST_KEY_PREFIX = 'matrioshka-build-report:overheard-digest:'
+const OVERHEARD_DIGEST_KEY_PREFIX = 'multi-token-build-report:overheard-digest:'
 const OVERHEARD_TTL_SEC = 72 * 3600
 const EASTERN_TZ = 'America/New_York'
 

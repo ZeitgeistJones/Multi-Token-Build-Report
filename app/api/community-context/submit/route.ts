@@ -14,7 +14,7 @@ export const maxDuration = 30
 const ratelimit = new Ratelimit({
   redis: getRedis(),
   limiter: Ratelimit.slidingWindow(3, '1 h'),
-  prefix: 'matrioshka-build-report:rl:ctx-submit',
+  prefix: 'multi-token-build-report:rl:ctx-submit',
 })
 
 export async function POST(req: NextRequest) {

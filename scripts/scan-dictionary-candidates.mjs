@@ -484,7 +484,7 @@ async function collectRedisText() {
   }
 
   const r = new Redis({ url, token })
-  const prefix = 'matrioshka-build-report:autoscore:v3:'
+  const prefix = 'multi-token-build-report:autoscore:v3:'
   const keys = await r.keys(`${prefix}*`)
   const chunks = []
   // batch get

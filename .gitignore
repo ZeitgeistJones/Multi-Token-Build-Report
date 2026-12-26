@@ -6,6 +6,8 @@ node_modules
 *.plan.md
 tsconfig.tsbuildinfo
 .vercel
+cursor-multi.log
+cursor-prompt.txt
 
 .env.cron.local
 

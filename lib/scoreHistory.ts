@@ -1,8 +1,8 @@
 import { getRedis } from '@/lib/redis'
 import type { Redis } from '@upstash/redis'
 
-const KEY_PREFIX = 'matrioshka-build-report:score-history:'
-const TIMELINE_KEY = 'matrioshka-build-report:rescore-timeline'
+const KEY_PREFIX = 'multi-token-build-report:score-history:'
+const TIMELINE_KEY = 'multi-token-build-report:rescore-timeline'
 const MAX_ENTRIES = 10
 
 export type ScoreHistoryEntry = {

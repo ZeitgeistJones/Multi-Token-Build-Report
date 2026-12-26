@@ -1,6 +1,6 @@
 import { getRedis } from '@/lib/redis'
 
-const SCAN_AT_KEY = 'matrioshka-build-report:github-scan-at'
+const SCAN_AT_KEY = 'multi-token-build-report:github-scan-at'
 
 export async function setLastGithubScanAt(iso: string): Promise<void> {
   const r = getRedis()

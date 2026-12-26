@@ -22,13 +22,13 @@ function createBaseClient() {
   })
 }
 
-const CLAWD_BURNED_KEY = 'matrioshka-build-report:burns:hub:clawdBurned'
-const LAST_BURN_AT_KEY = 'matrioshka-build-report:burns:hub:lastBurnAt'
-const UPDATED_AT_KEY = 'matrioshka-build-report:burns:hub:updatedAt'
-const ETH_PENDING_KEY = 'matrioshka-build-report:burns:hub:ethPending'
-const APPLIED_TX_PREFIX = 'matrioshka-build-report:burns:applied-tx:'
-const LEGACY_ONCHAIN_CACHE_KEY = 'matrioshka-build-report:burns:onchain-cache'
-const SYNC_LOCK_KEY = 'matrioshka-build-report:burns:hub:sync-lock'
+const CLAWD_BURNED_KEY = 'multi-token-build-report:burns:hub:clawdBurned'
+const LAST_BURN_AT_KEY = 'multi-token-build-report:burns:hub:lastBurnAt'
+const UPDATED_AT_KEY = 'multi-token-build-report:burns:hub:updatedAt'
+const ETH_PENDING_KEY = 'multi-token-build-report:burns:hub:ethPending'
+const APPLIED_TX_PREFIX = 'multi-token-build-report:burns:applied-tx:'
+const LEGACY_ONCHAIN_CACHE_KEY = 'multi-token-build-report:burns:onchain-cache'
+const SYNC_LOCK_KEY = 'multi-token-build-report:burns:hub:sync-lock'
 
 function mergeClawdBurned(existing: number, scanned: number, scanOk: boolean): number {
   if (!scanOk) return existing

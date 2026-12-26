@@ -19,7 +19,7 @@ export function extractClientIp(req: NextRequest): string {
 export async function getAdminNotes(): Promise<Record<string, string>> {
   try {
     const r = getRedis()
-    const notes = await r.get<Record<string, string>>('matrioshka-build-report:admin-notes')
+    const notes = await r.get<Record<string, string>>('multi-token-build-report:admin-notes')
     return notes ?? {}
   } catch {
     return {}
@@ -34,7 +34,7 @@ export async function setAdminNote(repoId: string, note: string): Promise<void> 
   } else {
     existing[repoId] = note.trim()
   }
-  await r.set('matrioshka-build-report:admin-notes', existing)
+  await r.set('multi-token-build-report:admin-notes', existing)
 }
 
 export async function verifyAdminPassword(password: unknown): Promise<boolean> {
@@ -61,7 +61,7 @@ function getAdminFailLimit(): Ratelimit | null {
     adminFailLimit = new Ratelimit({
       redis: getRedis(),
       limiter: Ratelimit.slidingWindow(20, '10 m'),
-      prefix: 'matrioshka-build-report:rl:admin-fail',
+      prefix: 'multi-token-build-report:rl:admin-fail',
     })
   }
   return adminFailLimit

@@ -38,8 +38,8 @@ import {
 } from '@/lib/gradeCardCopy'
 import { isConsumerEconomicScored } from '@/lib/economicGrade'
 
-const DIGEST_KEY_PREFIX = 'matrioshka-build-report:daily-digest:'
-const BRIEF_KEY_PREFIX = 'matrioshka-build-report:build-brief:'
+const DIGEST_KEY_PREFIX = 'multi-token-build-report:daily-digest:'
+const BRIEF_KEY_PREFIX = 'multi-token-build-report:build-brief:'
 const DIGEST_TTL_SEC = 90 * 24 * 3600
 /** Edition calendar for Yesterday's Build + Needle (Matrioshka Brain / MDT–MST). */
 export const EDITION_TZ = 'America/Denver'

@@ -354,7 +354,7 @@ export function isPublishableExternalBrief(
 }
 
 function digestRedisKey(account: ExternalBriefAccount, dateKey: string): string {
-  return `matrioshka-build-report:${account.redisSlug}-digest:${dateKey}`
+  return `multi-token-build-report:${account.redisSlug}-digest:${dateKey}`
 }
 
 function formatActivityForPrompt(

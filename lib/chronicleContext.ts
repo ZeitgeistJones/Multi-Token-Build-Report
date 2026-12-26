@@ -1,6 +1,6 @@
 import { getRedis } from '@/lib/redis'
 
-const CHRONICLE_CONTEXT_KEY = 'matrioshka-build-report:chronicle-context'
+const CHRONICLE_CONTEXT_KEY = 'multi-token-build-report:chronicle-context'
 
 export async function getChronicleContext(): Promise<string | null> {
   try {

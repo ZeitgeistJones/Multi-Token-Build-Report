@@ -10,7 +10,7 @@ export const SCORING_CONTEXT_VERSION = 3
 export const CACHE_FLUSH_LOG = [
   {
     date: '2026-12-26',
-    note: 'Matrioshka Brain v1. New scoring context and Matrioshka-native rubrics. Redis prefix is matrioshka-build-report:. No CLAWD cache is reused.',
+    note: 'Multi-token v1 scoring context. Redis prefix is multi-token-build-report:.',
   },
 ] as const
 

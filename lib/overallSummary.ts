@@ -6,10 +6,10 @@ import { LetterBucketDistribution, OverallGradeContext } from './overallGrade'
 import { Period } from './grades'
 
 const SUMMARY_KEYS: Record<Period, string> = {
-  '24h': 'matrioshka-build-report:overall-summary-24h-v2',
-  '30d': 'matrioshka-build-report:overall-summary-v2',
-  '7d': 'matrioshka-build-report:overall-summary-7d-v2',
-  '60d': 'matrioshka-build-report:overall-summary-60d-v2',
+  '24h': 'multi-token-build-report:overall-summary-24h-v2',
+  '30d': 'multi-token-build-report:overall-summary-v2',
+  '7d': 'multi-token-build-report:overall-summary-7d-v2',
+  '60d': 'multi-token-build-report:overall-summary-60d-v2',
 }
 
 const PERIOD_LABELS: Record<Period, string> = {

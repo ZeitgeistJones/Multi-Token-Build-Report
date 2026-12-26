@@ -55,7 +55,7 @@ A two-speed brain for Solana markets that AI agents operate.
 2. Design an original, Matrioshka-native scoring system based on Matrioshka Brain's actual repos, architecture, shipping cadence, and public evidence. The CLAWD rating system is based on the story/values of the CLAWD repo and is NOT a one-for-one fit. Do not force-fit CLAWD's story/values rubric, token-mechanic grades, CLAWD burns, or CV staking language. Figure out the best scoring system from the information available, document it (for example on How we score), and make the UI match it.
 3. Strip Base wallet / wagmi Base / CLAWDGate / burn / paid-rescore flows for v1. The site should build and read without a wallet.
 4. Replace all clawdbotatg / $CLAWD / Base copy, disclaimers, mention regexes, and baseline scores with Matrioshka Brain equivalents.
-5. Change Redis key prefix from build-report: to matrioshka-build-report: so a shared Redis cannot mix the two sites' caches.
+5. Change Redis key prefix from build-report: to multi-token-build-report: so a shared Redis cannot mix the two sites' caches.
 6. npm install if needed, and npm run build and npx tsc --noEmit must succeed cleanly.
 7. Do not create a GitHub remote, push, or deploy. Leave the work committed locally in this folder only.
 8. Do not read, print, or copy secret values from any .env file or from Vercel.

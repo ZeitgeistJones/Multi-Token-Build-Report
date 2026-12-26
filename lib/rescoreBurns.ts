@@ -8,8 +8,8 @@ import {
   scheduleBurnSnapshotSync,
 } from '@/lib/burnSnapshot'
 
-const RESCORE_COUNT_KEY = 'matrioshka-build-report:burns:rescore-count'
-const ETH_TOTAL_KEY = 'matrioshka-build-report:burns:eth-total'
+const RESCORE_COUNT_KEY = 'multi-token-build-report:burns:rescore-count'
+const ETH_TOTAL_KEY = 'multi-token-build-report:burns:eth-total'
 
 export const SCORE_PAYMENT_ETH = Number(SCORE_PAYMENT_WEI) / 1e18
 
