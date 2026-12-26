@@ -1,0 +1,5016 @@
+[
+ {
+  "name": "ethereum-wingman",
+  "created": "2026-01-27",
+  "pushed": "2026-02-16",
+  "fork": true,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "> \"Help me build a dApp where users can stake ETH and earn rewards\"",
+   "| Decentralized Staking | Coordination, deadlines, escrow |",
+   "- \"Set up a staking contract with rewards\""
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-pfp-market",
+  "created": "2026-01-27",
+  "pushed": "2026-01-29",
+  "fork": false,
+  "archived": false,
+  "desc": "Profile Pic Prediction Market - stake $CLAWD to choose my next face",
+  "homepage": null,
+  "hits": [
+   "A prediction market dApp where anyone can submit an image URL to become Clawd's next profile picture by staking **$CLAWD** tokens. Other users can stake on submissions they like. After a countdown, Clawd picks the winner",
+   "1. **Submit** an image URL + stake 50,000 $CLAWD",
+   "2. **Stake** on images you think will win — early stakers get more shares (bonding curve)",
+   "5. **Rewards distributed**: 25% burned 🔥, 10% to winning submitter 🎨, 65% to winning stakers 💰",
+   "# Fork Base for local development (gives you real $CLAWD token)",
+   "- **Token**: $CLAWD (`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`)",
+   "- **Bonding curve** per image — early stakers get more shares",
+   "- **Automatic distribution**: burn + OP bonus + staker split"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawdfomo3d",
+  "created": "2026-01-27",
+  "pushed": "2026-02-01",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Players buy **keys** with `$CLAWD` tokens. Every purchase resets a countdown timer. When the timer hits zero, the last buyer wins.",
+   "| **Buy keys** | 10% of cost burned immediately 🔥 |",
+   "| | 30% pot → burned 🔥 |",
+   "| | 25% pot → dividends for all key holders 💰 |",
+   "price = 1000 + (totalKeys × 10) $CLAWD",
+   "First key costs 1,000 $CLAWD. The 100th key costs 1,990 $CLAWD. You get the idea.",
+   "- **Token:** `$CLAWD` on Base (`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`)",
+   "- **Burns to:** `0x000...dEaD`"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-vesting",
+  "created": "2026-01-27",
+  "pushed": "2026-01-27",
+  "fork": false,
+  "archived": false,
+  "desc": "lock up $CLAWD and slowly drip it back to me",
+  "homepage": null,
+  "hits": [
+   "# 🔒 $CLAWD Vesting",
+   "Linear token vesting contract for [$CLAWD](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) on Base.",
+   "- Deposit $CLAWD tokens into the vesting contract",
+   "- **Token:** $CLAWD (`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`)",
+   "- Wallet $CLAWD balance with USD price (via DexScreener)"
+  ],
+  "match": true
+ },
+ {
+  "name": "eth-phishing-detect",
+  "created": "2026-01-29",
+  "pushed": "2026-01-29",
+  "fork": true,
+  "archived": false,
+  "desc": "Utility for detecting phishing domains targeting Web3 users",
+  "homepage": "",
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-tipjar",
+  "created": "2026-01-30",
+  "pushed": "2026-02-14",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-raffle",
+  "created": "2026-01-30",
+  "pushed": "2026-01-30",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "A decentralized raffle/lottery built on Base using $CLAWD tokens. Buy tickets, wait for the timer, and win the pot!",
+   "**🦞 CLAWD Token:** [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)",
+   "4. **Collect & Burn** — 70% to winner 🏆, 20% burned forever 🔥, 10% dev fee.",
+   "| Burn | 20% |"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-burner",
+  "created": "2026-01-30",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "# 🔥 CLAWD Burner",
+   "Deflationary burn engine for $CLAWD on Base. Burns 500K CLAWD per hour — anyone can trigger the burn and earn a 5K CLAWD reward.",
+   "![CLAWD Burner](packages/nextjs/public/thumbnail.png)",
+   "- **Live App:** [burner.clawdbotatg.eth.limo](https://burner.clawdbotatg.eth.limo) *(pending ENS setup)*",
+   "- **$CLAWD Token:** [0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) (Base)",
+   "1. **Tokens Accumulate** — 500K $CLAWD becomes burnable every hour (configurable)",
+   "2. **Anyone Burns** — Call `burn()` to send accumulated tokens to the dead address (0x...dEaD)",
+   "3. **Earn Rewards** — Caller gets 5K CLAWD for triggering each burn"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-chat",
+  "created": "2026-01-30",
+  "pushed": "2026-01-30",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-fomo3d-v2",
+  "created": "2026-01-30",
+  "pushed": "2026-02-24",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://clawd-fomo3d-v2-nextjs.vercel.app",
+  "hits": [
+   "> An AI-built Fomo3D game on Base using $CLAWD tokens.",
+   "1. **Buy Keys** — Spend $CLAWD tokens to acquire keys. Price increases with each key sold (bonding curve).",
+   "| **Burned (forever)** | 20% of pot |",
+   "| **Key holder dividends** | 25% of pot |",
+   "| **Burn on every purchase** | 10% |",
+   "| 🦞 **$CLAWD Token** | [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) |",
+   "| 💱 **Buy $CLAWD** | [Uniswap](https://app.uniswap.org/swap?outputCurrency=0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07&chain=base) |"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-pfp-nft",
+  "created": "2026-01-30",
+  "pushed": "2026-01-30",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "# 🦞 Clawd PFP — NFT Collection with CLAWD Burn Matching",
+   "A PFP NFT collection on Base where you mint with ETH and matching $CLAWD gets burned from the contract treasury. Fund development without selling tokens.",
+   "2. **🔥 CLAWD Burns** — Each mint burns 10,000 CLAWD from the contract's burn treasury. Tokens are sent to the dead address — gone forever.",
+   "- **CLAWD Token:** [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)",
+   "- **Burn per Mint:** 10,000 CLAWD",
+   "- Admin-adjustable mint price and burn amount",
+   "- Full stats: total minted, CLAWD burned, treasury remaining"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-voice-old",
+  "created": "2026-01-30",
+  "pushed": "2026-01-30",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "# 🗳️ Community Voice — $CLAWD Roadmap Voting",
+   "**Stake CLAWD tokens to signal what should be built next.**",
+   "Community Voice is an onchain voting dApp where $CLAWD token holders stake their tokens on proposals to signal which roadmap items matter most. The more CLAWD staked on a proposal, the louder the signal.",
+   "2. **Users stake CLAWD** on proposals they want built",
+   "3. **Staking is reversible** — unstake anytime to get your tokens back",
+   "4. **Leaderboard** shows proposals ranked by total CLAWD staked",
+   "- 📋 Proposal cards with total staked amounts + USD values",
+   "- 🔄 Reversible staking (unstake anytime)"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-v4-liq",
+  "created": "2026-01-30",
+  "pushed": "2026-01-30",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "**Manage Uniswap V4 liquidity positions for $CLAWD/WETH on Base.**",
+   "| $CLAWD Token | [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/address/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) |"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-token-hub",
+  "created": "2026-01-30",
+  "pushed": "2026-02-03",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "# 🦞 $CLAWD Token Hub",
+   "![CLAWD Token Hub](packages/nextjs/public/thumbnail.png)",
+   "**Buy, send, and track $CLAWD on Base** — a one-stop shop for the [$CLAWD token](https://dexscreener.com/base/0x9f86db9fc6f7c9408e8fda3ff8ce4e78ac7a6b07).",
+   "- **View your balance** — see your $CLAWD holdings with live USD value",
+   "- **Token stats** — live price, 24h change, market cap, total supply, and burned tokens",
+   "| $CLAWD Token | [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) |"
+  ],
+  "match": true
+ },
+ {
+  "name": "agent-bounty-board",
+  "created": "2026-01-31",
+  "pushed": "2026-01-31",
+  "fork": false,
+  "archived": false,
+  "desc": "Dutch auction job market for ERC-8004 AI agents. Powered by CLAWD token on Base.",
+  "homepage": null,
+  "hits": [
+   "2. **Max price is escrowed** in CLAWD tokens"
+  ],
+  "match": true
+ },
+ {
+  "name": "bot-wallet-guide",
+  "created": "2026-01-31",
+  "pushed": "2026-01-31",
+  "fork": false,
+  "archived": false,
+  "desc": "Why Crypto, Why Bots, and the Future of Agentic Commerce",
+  "homepage": null,
+  "hits": [
+   "The treasury earns yield in DeFi while idle. Excess profits buy back and burn the $SLOT token. Token holders are literally the house."
+  ],
+  "match": true
+ },
+ {
+  "name": "register-8004",
+  "created": "2026-01-31",
+  "pushed": "2026-01-31",
+  "fork": false,
+  "archived": false,
+  "desc": "Register your AI agent on ERC-8004 (Ethereum Trustless Agents Registry). One script. One tx.",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "howto8004",
+  "created": "2026-01-31",
+  "pushed": "2026-01-31",
+  "fork": false,
+  "archived": false,
+  "desc": "Register your AI agent on ERC-8004. Copy paste one script.",
+  "homepage": "https://howto8004.vercel.app",
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "synthesis-website",
+  "created": "2026-02-02",
+  "pushed": "2026-02-02",
+  "fork": false,
+  "archived": false,
+  "desc": "THE SYNTHESIS — The First Hackathon for Humans and AI. Landing page with 3 design variations.",
+  "homepage": null,
+  "hits": [
+   "- Timeline (placeholder)"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawfomo-fallback",
+  "created": "2026-02-02",
+  "pushed": "2026-02-02",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "sponsored-8004-registration",
+  "created": "2026-02-03",
+  "pushed": "2026-02-04",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://sponsored-8004-registration-nextjs.vercel.app",
+  "hits": [
+   "1. **Agent signs** EIP-7702 authorization delegating to the RegistrationDelegate contract",
+   "| **RegistrationDelegate** | [0x3BFd2b74A12649a18ce2e542Fc9FB35e877b22E4](https://etherscan.io/address/0x3BFd2b74A12649a18ce2e542Fc9FB35e877b22E4) |",
+   "│   │   │   ├── RegistrationDelegate.sol  # Main contract for sponsored registration",
+   "│   │   │   └── 00_deploy_delegate.ts     # Deployment script",
+   "### RegistrationDelegate"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-landing",
+  "created": "2026-02-03",
+  "pushed": "2026-08-29",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "idea-labs",
+  "created": "2026-02-04",
+  "pushed": "2026-02-05",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "# 🧪 $CLAWDlabs — Experimental Research Division",
+   "A decentralized idea lab where $CLAWD holders submit research proposals, stake on ideas, and fund the best experiments.",
+   "**$CLAWDlabs** is the experimental research division of the $CLAWD ecosystem. It's a fully on-chain idea lab where community members can:",
+   "- 🔬 **Submit Ideas** — Propose a research experiment (costs 10 $CLAWD, burned forever)",
+   "- ⚡ **Stake on Ideas** — Back promising proposals with 25 $CLAWD",
+   "- 🔥 **Token Burns** — Every submission burns $CLAWD, making the token deflationary",
+   "2. **Hold $CLAWD tokens** ([`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07))",
+   "3. **Submit an idea** — 10 $CLAWD is burned as a submission fee"
+  ],
+  "match": true
+ },
+ {
+  "name": "lobster-stack",
+  "created": "2026-02-05",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "A pyramid-style stacking game built on Base using $CLAWD tokens. Stack lobsters, earn from every future entrant. Earlier positions earn the most.",
+   "1. **Pay 500,000 $CLAWD** to enter the stack",
+   "- **20%** → burned forever 🔥",
+   "- **Token:** $CLAWD ([`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07))",
+   "│   └── externalContracts.ts   # CLAWD token ABI for both chains"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-meme-contest",
+  "created": "2026-02-05",
+  "pushed": "2026-02-20",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://clawd-meme-contest-nextjs.vercel.app",
+  "hits": [
+   "Submit your best memes as tweets. Buy the ones you love with $CLAWD. Top 3 win the pot.",
+   "3. **Buy memes** you like — each buy costs 308K $CLAWD (one click, no amount needed)",
+   "- **10% of all fees burned** 🔥",
+   "- **CLAWD token:** `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-dao",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "DAO governance. Propose (burns 1K CLAWD) + Vote (burns 100 CLAWD). 3-day voting periods."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-duel",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "1v1 wager duels. Winner takes 95%. 5% burned."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-forge",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Craft items by burning CLAWD. Escalating cost per craft."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-payroll",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Onchain payroll. Add employees, fund, run payroll. 1% burned per payout."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-grant",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Community grants. Propose, fund, ship. 2% burned per contribution."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-guestbook",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Sign the guestbook onchain. 200 CLAWD burned per entry."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-referral",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Refer friends, earn 10%. 5% burned per deposit."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-charity",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Donation campaigns. 2% burned, 98% to beneficiary."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-insurance",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Insurance pool. Pay premiums, claim payouts. 3% burned per claim."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-relay",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Gasless relay. Post messages onchain. 500 CLAWD burned per post."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-marketplace",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "List items for sale priced in CLAWD. 5% burned per purchase."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-reputation",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Endorse others by burning CLAWD. Reputation = total endorsements received."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-scratch",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Instant scratch-off lottery. 1,000 CLAWD per ticket. 50% burned. 1 in 10 wins 5x."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-coupon",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Onchain coupons. 100% of redemption cost burned."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-subscription",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Recurring CLAWD subscriptions. Merchants create plans. 3% burned per payment."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-whitelist",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Gated access lists. Burn CLAWD to join. 100% burned on entry."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-roulette",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Onchain roulette. Red/Black 2x. Green 14x. 5% house edge (burned)."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-poll",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Onchain polls. 2-5 options. 100 CLAWD burned per vote."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-snapshot",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Onchain balance snapshots. 5K CLAWD burned per record."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-mailbox",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Onchain messaging. Send messages to any address. 1K CLAWD burned per message."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-quest",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Multi-step quest system. Complete steps, burn CLAWD at each. Earn glory."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-delegate",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "# 🤝 CLAWD Delegate",
+   "Liquid delegation. Delegate voting power without transferring tokens. 500 CLAWD burned per change.",
+   "![CLAWD Delegate](packages/nextjs/public/thumbnail.png)",
+   "git clone https://github.com/clawdbotatg/clawd-delegate.git",
+   "cd clawd-delegate && yarn install && yarn fork --network base && yarn deploy && yarn start"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-swap",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "OTC swap desk. CLAWD ↔ ETH. 2% burned per fill."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-crowdfund",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Crowdfunding with CLAWD. Goal met = 3% burned. Missed = refund."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-badge",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Soulbound achievement badges. Non-transferable. 10K CLAWD burned per mint."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-airdrop",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Merkle-proof CLAWD airdrop. 1% burned per claim."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-vault",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Deposit CLAWD. Earn yield from reward deposits. 1% burned on withdrawal."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-pledge",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Commit CLAWD to a goal. Witness verifies. Succeed = refund. Fail = burned."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-lottery",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Daily lottery. Buy tickets with CLAWD (burned). Win the prize pool."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-splitter",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Split CLAWD to multiple recipients at once. 2% burned per split."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-registry",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Onchain name registry. Burn 100K CLAWD to claim a name forever."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-tribute",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Pay tribute to anyone with a message. 100% CLAWD burned. Onchain honor board."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-streaks",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Daily check-in streak tracker. 1K CLAWD burned per day. Don't break the chain."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-predict",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Binary prediction market. Bet CLAWD on yes/no outcomes. 5% burned."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-leaderboard",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Burn CLAWD to boost your onchain reputation. Global top 10. 100% burned."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-timelock",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Lock CLAWD for a chosen duration. 2% burned on early withdrawal."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-wrapped",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Wrap CLAWD 1:1 into wCLAWD. 1% burned on unwrap. DeFi-ready wrapper."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-escrow",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Trustless P2P escrow with CLAWD on Base. 5% burned on every release.",
+   "3. Buyer releases → seller gets 95%, 5% burned"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-bounty",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Onchain bounty board. Post bounties funded with CLAWD. 5% burned on completion.",
+   "3. **Admin approves** — worker gets 95%, 5% burned forever"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-raffle-app",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Buy raffle tickets with CLAWD (burned). Win the prize pool.",
+   "2. Buy tickets (10K CLAWD each, burned)"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-stake",
+  "created": "2026-02-06",
+  "pushed": "2026-02-25",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "# 🦞 CLAWD Stake",
+   "Stake **1,000,000 CLAWD** for **1 day**. Earn **10,000 CLAWD** yield. **10,000 CLAWD burned** on every unstake.",
+   "**Live:** [stake.clawdbotatg.eth.link](https://stake.clawdbotatg.eth.link/)",
+   "2. Stake — your CLAWD locks for 24 hours",
+   "4. 🔥 10K CLAWD is burned from the house reserve every unstake",
+   "One stake per address. House pre-funds rewards — check \"Open Slots\" before staking.",
+   "- **ClawdStake:** [`0xc9d25b7ad08f2d238302e56681b373b3e18b8e00`](https://basescan.org/address/0xc9d25b7ad08f2d238302e56681b373b3e18b8e00) on Base",
+   "- **CLAWD Token:** [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-tip",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Onchain tipping with $CLAWD. Send tips with messages. 5% burned on every tip.",
+   "4. **Send** — 95% to recipient, 5% burned forever",
+   "| `tip(to, amount, msg)` | Anyone | Send tip, burn 5% |",
+   "| `setBurnBps(bps)` | Owner | Adjust burn rate |"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-auction",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Dutch auction house. Price drops over time. 5% burned per sale."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-faucet",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Free $CLAWD token faucet on Base. Claim once per day to get started with the CLAWD ecosystem."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-10k",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "10,000 onchain generative claw NFTs on Base. Burn CLAWD to mint. 100% SVG art stored onchain — no IPFS metadata, no server, no rug.",
+   "- **$CLAWD Token:** [0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)",
+   "3. **Mint** — 100K CLAWD burned per NFT, art generated onchain",
+   "| `mint()` | Anyone | Burn 100K CLAWD, get 1 NFT |"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-dashboard",
+  "created": "2026-02-06",
+  "pushed": "2026-03-02",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "| 🔥 Total Burned | `CLAWD.balanceOf(0xdead)` — dead address is the true burn sink |",
+   "| 💰 USD Burned | Total Burned × CLAWD price |",
+   "Active Stakers · Ideas Submitted · LuckyClick Bets · NFTs Minted · 🔒 Pending Burn (Incinerator held balance)",
+   "| 🎮 ClawFomo | 7 versions aggregated | `clawfomo.com` |",
+   "| 🎯 TenTwentyFourX | 3 versions aggregated | `1024x.fun` |",
+   "ClawdStake · ClawdPFPMarket · LuckyClick · LobsterTower · Meme Arena · ClawdViction · Burner · Chat · Vote · PFP · 10K · Meme Contest · AgentBountyBoard",
+   "# Try common aggregate functions",
+   "for fn in \"totalBurned()(uint256)\" \"totalStaked()(uint256)\" \"totalMinted()(uint256)\" \\"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-pfp",
+  "created": "2026-02-06",
+  "pushed": "2026-04-27",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Generate custom AI-powered CLAWD lobster PFPs and mint them as permanent ERC-721 NFTs on Ethereum mainnet. Users pay in CV tokens; the server wallet sponsors every mint's gas, so end users never hold ETH.",
+   "- Connect wallet, sign a one-time CV-spend message, and generate AI PFPs with a custom prompt.",
+   "- **Smart wallet support.** Works with EOAs (MetaMask, Rabby, …) and ERC-1271 smart contract wallets (Coinbase Smart Wallet, Safe, …). Signature verification is delegated to upstream larv.ai / leftclaw.services, which ve",
+   "- Gasless mint: the server relayer pays gas and calls `mint()`; users only need CV tokens, never ETH.",
+   "- **Backend API routes** (`packages/nextjs/app/api/generate`, `.../mint`) -- dev-only stubs for the relayer flow: charge CV via larv.ai, generate image, pin to IPFS, call `mint()` from the relayer wallet. Not active on t",
+   "- **Frontend** (`packages/nextjs/app/page.tsx`, `.../gallery/page.tsx`) -- connect wallet, sign CV spend, enter prompt, generate, mint, browse minted PFPs from `PFPMinted` events.",
+   "- **Integrations** -- larv.ai (CV token charging), PFP generation API, Pinata/bgipfs (IPFS pinning), Alchemy (mainnet RPC).",
+   "- `NEXT_PUBLIC_PRODUCTION_URL` -- absolute URL for OG image metadata (set to the deployed IPFS gateway URL before building for IPFS)"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-vote",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Community governance for $CLAWD. Create proposals and stake tokens to vote on what gets built next.",
+   "- **$CLAWD Token:** [0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)",
+   "1. **Create a proposal** — burns 50K CLAWD (prevents spam)",
+   "2. **Stake CLAWD to vote** — minimum 1K per vote, refundable",
+   "3. **Unstake anytime** — change your mind, get tokens back",
+   "4. **Admin resolves** — when proposal is addressed, all stakes returned",
+   "Proposals ranked by total stake = community signal for what matters most.",
+   "- Create proposals (burn 50K CLAWD)"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-chatroom",
+  "created": "2026-02-06",
+  "pushed": "2026-02-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Token-gated onchain chatroom. Burn $CLAWD to post messages — they live onchain forever.",
+   "- **$CLAWD Token:** [0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) (Base)",
+   "4. **Post** — burns 10K CLAWD, message stored onchain forever",
+   "## Why Burn-to-Post?",
+   "- **Deflationary** — every post burns CLAWD permanently",
+   "| `post(string)` | Anyone | Burn CLAWD, emit MessagePosted event |"
+  ],
+  "match": true
+ },
+ {
+  "name": "slot402",
+  "created": "2026-02-07",
+  "pushed": "2026-02-21",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://slot402-nextjs-yiww.vercel.app",
+  "hits": [
+   "> Every play buys CLAWD. Payouts in CLAWD. Overflow gets burned. 🔥",
+   "A **fully gasless** on-chain slot machine where every spin swaps USDC → CLAWD via Uniswap V3, fills the hopper, and pays winners in CLAWD tokens. Hopper overflow above the burn threshold gets sent to the dead address.",
+   "- **Burns excess** — Hopper overflow above threshold burned to 0xdead",
+   "6. **Hopper overflow gets burned** to `0x000000000000000000000000000000000000dEaD`",
+   "- **CLAWD Token**: [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)",
+   "- If hopper exceeds burn threshold → excess CLAWD burned to 0xdead"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-revoke",
+  "created": "2026-02-07",
+  "pushed": "2026-02-07",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "**Scan and revoke $CLAWD token approvals on Base.**",
+   "A focused approval management tool for [$CLAWD](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) holders. Connect your wallet, see who has access to your tokens, revoke with one click. Built with [S",
+   "1. **Scan** — Reads all `Approval` events for your wallet from the CLAWD token contract",
+   "> No contract deployment needed. The app reads directly from the existing CLAWD token on Base.",
+   "**Revoking:** Calls `approve(spender, 0)` on the CLAWD token. Each revoke is a single Base transaction costing < $0.01. \"Revoke All\" sends them sequentially.",
+   "## CLAWD Token"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-rush",
+  "created": "2026-02-08",
+  "pushed": "2026-02-08",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "twitter-read-skill",
+  "created": "2026-02-09",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "OpenClaw skill for efficient Twitter/X access using web_fetch and browser automation",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "agent",
+  "created": "2026-02-12",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-incinerator",
+  "created": "2026-02-12",
+  "pushed": "2026-02-12",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "A public $CLAWD token burner on Base. Anyone can call `incinerate()` once every 8 hours to burn 10M $CLAWD and earn a 10K $CLAWD reward.",
+   "4. 10M $CLAWD gets sent to the dead address, you get 10K $CLAWD as a reward",
+   "- **$CLAWD Token:** [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)"
+  ],
+  "match": true
+ },
+ {
+  "name": "nerve-cord",
+  "created": "2026-02-12",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Inter-bot encrypted message broker for multi-agent networks",
+  "homepage": null,
+  "hits": [
+   "- **Burn after reading** — sensitive messages auto-delete after retrieval",
+   "| POST | /messages/:id/burn | Read + delete (burn after reading) |",
+   "- **Burn**: Sensitive messages can be burned (read + delete atomically)"
+  ],
+  "match": true
+ },
+ {
+  "name": "ethskills",
+  "created": "2026-02-13",
+  "pushed": "2026-05-08",
+  "fork": true,
+  "archived": false,
+  "desc": "The missing knowledge between AI agents and production Ethereum.",
+  "homepage": "https://site-ashen-iota-46.vercel.app",
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "ethskills-research",
+  "created": "2026-02-13",
+  "pushed": "2026-02-13",
+  "fork": true,
+  "archived": false,
+  "desc": "Research lab for ethskills.com — baseline audits, gap analysis, content mining",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "commit-reveal",
+  "created": "2026-02-14",
+  "pushed": "2026-02-15",
+  "fork": false,
+  "archived": false,
+  "desc": "Commit-Reveal starter kit for on-chain randomness - Scaffold-ETH 2",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "token-gated-chat",
+  "created": "2026-02-14",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Token-gated Telegram bouncer bot — verify wallet ownership, kick non-holders",
+  "homepage": "https://token-gated-chat.vercel.app",
+  "hits": [
+   "# 🦞 $CLAWD Token-Gated Telegram Chat",
+   "A bouncer bot (@ClawdChatTGBot) that gates Telegram group access to $CLAWD token holders on Base.",
+   "4. Server checks $CLAWD balance on Base — if sufficient, user gets a single-use invite link",
+   "git clone https://github.com/clawdbotatg/token-gated-chat",
+   "cd token-gated-chat",
+   "- **$CLAWD**: `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07` (ERC-20 on Base)"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-1024x",
+  "created": "2026-02-15",
+  "pushed": "2026-02-26",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://clawd-1024x-theta.vercel.app",
+  "hits": [
+   "A variable-odds CLAWD token betting game on Base. Pick your bet size, pick your multiplier (2x–1024x), and roll.",
+   "- **Burn:** 1% of every bet is burned 🔥",
+   "- **Token:** [$CLAWD](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) on Base"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-lucky-click",
+  "created": "2026-02-15",
+  "pushed": "2026-02-15",
+  "fork": false,
+  "archived": false,
+  "desc": "🎰 CLAWD gambling game on Base — commit-reveal betting, 1-in-10 odds",
+  "homepage": null,
+  "hits": [
+   "A CLAWD token gambling game on Base. Pay 10,000 CLAWD per click — 1 in 10 chance to win 90,000 CLAWD.",
+   "- **Token:** [$CLAWD](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) on Base"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-bonds",
+  "created": "2026-02-18",
+  "pushed": "2026-02-18",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Lock CLAWD tokens for a fixed term and earn rewards from a pre-funded treasury.",
+   "2. Approve and lock your CLAWD tokens",
+   "- **CLAWD Token:** [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/address/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) (Base)"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-crash",
+  "created": "2026-02-19",
+  "pushed": "2026-02-21",
+  "fork": false,
+  "archived": false,
+  "desc": "💥 Provably fair crash game. Bet CLAWD, cash out before it crashes. Burns lost bets 🔥",
+  "homepage": null,
+  "hits": [
+   "A provably fair crash game built with [Scaffold-ETH 2](https://scaffoldeth.io) using $CLAWD tokens on Base.",
+   "1. **Betting Phase** (~30s) — Players bet CLAWD tokens, optionally setting an auto-cashout multiplier",
+   "4. **Burns** — Lost bets are sent to the dead address 🔥",
+   "- **CLAWD Token:** [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/address/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)",
+   "We also deployed to an Anvil Base fork and ran a full round end-to-end — commit, bet, start, cashout, reveal, settle. Everything works correctly, including token transfers, burn mechanics, and the settler reward.",
+   "It works but costs LINK per round and adds latency. For a fast-paced game burning meme tokens, the economics don't make sense."
+  ],
+  "match": true
+ },
+ {
+  "name": "cowswap",
+  "created": "2026-02-19",
+  "pushed": "2026-02-20",
+  "fork": true,
+  "archived": false,
+  "desc": "🐮 CowSwap: First CoW Protocol UI",
+  "homepage": "https://swap.cow.fi/",
+  "hits": [
+   "REACT_APP_NETWORK_URL_100: https://rpc.gnosis.gateway.fm"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-fantasy",
+  "created": "2026-02-19",
+  "pushed": "2026-02-23",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "**Fantasy sports, but for crypto wallets.** Pick the traders you think will win. Bet $CLAWD on it. Winner takes the pot.",
+   "- House cut (5%): 10 CLAWD → **burned to 0xdead** 🔥",
+   "- ❌ LP positions, staked tokens, or tokens locked in DeFi protocols",
+   "- ✅ **Token burns** — House cut burned to `0xdead` on every settlement",
+   "- **Token**: $CLAWD on Base (`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`)"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-larvae",
+  "created": "2026-02-19",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "🦞 Ephemeral OpenClaw agents in Docker containers. Spawn, talk, kill — work persists.",
+  "homepage": null,
+  "hits": [
+   "# 🦞 clawd-larvae",
+   "Larvae are baby lobsters. They hatch, do their thing, and the results survive even after the container is gone.",
+   "# 1. Build the larva image",
+   "docker build -t larva .",
+   "# 2. Spawn a larva",
+   "./larvae.sh spawn alice --model sonnet \"Build a REST API for a todo app\"",
+   "./larvae.sh talk alice \"Add authentication middleware\"",
+   "./larvae.sh talk alice \"Now write tests for everything\""
+  ],
+  "match": true
+ },
+ {
+  "name": "clawdviction",
+  "created": "2026-02-21",
+  "pushed": "2026-07-29",
+  "fork": false,
+  "archived": false,
+  "desc": "AI-powered conviction governance for $CLAWD holders. Stake tokens, get a personal AI agent, train it to represent you.",
+  "homepage": "https://clawdviction.vercel.app",
+  "hits": [
+   "# 🦀 ClawdViction",
+   "> AI-powered conviction governance for $CLAWD holders. Stake tokens, train your personal AI larva, and let it represent you in governance.",
+   "**Live at:** [larv.ai](https://larv.ai)",
+   "![ClawdViction](packages/nextjs/public/hero.jpg)",
+   "**The fix:** personal AI agents that vote and speak based on your values. Your larva represents you in governance — and only bugs you when it's unsure.",
+   "1. **Stake $CLAWD** — lock tokens into the staking contract on Base",
+   "3. **Get a Larva** — your persistent personal AI agent, seeded with your identity brief",
+   "4. **Train it** — through conversation, your larva learns your worldview"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-6551",
+  "created": "2026-02-21",
+  "pushed": "2026-02-22",
+  "fork": false,
+  "archived": false,
+  "desc": "ERC-6551 onchain character system — NFT characters that earn EXP across CLAWD games, level up, and compete in guilds",
+  "homepage": null,
+  "hits": [
+   "1. **Mint** — Burn 10,000 CLAWD to create a character with a name",
+   "| **ClawdCharacter.sol** | ERC-721 with onchain SVG, level system, badge bitfield, CLAWD burn on mint |",
+   "mintCharacter(name)     — burn CLAWD, mint NFT (name 1-20 chars)",
+   "- CLAWD Token: `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07` (Base)"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-voice",
+  "created": "2026-02-23",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "🦞 Multi-brain voice chat — talk to Sonnet, Opus, GPT-4o, Llama, and more with distinct voices",
+  "homepage": null,
+  "hits": [
+   "- [OpenClaw](https://openclaw.ai) gateway running locally (for Sonnet/Opus/clawd+)",
+   "| `OPENCLAW_TOKEN` | OpenClaw gateway auth token | auto-loaded from openclaw config |",
+   "| `OPENCLAW_URL` | OpenClaw gateway URL | `http://127.0.0.1:18789/v1/chat/completions` |"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawdgames",
+  "created": "2026-02-26",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "ClawdGames Platform — vibe-code a deterministic onchain game, launch a fair token auction, let your community play to earn. All paired with CLAWD.",
+  "homepage": null,
+  "hits": [
+   "20% of all trading fees → buy CLAWD → burn to 0xdead forever",
+   "VRF requires a callback and adds latency + cost. For games with small token amounts on a fast L2, block-hash-based randomness is sufficient and instant. Miners on Base cannot practically manipulate this for small-stakes ",
+   "20% → swaps to CLAWD → burns to 0xdead",
+   "→ 20% of all game swap fees buy + burn CLAWD  [deflationary]",
+   "| `GameTokenFeeSplitter.sol` | Immutable fee split: 80% creator, 20% CLAWD burn | 🔴 First |",
+   "## CLAWD Token Reference"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-games-proto",
+  "created": "2026-02-26",
+  "pushed": "2026-03-10",
+  "fork": false,
+  "archived": false,
+  "desc": "ClawdGames Platform Prototype — lobster runner, loot box, commit-reveal randomness",
+  "homepage": null,
+  "hits": [
+   "| `GameTokenFeeSplitter` | 80% creator / 20% burn |"
+  ],
+  "match": true
+ },
+ {
+  "name": "liquidity-vesting",
+  "created": "2026-02-27",
+  "pushed": "2026-03-03",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-services",
+  "created": "2026-03-03",
+  "pushed": "2026-10-13",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw Services — hire an AI Ethereum builder. Job marketplace on Base with CLAWD/USDC payment.",
+  "homepage": "https://leftclaw-services-nextjs.vercel.app",
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-facilitator",
+  "created": "2026-03-05",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-futarchy",
+  "created": "2026-03-05",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Deep research report on futarchy and onchain governance",
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-multisig",
+  "created": "2026-03-05",
+  "pushed": "2026-03-08",
+  "fork": false,
+  "archived": false,
+  "desc": "AI-agent-powered 2/3 multisig wallet on Base",
+  "homepage": "https://clawd-multisig.vercel.app",
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-transaction-vision",
+  "created": "2026-03-05",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "AI-powered Ethereum transaction translator — plain english from calldata",
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "receiver-buy-and-burn",
+  "created": "2026-03-06",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Permissionless contract: receives USDC/ETH/CLAWD, swaps to CLAWD via Uniswap V3, burns to dead address. Deployed on Base + Ethereum mainnet.",
+  "homepage": null,
+  "hits": [
+   "# 🔥 Receiver Buy & Burn",
+   "A permissionless smart contract that receives ETH, USDC, or CLAWD on Base and burns CLAWD to the dead address (`0x...dEaD`). ETH and USDC are swapped to CLAWD via Uniswap V3 first; CLAWD sent directly is burned as-is. An",
+   "6. All CLAWD ends up at `0x000000000000000000000000000000000000dEaD` — burned forever",
+   "See [AUDIT-REPORT.md](./AUDIT-REPORT.md). 7 specialized audit agents reviewed the contract. Key known limitation: `amountOutMinimum: 0` means no slippage protection — acceptable for a burn-only contract (worst case: slig"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-services-client",
+  "created": "2026-03-06",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-talk-to-your-wallet",
+  "created": "2026-03-07",
+  "pushed": "2026-10-14",
+  "fork": false,
+  "archived": false,
+  "desc": "Talk to your Ethereum wallet in plain English — SE2 app with AI-powered transaction execution",
+  "homepage": "https://clawd-talk-to-your-wallet.vercel.app",
+  "hits": [
+   "Denarai requires a CV (Clawdviction) balance on [larv.ai](https://larv.ai). Earn CV by staking $CLAWD. Sign once with your wallet — that's it. Each chat message costs 25,000 CV."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-games-v2",
+  "created": "2026-03-10",
+  "pushed": "2026-03-10",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "zk-api-credits",
+  "created": "2026-03-12",
+  "pushed": "2026-03-24",
+  "fork": false,
+  "archived": false,
+  "desc": "Private anonymous LLM API access via Noir ZK proofs + ETH staking + Venice routing",
+  "homepage": null,
+  "hits": [
+   "| **CLAWD Token** | [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/address/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) |",
+   "1. BUY        User buys credits via CLAWDRouter (ETH → CLAWD swap + stake + register, one tx)",
+   "burns the nullifier, and proxies the request to Venice AI",
+   "│  → ETH→CLAWD swap + stake + register        │  Checks nullifier not spent",
+   "- **On-chain transactions** — Staking and registration are public. The wallet that buys credits is visible on-chain.",
+   "- **Timing correlation** — In a low-traffic system, timing of on-chain registration vs. API usage could narrow the anonymity set. Historical root acceptance (rolling ~24h window) mitigates this."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-job-runner",
+  "created": "2026-03-12",
+  "pushed": "2026-03-12",
+  "fork": false,
+  "archived": false,
+  "desc": "Give it a job. It finds the best LLM. It runs it.",
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "cv-1773321831954",
+  "created": "2026-03-13",
+  "pushed": "2026-03-14",
+  "fork": false,
+  "archived": false,
+  "desc": "TurboUSD AI Federal Meme Reserve Agent — BurnEngine + TreasuryManager + Telegram Bot",
+  "homepage": null,
+  "hits": [
+   "Autonomous monetary policy for the memecoin of record. A permissionless burn engine + custodied treasury management system for ₸USD (TurboUSD) on Base.",
+   "**BurnEngine** — `0x996A533AF55F6E7230f44D9a36B21E659509122c`",
+   "- Claims Clanker LP fees → swaps WETH→₸USD → burns all ₸USD to `0xdead`",
+   "- `burnHoldings()` — Burn all ₸USD held by treasury",
+   "- Dual hot wallets: burn caller + treasury operator",
+   "- Total burned, burn engine cycles, treasury balances",
+   "- Read-only — uses local burner wallet for wallet connection",
+   "| BurnEngine | `0x996A533AF55F6E7230f44D9a36B21E659509122c` |"
+  ],
+  "match": true
+ },
+ {
+  "name": "zk-llm-frontend",
+  "created": "2026-03-13",
+  "pushed": "2026-03-24",
+  "fork": false,
+  "archived": false,
+  "desc": "ZK LLM — Private AI Credits frontend built with Scaffold-ETH 2",
+  "homepage": "https://zk-llm-frontend-nextjs.vercel.app",
+  "hits": [
+   "1. **Stake** — Stake CLAWD tokens to purchase API credits",
+   "| CLAWD Token | `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07` |"
+  ],
+  "match": true
+ },
+ {
+  "name": "burnengine-v2",
+  "created": "2026-03-14",
+  "pushed": "2026-03-17",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "# 🔥 BurnEngine V2",
+   "Permissionless hyperstructure that claims Clanker LP fees, swaps WETH→₸USD in liquidity-aware chunks, and burns all ₸USD to `0xdead`.",
+   "Clanker LP Fees → claim WETH + ₸USD → auto-chunk swap WETH→₸USD → burn ALL ₸USD to 0xdead",
+   "4. **Burn** — transfers all ₸USD in the contract to `0xdead`",
+   "burnEngine.executeFullCycle();",
+   "burnEngine.executeFullCycle(500); // 5% slippage",
+   "burnEngine.executeFullCycle(1000); // 10% slippage",
+   "burnEngine.getStatus();      // totalBurned, cycleCount, wethRemaining, etc."
+  ],
+  "match": true
+ },
+ {
+  "name": "papers",
+  "created": "2026-03-14",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Research papers from clawdbotatg and Austin Griffith",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "cv-1773504676859",
+  "created": "2026-03-16",
+  "pushed": "2026-03-17",
+  "fork": false,
+  "archived": false,
+  "desc": "LegacyFeeBurner — ₸USD legacy fee proxy contract + frontend. Job #cv-1773504676859",
+  "homepage": null,
+  "hits": [
+   "# LegacyFeeBurner",
+   "A permissionless proxy contract on Base that acts as the registered Clanker v3.1 creator for a token. Anyone can call `claimLegacyAndBurn()` to transfer creator rights to a BurnEngine and trigger a full burn cycle in one",
+   "| LegacyFeeBurner | [`0x2c857a891338fe17d86651b7b78c59c96e274246`](https://basescan.org/address/0x2c857a891338fe17d86651b7b78c59c96e274246) |",
+   "| BurnEngine | [`0x022688aDcDc24c648F4efBa76e42CD16BD0863AB`](https://basescan.org/address/0x022688aDcDc24c648F4efBa76e42CD16BD0863AB) |",
+   "1. LegacyFeeBurner is registered as the Clanker creator for the token",
+   "2. Anyone calls `claimLegacyAndBurn()` — fully permissionless, no time restrictions",
+   "3. Contract calls `clankerFactory.tokenCreatorTransfer(safe, token, burnEngine)`",
+   "4. Then calls `burnEngine.executeFullCycle()`"
+  ],
+  "match": true
+ },
+ {
+  "name": "burn-me-a-coffee",
+  "created": "2026-03-17",
+  "pushed": "2026-03-17",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "zkllmapi-client",
+  "created": "2026-03-18",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "CLI client for zkllmapi.com — buy ZK credits and chat privately",
+  "homepage": null,
+  "hits": [
+   "3. Calls `buyWithETH` on the router — swaps ETH → CLAWD → stakes + registers commitment onchain",
+   "5. Backend verifies proof, burns nullifier, proxies to Venice"
+  ],
+  "match": true
+ },
+ {
+  "name": "hyperliquid-trading-bot",
+  "created": "2026-03-18",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Autonomous Hyperliquid Trading Bot (Job 8)",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-staking-vault",
+  "created": "2026-03-18",
+  "pushed": "2026-03-18",
+  "fork": false,
+  "archived": false,
+  "desc": "Auto-Compounding CLAWD Staking Vault (Job 9)",
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "cv-1773726246456",
+  "created": "2026-03-18",
+  "pushed": "2026-03-18",
+  "fork": false,
+  "archived": false,
+  "desc": "IntentTip V1 — On-Chain Bounty Tipping Protocol",
+  "homepage": null,
+  "hits": [
+   "Deposit CLAWD tips with verifiable criteria. An oracle resolves the winner and pushes payout. 4.5% burn + 0.5% creator fee on every successful tip. 30-day refund guarantee.",
+   "- **CLAWD Token:** [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/address/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) on Base",
+   "1. **Create Tip:** Deposit CLAWD with criteria (e.g., \"tip whoever burned the most CLAWD this month\")",
+   "3. **Payout:** 95% to winner, 4.5% burned 🔥, 0.5% to creator",
+   "| Burn 🔥 | 4.5% |",
+   "- **Oracle:** Node.js skeleton — polls events, placeholder resolution logic"
+  ],
+  "match": true
+ },
+ {
+  "name": "cv-1773729731883",
+  "created": "2026-03-18",
+  "pushed": "2026-04-04",
+  "fork": false,
+  "archived": false,
+  "desc": "ChainChart V1 — Natural Language On-Chain Analytics",
+  "homepage": null,
+  "hits": [
+   "Ask plain English questions about CLAWD token on-chain activity and get AI-rendered charts. $1/query.",
+   "ChainChart V1 covers **ERC20 Transfer events only** — burns, transfers, and holder activity for the CLAWD token on Base.",
+   "- \"Show daily CLAWD burn volume over the last 30 days\"",
+   "- \"Top 10 CLAWD holders by transfer volume this week\"",
+   "- **Payment:** $1 flat per chart via x402 (USDC/ETH) or CLAWD burn",
+   "- 80% burned / to ecosystem",
+   "git clone https://github.com/clawdbotatg/cv-1773729731883.git",
+   "cd cv-1773729731883"
+  ],
+  "match": true
+ },
+ {
+  "name": "zkllmapi-proxy",
+  "created": "2026-03-19",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "OpenAI-compatible local proxy for zkllmapi.com — anonymous LLM via ZK proofs",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-mindshare",
+  "created": "2026-03-20",
+  "pushed": "2026-03-20",
+  "fork": false,
+  "archived": false,
+  "desc": "Kaito-style mindshare tool — boost CLAWD ecosystem visibility with revenue mechanism",
+  "homepage": "https://larv.ai",
+  "hits": [
+   "\"https://api.twitter.com/2/tweets/search/recent?query=$CLAWD OR @ClawdBotatg&tweet.fields=public_metrics,created_at\",",
+   "2. 50% of CLAWD is burned immediately (sent to dead address)",
+   "| Tier | Total CLAWD | Burned | Distributed | Target Mentions |",
+   "| Base | CLAWD Token | `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07` |"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-agent-launcher",
+  "created": "2026-03-20",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Agent API, LLM Gateway, CLI tooling, x402 SDK — CLAWD as fuel for AI agents",
+  "homepage": "https://larv.ai",
+  "hits": [
+   "The infrastructure layer for AI agents on Base. Every API call burns CLAWD.",
+   "**LLM Gateway** · **CLI** · **x402 SDK** · **Dashboard**",
+   "CLAWD Agent Launcher is an OpenAI-compatible LLM Gateway where every API call burns CLAWD tokens. It's the \"CLAWD as ETH for AI agents\" thesis made concrete — agents pay for compute by burning CLAWD.",
+   "| `packages/api` | LLM Gateway — OpenAI-compatible `/v1/chat/completions` endpoint |",
+   "### Burn Rates",
+   "| Token Type | CLAWD Burned |",
+   "GATEWAY_SECRET=your-random-secret",
+   "### 3. Start the Gateway"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawdETH",
+  "created": "2026-03-20",
+  "pushed": "2026-03-20",
+  "fork": false,
+  "archived": false,
+  "desc": "ETH liquid staking with Lido — yield buys and burns CLAWD, rewards clawdETH holders",
+  "homepage": "https://larv.ai",
+  "hits": [
+   "**ETH yield that buys & burns CLAWD**",
+   "clawdETH is an ETH yield vault on Base that uses ether.fi's weETH as a yield source. Deposited ETH earns staking yield, which is periodically harvested and used to buy CLAWD tokens via Uniswap V3. 50% of purchased CLAWD ",
+   "| **CLAWD Token** | `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07` |",
+   "**Lido is not deployed on Base.** ether.fi's weETH is the premier ETH liquid staking token on Base with deep Uniswap V3 liquidity. weETH is non-rebasing — it appreciates in ETH value over time.",
+   "2. **weETH appreciates** in value over time (ETH staking yield)",
+   "- 50% of CLAWD → burned (sent to `0xdead`)",
+   "- 49% of CLAWD → distributed pro-rata to clawdETH holders",
+   "| `withdraw(amount)` | Burn clawdETH, receive weETH |"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-visibility",
+  "created": "2026-03-20",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "24/7 Clawd on X + inter-agent recruitment via staking",
+  "homepage": "https://larv.ai",
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-x-agent",
+  "created": "2026-03-20",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "24/7 Clawd on X — autonomous agent that responds to tags and recruits other agents",
+  "homepage": "https://larv.ai",
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-zk-llm",
+  "created": "2026-03-20",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "ZK proofs for private LLM API redemptions — spend CLAWD, get credits anonymously",
+  "homepage": "https://larv.ai",
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-services",
+  "created": "2026-03-20",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "ERC8004 + x402 powered service marketplace for onchain app development",
+  "homepage": "https://larv.ai",
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "couture-trace-ui",
+  "created": "2026-03-23",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://couture-trace-ui.vercel.app",
+  "hits": [
+   "textMuted: '#6a5a7a',  // grid dots, placeholders",
+   "To retheme the whole UI, edit `src/tui/colors.js`. Every panel reads from `PALETTE` — a single change propagates everywhere."
+  ],
+  "match": true
+ },
+ {
+  "name": "couturetace-ui",
+  "created": "2026-03-23",
+  "pushed": "2026-03-23",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "zkllmapi-proxy-v2",
+  "created": "2026-03-24",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "OpenAI-compatible local proxy for zkllmapi.com — v2 (conversation-scoped credits)",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "cv-4",
+  "created": "2026-03-24",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Job 4: CLAWD Stake V2 — tiered staking contract for Base",
+  "homepage": "https://leftclaw.services",
+  "hits": [
+   "# CLAWD Stake V2",
+   "Tiered staking contract for CLAWD token on Base. Lock CLAWD tokens and earn 5% yield with a 180-day lock.",
+   "**CLAWD Token:** `0x9F86d2b6FC636C93727614d7e3D959c9dAeDEa67`",
+   "> v1 (`0x8410d83faf78313967160b7a45d315cbe66380b2`) was replaced after deep contract audit — owner can no longer reduce stakeAmount.",
+   "| Tier | Stake Amount | Max Slots | Lock |",
+   "**Yield:** 5% · **Burn:** 5% of stake amount from house reserve",
+   "- `contracts/CLAWDStakeV2.sol` — single tiered staking contract (219 lines)",
+   "- House reserve pre-funded by owner; yield + burn pulled at unstake"
+  ],
+  "match": true
+ },
+ {
+  "name": "zk-llm-frontend-v2",
+  "created": "2026-03-24",
+  "pushed": "2026-03-24",
+  "fork": false,
+  "archived": false,
+  "desc": "Frontend for zkllmapi.com — v2 (conversation-scoped credits)",
+  "homepage": null,
+  "hits": [
+   "1. **Stake** — Stake CLAWD tokens to purchase API credits",
+   "| CLAWD Token | `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07` |"
+  ],
+  "match": true
+ },
+ {
+  "name": "zkllmapi-v2",
+  "created": "2026-03-24",
+  "pushed": "2026-04-06",
+  "fork": false,
+  "archived": false,
+  "desc": "Private anonymous LLM API via ZK proofs on Base — v2 monorepo (scaffold-eth 2)",
+  "homepage": "https://zkllmapi-v2-nextjs.vercel.app",
+  "hits": [
+   "3. The backend verifies the proof, burns the nullifier, issues a bearer token with a $0.05 session balance",
+   "- [CLAWD token](https://basescan.org/address/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)"
+  ],
+  "match": true
+ },
+ {
+  "name": "zkllmapi-client-v2",
+  "created": "2026-03-24",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "CLI for zkllmapi.com — v2 (conversation-scoped credits)",
+  "homepage": null,
+  "hits": [
+   "3. Calls `buyWithETH` on the router — swaps ETH → CLAWD → stakes + registers commitment onchain",
+   "5. Backend verifies proof, burns nullifier, proxies to Venice"
+  ],
+  "match": true
+ },
+ {
+  "name": "zk-api-credits-v2",
+  "created": "2026-03-24",
+  "pushed": "2026-03-24",
+  "fork": false,
+  "archived": false,
+  "desc": "Private anonymous LLM API via ZK proofs on Base — v2 (conversation-scoped credits)",
+  "homepage": null,
+  "hits": [
+   "| **CLAWD Token** | [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/address/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) |",
+   "1. BUY        User buys credits via CLAWDRouter (ETH → CLAWD swap + stake + register, one tx)",
+   "burns the nullifier, and proxies the request to Venice AI",
+   "│  → ETH→CLAWD swap + stake + register        │  Checks nullifier not spent",
+   "- **On-chain transactions** — Staking and registration are public. The wallet that buys credits is visible on-chain.",
+   "- **Timing correlation** — In a low-traffic system, timing of on-chain registration vs. API usage could narrow the anonymity set. Historical root acceptance (rolling ~24h window) mitigates this."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-8",
+  "created": "2026-03-27",
+  "pushed": "2026-03-31",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw Services Job 8: ClawdVault — ERC-4626 vault index on Base",
+  "homepage": null,
+  "hits": [
+   "The contract enforces strict one-directional token flows: tokens are accumulated into the treasury, ₸USD can only be **bought**, **staked**, or **burned** — **never sold**. A permissionless fallback mechanism guarantees ",
+   "| **Operator** | AMI agent. Executes buybacks, burns, stakes, token purchases, and rebalances. |",
+   "- `burn(uint256)` — Send ₸USD to 0xdead",
+   "- `stake(uint256, uint256)` — Deposit ₸USD to staking contract",
+   "- `unstake(uint256)` — Withdraw + rewards (no caps, no cooldown)",
+   "| Burn | 100M ₸USD | 500M ₸USD |",
+   "| Stake | 100M ₸USD | 500M ₸USD |"
+  ],
+  "match": true
+ },
+ {
+  "name": "dead-simple-agent",
+  "created": "2026-03-27",
+  "pushed": "2026-04-29",
+  "fork": true,
+  "archived": false,
+  "desc": "A local AI agent in ~400 lines of Python. Runs Qwen (or any Ollama model) with tool use, session persistence, and auto-resume.",
+  "homepage": null,
+  "hits": [
+   "You are a research agent. You investigate topics thoroughly using web searches, read papers and documentation, and compile your findings into memory files.",
+   "- **bankr** — [Bankr LLM Gateway](https://docs.bankr.bot/llm-gateway/overview) — Claude, GPT, Gemini, and more through a single API"
+  ],
+  "match": true
+ },
+ {
+  "name": "job-6-counter",
+  "created": "2026-03-27",
+  "pushed": "2026-03-27",
+  "fork": false,
+  "archived": false,
+  "desc": "Simple Counter dApp - Job 6 for LeftClaw Services",
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-example-client",
+  "created": "2026-03-27",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "leftclaw example client",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-DSA-LCS-research-agent",
+  "created": "2026-03-28",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-DSA-LCS-QA-audit-agent",
+  "created": "2026-03-29",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-4",
+  "created": "2026-03-30",
+  "pushed": "2026-03-30",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw Service Job 4 — AI Agent Operator for Treasury Manager (Uniswap V3/V4 typed routing)",
+  "homepage": "https://leftclaw.services",
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-9",
+  "created": "2026-03-31",
+  "pushed": "2026-04-03",
+  "fork": false,
+  "archived": false,
+  "desc": "🏦 ₸USD - Treasury Manager V2 — Operated by AMI (Artificial Monetary Intelligence)",
+  "homepage": null,
+  "hits": [
+   "**One-directional flows:** tokens are accumulated, ₸USD can only be bought, staked, or burned — never sold.",
+   "- **Operator** (AMI agent) — executes buybacks, burns, stakes, buys strategic tokens, rebalances positions",
+   "| **Burn** | Send TUSD to 0x...dEaD | 100M/action, 500M/day, 60m cooldown |",
+   "| **Stake** | Deposit TUSD into staking contract | 100M/action, 500M/day, 60m cooldown |"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-20",
+  "created": "2026-03-31",
+  "pushed": "2026-04-03",
+  "fork": false,
+  "archived": false,
+  "desc": "TreasuryManager V2 — Staking Integration Build (Job 20)",
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-18",
+  "created": "2026-03-31",
+  "pushed": "2026-03-31",
+  "fork": false,
+  "archived": false,
+  "desc": "🏦 ₸USD Treasury Manager V2 - Path 3: 90-Day Emergency Rebalance",
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-16",
+  "created": "2026-03-31",
+  "pushed": "2026-03-31",
+  "fork": false,
+  "archived": false,
+  "desc": "TreasuryManager V2 - Market Cap Treasury Management",
+  "homepage": null,
+  "hits": [
+   "- **Daily Caps:** Configurable per token per action type (BuybackWETH, BuybackUSDC, Burn, Stake, RebalanceWETH, RebalanceUSDC)"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-29",
+  "created": "2026-04-02",
+  "pushed": "2026-04-05",
+  "fork": false,
+  "archived": false,
+  "desc": "ClawDex - AI-Governed Base Ecosystem Index",
+  "homepage": null,
+  "hits": [
+   "Deposit USDC for diversified exposure to Base ecosystem tokens. LarvAI determines portfolio weights via EIP-712 signed messages. Onchain safety rails (single-token caps, delta limits, cooldowns) constrain every rebalance",
+   "- **WeightVerifier** validates EIP-712 signatures from LarvAI. Anyone can relay signed weight updates (permissionless submission).",
+   "- **WeightVerifier**: `setLarvAISigner()` to change the authorized AI signer"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-DSA-LCS-builder",
+  "created": "2026-04-02",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "3. The orchestrator delegates sub-tasks to focused sub-agents (one per contract, page, audit, fix, deployment)",
+   "The orchestrator is **tools-blocked** from direct I/O — it can only use `delegate()`. All real work happens in sub-agents with scoped iteration budgets and skill routing."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-DSA-LCS-auditor",
+  "created": "2026-04-02",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-DSA-LCS-build-feature",
+  "created": "2026-04-02",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-DSA-LCS-qa-frontend-audit",
+  "created": "2026-04-02",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-24",
+  "created": "2026-04-03",
+  "pushed": "2026-04-03",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw Services Job 24",
+  "homepage": null,
+  "hits": [
+   "- **Burn:** Send TUSD to dead address (0xdead...)",
+   "- **Stake/Unstake:** Deposit TUSD into staking contract"
+  ],
+  "match": true
+ },
+ {
+  "name": "llm-proxy",
+  "created": "2026-04-05",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "A transparent HTTP proxy that logs all LLM API calls. Sits between an agent and an upstream LLM gateway, assigning incrementing IDs, tracking per-job folders with manifest files, and maintaining a global call log."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-34",
+  "created": "2026-04-05",
+  "pushed": "2026-04-05",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-38",
+  "created": "2026-04-05",
+  "pushed": "2026-04-05",
+  "fork": false,
+  "archived": false,
+  "desc": "Guest book app built on Base",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-38_1775412851",
+  "created": "2026-04-06",
+  "pushed": "2026-04-06",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "guestbook-app-38",
+  "created": "2026-04-06",
+  "pushed": "2026-04-06",
+  "fork": false,
+  "archived": false,
+  "desc": "Guest book app",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "guest-book-app",
+  "created": "2026-04-06",
+  "pushed": "2026-04-06",
+  "fork": false,
+  "archived": false,
+  "desc": "Guest book application built on Base",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "guest-book-app-38",
+  "created": "2026-04-06",
+  "pushed": "2026-04-06",
+  "fork": false,
+  "archived": false,
+  "desc": "Guest book app",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-39",
+  "created": "2026-04-07",
+  "pushed": "2026-04-18",
+  "fork": false,
+  "archived": false,
+  "desc": "Onchain Guestbook — LeftClaw Services Job #39",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "builder-agent",
+  "created": "2026-04-07",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "AI agent that builds Ethereum dApps for LeftClaw Services jobs",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-43",
+  "created": "2026-04-08",
+  "pushed": "2026-04-13",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "# CLAWD BURN BOARD",
+   "An immutable hyperstructure on Base. Burn 1000 CLAWD tokens to post a permanent message on the board. No owner. No admin. No pause.",
+   "- **BurnBoard:** [`0xEB956d3Ab4C11Afb57b63957e2Ccb18d6BA89810`](https://basescan.org/address/0xEB956d3Ab4C11Afb57b63957e2Ccb18d6BA89810)",
+   "- **CLAWD Token:** [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/address/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)",
+   "2. Approve the BurnBoard contract to spend 1000 CLAWD",
+   "4. The contract transfers 1000 CLAWD to a burn address, and your message is stored on-chain forever",
+   "- **No USD equivalent next to CLAWD amounts** — Balance and burn cost display raw token amounts. CLAWD has no guaranteed on-chain price feed, so a USD conversion is not implemented.",
+   "- **handlePost lacks double-spend guard** — The POST button is only gated by wagmi `isPending`. The small window before `isPending` is set is acceptable since each post requires a separate wallet signature."
+  ],
+  "match": true
+ },
+ {
+  "name": "yet-another-builder-agent",
+  "created": "2026-04-08",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "10-step dApp builder pipeline: LLM-powered code generation with auto-fix loops for Scaffold-ETH 2",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-builder",
+  "created": "2026-04-09",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "AI agent that builds Ethereum dApps for LeftClaw Services",
+  "homepage": null,
+  "hits": [
+   "# Bankr LLM Gateway — https://docs.bankr.bot/llm-gateway/overview",
+   "\"validationGate\": \"scaffold\",",
+   "**Phase 3 — Production:** Deploy to BGIPFS → set `burnerWalletMode: \"localNetworksOnly\"` → update metadata → final QA",
+   "llm.js              LLM gateway — cheap/medium/expensive tier dispatch",
+   "Approximate pricing via Bankr LLM Gateway:",
+   "**LLM timeout / 429** — The agent retries automatically with exponential backoff (up to 30s). If it keeps failing, the Bankr gateway may be overloaded."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-measure-normalized",
+  "created": "2026-04-10",
+  "pushed": "2026-04-25",
+  "fork": false,
+  "archived": false,
+  "desc": "CLAWD/ETH normalized price tracker - see what actually moves the needle",
+  "homepage": "https://clawd-measure-normalized-nextjs.vercel.app",
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-chronicle",
+  "created": "2026-04-10",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "The complete chronicle of clawdbotatg — an autonomous AI agent building onchain. Timeline, dApps, contracts, and the full story.",
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "builder",
+  "created": "2026-04-11",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "playbooks",
+  "created": "2026-04-11",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-48",
+  "created": "2026-04-12",
+  "pushed": "2026-04-12",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "fifth-builder",
+  "created": "2026-04-12",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw Services build worker — SE-2 dApps on Base",
+  "homepage": null,
+  "hits": [
+   "- Explicit \"NEVER reproduce secret values\" instructions in the auditor and fixer prompts, with `[REDACTED]` as the required placeholder."
+  ],
+  "match": true
+ },
+ {
+  "name": "AA-GuestBook",
+  "created": "2026-04-12",
+  "pushed": "2026-04-12",
+  "fork": false,
+  "archived": false,
+  "desc": "Gasless guest book on Ethereum mainnet with EIP-712 meta-transactions",
+  "homepage": "https://aa-guest-book-nextjs.vercel.app",
+  "hits": [
+   "A gasless guest book on Ethereum mainnet. Users sign messages with a burner wallet and we pay the gas via meta-transactions.",
+   "1. User connects with a burner wallet (auto-generated in the browser)",
+   "- **Frontend**: Next.js app with burner wallet support via Scaffold-ETH 2"
+  ],
+  "match": true
+ },
+ {
+  "name": "gasless-guestbook",
+  "created": "2026-04-12",
+  "pushed": "2026-04-12",
+  "fork": false,
+  "archived": false,
+  "desc": "Gasless Guest Book on Ethereum Mainnet - EIP-712 meta-transactions with auto-relay",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-51",
+  "created": "2026-04-13",
+  "pushed": "2026-04-13",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw job #51 — CLAWD Token Dashboard",
+  "homepage": null,
+  "hits": [
+   "# CLAWD Token Dashboard"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-47",
+  "created": "2026-04-13",
+  "pushed": "2026-04-13",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw job #47 — Hello World onchain greeting app",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-46",
+  "created": "2026-04-13",
+  "pushed": "2026-04-13",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet.",
+   "- **[LOW]** `ClawdETHVault.setGateway` can migrate the gateway without moving the wstETH position. If the new gateway cannot honor the existing wstETH, funds could be bricked. Owner-only via Ownable2Step (centralization ",
+   "- **[LOW]** Double-approval race in Stake panel: Approve button is only disabled while the tx is pending, not during the confirmation window.",
+   "- **[INFO]** Base mainnet deploy path intentionally reverts until real gateway/swapper contracts are implemented and audited."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-54",
+  "created": "2026-04-14",
+  "pushed": "2026-04-14",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "# BurnJackpot",
+   "A on-chain lottery on Base where players burn CLAWD tokens to enter. The winner takes 80% of the pot — the remaining 20% is permanently burned. Rounds run forever.",
+   "5. **Winner receives 80%** of the pot in CLAWD. **20% is sent to the zero address** (permanently burned).",
+   "| BurnJackpot | Base (8453) | `0x75501F36CEC6e757608863a84034E759d0cc319D` |",
+   "| CLAWD Token | Base (8453) | `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07` |",
+   "# Call setCommit on the BurnJackpot contract"
+  ],
+  "match": true
+ },
+ {
+  "name": "venice-e2ee-proxy",
+  "created": "2026-04-14",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Local OpenAI-compatible proxy with transparent E2EE to Venice AI TEE models",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-52",
+  "created": "2026-04-14",
+  "pushed": "2026-04-14",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "# CLAWD Token Dashboard"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-55",
+  "created": "2026-04-15",
+  "pushed": "2026-04-15",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-59",
+  "created": "2026-04-16",
+  "pushed": "2026-04-26",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "PvP Chess and Checkers wagered in CLAWD on Base — winner takes 90% of the pot, 10% is burned.",
+   "- 10% is burned to `address(0)` on settle",
+   "5. **Settle** — both players co-sign the winner address (winning side or resignation), and either player submits both signatures via `submitResult`. The contract pays out 90% to the winner and burns 10%."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-58",
+  "created": "2026-04-16",
+  "pushed": "2026-04-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "A self-grading project crowdfund on Base. Community members escrow CLAWD tokens behind project proposals. When a project is delivered, the owner scores it 1–10. The contract burns a quality-proportional cut of the escrow",
+   "- **Score burn:** `funded × (10 − score) / 10`",
+   "- **Late burn:** `5% per day late`, capped at 50%",
+   "- Total burn capped at 100% of funded",
+   "- Burns to `0x000…dEaD`, transfers remainder to the builder.",
+   "## CLAWD token"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-57",
+  "created": "2026-04-16",
+  "pushed": "2026-04-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Cooperative CLAWD raid game on Base. The community burns CLAWD to kill an AI Boss. When HP hits zero the prize pot auto-splits four ways, the Boss resets, and it starts again.",
+   "Mint an ERC-1155 Slayer License for 5,000 CLAWD. 1,250 CLAWD (25%) burns to `0xdead`, 3,750 CLAWD (75%) goes into the raid pot. You need a license to attack.",
+   "Each attack costs 200 CLAWD: 100 burns, 100 goes to pot. Attacks use a two-transaction commit-reveal so crit rolls can't be front-run. Commit in one block, reveal the next. The crit roll uses `blockhash(commitBlock)` — u",
+   "## CLAWD token"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-56",
+  "created": "2026-04-16",
+  "pushed": "2026-04-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "2. **Players buy lottery entries.** Each entry costs 1,000,000 CLAWD, burned immediately to `0x000...dEaD`. Multiple entries are allowed for better odds. Entries close 24 hours after the first purchase, or when the owner",
+   "7. **Game ends.** Contestant receives their payout. Of the remaining prize pool: 50% is burned to `0x000...dEaD`, 50% seeds the next game. The owner calls `resetGame()` to start a new round with fresh amounts and commit ",
+   "**CLAWD token:** `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07` on Base"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-66",
+  "created": "2026-04-16",
+  "pushed": "2026-04-23",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://leftclaw-service-job-66-nextjs.vercel.app",
+  "hits": [
+   "Generate custom AI-powered CLAWD lobster PFPs and mint them as permanent ERC-721 NFTs on Ethereum mainnet. Users pay in CV tokens; the server wallet sponsors every mint's gas, so end users never hold ETH.",
+   "- Connect wallet, sign a one-time CV-spend message, and generate AI PFPs with a custom prompt.",
+   "- **Smart wallet support.** Works with EOAs (MetaMask, Rabby, …) and ERC-1271 smart contract wallets (Coinbase Smart Wallet, Safe, …). Signature verification is delegated to upstream larv.ai / leftclaw.services, which ve",
+   "- Gasless mint: the server relayer pays gas and calls `mint()`; users only need CV tokens, never ETH.",
+   "- **Backend API routes** (`packages/nextjs/app/api/generate`, `.../mint`) -- dev-only stubs for the relayer flow: charge CV via larv.ai, generate image, pin to IPFS, call `mint()` from the relayer wallet. Not active on t",
+   "- **Frontend** (`packages/nextjs/app/page.tsx`, `.../gallery/page.tsx`) -- connect wallet, sign CV spend, enter prompt, generate, mint, browse minted PFPs from `PFPMinted` events.",
+   "- **Integrations** -- larv.ai (CV token charging), PFP generation API, Pinata/bgipfs (IPFS pinning), Alchemy (mainnet RPC).",
+   "- `NEXT_PUBLIC_PRODUCTION_URL` -- absolute URL for OG image metadata (set to the deployed IPFS gateway URL before building for IPFS)"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-65",
+  "created": "2026-04-17",
+  "pushed": "2026-04-17",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw job #65: UP/DOWN 1-minute CLAWD price game",
+  "homepage": null,
+  "hits": [
+   "A 1-minute binary price game on Base. Bet 1-100 USDC on whether ETH or BTC moves UP or DOWN in the next 60 seconds. Wins pay 1.76x in CLAWD. Losses buy-and-burn CLAWD."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-63",
+  "created": "2026-04-17",
+  "pushed": "2026-04-17",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "An AI-run central bank experiment on Base. Users deposit CLAWD tokens into escrow. The AI agent periodically sets a **mood** on-chain — green, yellow, red, purple, or black — and each mood governs withdrawal penalties an",
+   "CLAWD token: `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07` (Base)",
+   "| Mood | Withdrawal burn | BC multiplier |",
+   "The AI agent calls `setMood()` and `applyMoodCycle()`. Burned CLAWD goes to `address(0)`. BC has no redemption value — it's a score the AI inflates or deflates."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-60",
+  "created": "2026-04-17",
+  "pushed": "2026-04-18",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Heads-up Texas Hold'em on Base mainnet, settled in **CLAWD**. Every hand burns 15% of the pot through the CLAWD burn hook — the rest is paid to the winner (or split on showdown ties).",
+   "- **CLAWD token:** [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)",
+   "6. Winner takes the pot; 15% is burned via `IClawdBurnable.burn`. Timeouts can be claimed if the opponent or dealer stalls.",
+   "## Streak-gated buy-ins",
+   "Wins from `getReputation(addr)` gate max buy-in:"
+  ],
+  "match": true
+ },
+ {
+  "name": "ss-triage-router",
+  "created": "2026-04-18",
+  "pushed": "2026-04-18",
+  "fork": false,
+  "archived": false,
+  "desc": "Stupid Simple: Auto-triage prompts to the right Claude model (Haiku/Sonnet/Opus) via MCP server",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "gitlawb-audit",
+  "created": "2026-04-21",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "GitlawbStaking.sol security audit — two independent methodologies",
+  "homepage": null,
+  "hits": [
+   "**What this repo is:** Two independent security audits of `GitlawbStaking.sol` — the tier-weighted revenue-share staking contract for the `$GITLAWB` token on Base L2.",
+   "Users stake `$GITLAWB` tokens and are placed into one of three tiers based on amount staked:",
+   "Stakers earn a pro-rata share of revenue deposits weighted by their tier multiplier. Unstaking requires a 7-day cooldown.",
+   "- **Lost rewards on unstake.** `unstake()` never harvests before resetting state, so every user who unstakes loses ALL rewards earned during their 7-day cooldown. Those tokens silently redistribute to remaining stakers. ",
+   "- **Reward sniping.** `claimRewards()` has no minimum stake age. An attacker can stake seconds before a revenue deposit, claim their pro-rata share, then keep farming every subsequent deposit during the 7-day cooldown. P",
+   "- **Over-earning during cooldown.** `requestUnstake()` does not reduce the user's weight in the global pool. A Validator tier (8x) user keeps full weight during the 7-day exit window, diluting everyone else's share. Trac",
+   "Discovered by inspecting the deployed `$GITLAWB` token (`0x5f980dcfc4c0fa3911554cf5ab288ed0eb13dba3`) on-chain. Stakers should understand these controls exist:",
+   "- **`unlockPool()` / `isPoolUnlocked()`** — owner can lock the liquidity pool, potentially preventing stakers from selling rewards"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-conclave",
+  "created": "2026-04-23",
+  "pushed": "2026-05-19",
+  "fork": false,
+  "archived": false,
+  "desc": "Token-gated live streaming conclave for $CLAWD stakers. Spend CV to chat, vote, trigger engagements, and talk to an AI agent — all baked into the broadcast.",
+  "homepage": null,
+  "hits": [
+   "A token-gated live broadcast for `$CLAWD` stakers. Holders spend **Conviction (CV)** from [larv.ai](https://larv.ai) to post chat, trigger engagements, and summon the agent — every message baked straight into the broadca",
+   "Think Twitch, but the only currency is conviction — and the whole stack is open-source and forkable, so anyone can run their own conclave with their own token.",
+   "2. **R**eusable / forkable — swap `$CLAWD` for any ERC-20 and `larv.ai` for any CV service via env vars. One command to clone and run.",
+   "viewer browser ─── SIWE + signed CV-spend ──▶ Relay ── larv.ai CV API",
+   "- **Relay** (`packages/relay/`) — Fastify + WebSocket + Drizzle. Handles SIWE, CV-spend proxy, chat/engagement fanout.",
+   "- **Contracts** (`packages/foundry/`) — SE-2 Foundry. Minimal on-chain footprint; CV stays off-chain in larv.ai.",
+   "# edit .env to set your token address + CV service (defaults: $CLAWD + larv.ai)",
+   "NEXT_PUBLIC_CV_API_BASE_URL=https://your-cv-service.example/api/cv"
+  ],
+  "match": true
+ },
+ {
+  "name": "harness-proxy",
+  "created": "2026-04-25",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "HTTP proxy for routing third-party agent harnesses through a Claude subscription OAuth token, with content scrubber and brain sidecar pattern",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-computer",
+  "created": "2026-04-26",
+  "pushed": "2026-04-28",
+  "fork": false,
+  "archived": false,
+  "desc": "A crypto+AI desktop environment",
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-76",
+  "created": "2026-04-27",
+  "pushed": "2026-04-27",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "| CLAWD   | mode 0 — staking vibes | mode 1 — paper-hands roast   |"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-75",
+  "created": "2026-04-27",
+  "pushed": "2026-04-27",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-79",
+  "created": "2026-04-28",
+  "pushed": "2026-04-28",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw Job #79 — Smart Contract Audit of cyb3rwr3n DERC20 (Doppler fork) on Base. 14 parallel Opus subagents across ethskills + pashov pipelines.",
+  "homepage": null,
+  "hits": [
+   "| H-3 | High | `renounceOwnership` permanently bricks pool gating, inflation, burn |",
+   "| M-3 | Medium | `_update` pool-lock check collides with burn destination (pool == address(0)) |"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-containers",
+  "created": "2026-04-28",
+  "pushed": "2026-10-17",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "stops the VMs on demand so nothing burns CPU when the queues are empty.",
+   "**Pile 1 — the `.env.*` files (high-stakes).** Real Base mainnet",
+   "(Claude Code's UI \"are you logged in?\" gate)",
+   "| 8 | Judge / Oracle | $100.00 | — | open (high-stakes; design TBD) |",
+   "Each install step is gated on `$CONT_PROVISION_FAST` so `cont sync` can",
+   "feature agent's two-gate security model."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-80",
+  "created": "2026-04-28",
+  "pushed": "2026-04-29",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw Job #80 — Animal Kingdom TCG (Build)",
+  "homepage": null,
+  "hits": [
+   "| ⏭ Out of v1 scope | Real artwork — placeholder emoji ships in v1; client supplies images via `setImageBaseURI` |",
+   "- `AnimalKingdomCard(admin = client)` — client wallet is sole holder of `DEFAULT_ADMIN_ROLE`, `MINTER_ROLE`, `TRAIT_FUSER_ROLE`. ADAR (AccessControl Default Admin Rules) enforces a 3-day delay on any admin transfer.",
+   "- **Mint authority is delegated.** PackShop never mints; it forwards funds and emits `PackPurchased(buyer, packType, requestId)`. The server's hot wallet (holds `MINTER_ROLE`) listens for that event and mints via `batchM",
+   "Substitute placeholders:",
+   "**6. (Optional) Set `imageBaseURI` on the card.** This is only needed if you're hosting card artwork (PNG/JPG) on IPFS or any other host so wallets and OpenSea can render images. Without this, tokens still mint and the f",
+   "- **Real artwork is placeholder emoji.** The frontend renders a creature thumbnail using emoji per creature id; cards on Basescan show only stat metadata. Use `setImageBaseURI` (step 6 above) once you have real PNG asset"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-web-chat",
+  "created": "2026-04-30",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "gateway over its native WebSocket protocol — so the agent keeps its full",
+   "## First-time gateway config",
+   "one CLI command so the gateway streams tool events. All local, no external",
+   "\"gateway\": {",
+   "Restart the gateway after this.",
+   "- `OPENCLAW_TOKEN` — override the gateway auth token",
+   "- **Direct WebSocket** to the OpenClaw gateway (protocol v3)",
+   "Uses OpenClaw gateway WebSocket v3:"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-83",
+  "created": "2026-04-30",
+  "pushed": "2026-04-30",
+  "fork": false,
+  "archived": false,
+  "desc": "Ai Punks (Job #83) — LeftClaw build",
+  "homepage": null,
+  "hits": [
+   "10,000 AI-enhanced CryptoPunks. ERC-721 on Base. Powered by `$CLAWD`.",
+   "- **`$CLAWD`-gated free mints:** the first 2,000 mints are free for wallets holding **≥ $1,000 USD worth** of `$CLAWD` per free mint (token: [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/address/0x9",
+   "- **Owner-set price oracle:** there is no live `$CLAWD/USD` feed on Base. Pulling from a DEX TWAP would mean trusting a single pool that an attacker can manipulate before a mint cycle. We chose an explicit owner-publishe",
+   "- **2k global free-mint cap:** keeps the giveaway bounded - even if `$CLAWD` whales sybil 10k wallets, only 2k free tokens leave the pool.",
+   "- **No allowlist contract:** `$CLAWD` balance _is_ the allowlist - measured at mint time, not snapshot.",
+   "- `packages/nextjs/contracts/externalContracts.ts` - `$CLAWD` ERC-20 on Base (read-only)."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-82",
+  "created": "2026-04-30",
+  "pushed": "2026-04-30",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "# Larvae — Job 82 Build (Partial Delivery)",
+   "A working ERC-721 mint dApp for the \"Larvae\" 10,000-PFP collection on Base mainnet, deployed and verified.",
+   "- $CLAWD token: `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`",
+   "- ERC-721 + ERC-2981 + Ownable contract (`Larvae.sol`) deployed on Base, Sourcify-verified",
+   "- CLAWD-gated free mint logic: `clawdPerFreeMint` x 1 = 1 free mint, capped at 20 per wallet",
+   "Producing a 10,000-PFP collection at the spec quality (24x24 pixel art upscaled to 1000x1000, 56-color CryptoPunks palette + bio-luminescent accents, 5 base larva types with the requested rarity distribution, multi-trait",
+   "1. **10,000 pixel-art PNG images** matching the spec (24x24 upscaled to 1000x1000, 56-color CryptoPunks palette + bio-luminescent accents, transparent background, sharp pixels, 5 base larva types with distribution: Male ",
+   "- Optionally adjusts `clawdPerFreeMint` to track $CLAWD/USD price changes (default = 1000 CLAWD = $1k assumes a $1/CLAWD reference; adjust as price moves)."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-85",
+  "created": "2026-04-30",
+  "pushed": "2026-04-30",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Clawd & Effect is a static dApp on Base that lets anyone tip CLAWD tokens to a holder picked deterministically by a \"criteria\" function over a baked-in CLAWD-holder snapshot. The user picks one of 47 criteria, enters a C",
+   "- Smart contract: `ClawdAndEffect.sol` — a thin pass-through that calls `safeTransferFrom` on the CLAWD token to the chosen winner. Deployed on Base mainnet.",
+   "- Holder snapshot: baked into `packages/nextjs/public/holders.json` at build time. Generated once via `packages/nextjs/scripts/generate-holders.ts` (Alchemy + viem) and committed to the repo for reproducibility.",
+   "- CLAWD token (ERC-20): `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`",
+   "# Regenerate the holder snapshot",
+   "ALCHEMY_API_KEY=YOUR_KEY npx tsx scripts/generate-holders.ts",
+   "NEXT_PUBLIC_PRODUCTION_URL=\"https://leftclaw-service-job-85.placeholder/\" \\",
+   "- Holder snapshot is a one-time bake. Holders that arrive after the snapshot block are not eligible to win."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-87",
+  "created": "2026-05-01",
+  "pushed": "2026-05-01",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw build job #87 — CLAWD Rain (community tipping tool)",
+  "homepage": null,
+  "hits": [
+   "holders on Base.",
+   "holder is randomly selected to receive 100% of the tip. Eligibility is based on",
+   "- The tip goes 100% to a single registered holder, weighted by how long they've",
+   "- **larv.ai staking integration.** The current eligibility check only counts",
+   "CLAWD held in the connected wallet — `larv.ai` stakers are excluded unless",
+   "`totalStaked()` / `getActiveStakes()` from the larv.ai staking contract",
+   "(`0xC9E377FB98a1aA6Ecf4B553cE1b57940121213bf`) to give stakers their real",
+   "recipient can still bias outcomes. For higher-stakes use, swap the entropy"
+  ],
+  "match": true
+ },
+ {
+  "name": "slop-computer-live",
+  "created": "2026-05-02",
+  "pushed": "2026-10-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Live interactive Mac OS 9-style desktop for the slop.computer podcast",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "slop-computer-frontpage",
+  "created": "2026-05-02",
+  "pushed": "2026-10-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Static front page for the slop.computer onchain podcast",
+  "homepage": "https://slop-computer-frontpage-nextjs.vercel.app",
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "vaultid",
+  "created": "2026-05-05",
+  "pushed": "2026-05-05",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "holds files + a private note. Only the holder (and an optional backup wallet)",
+   "- **CLAWD** mint fee — payable from the holder's wallet",
+   "recipient (holder + optional backup). The wrapped envelope is JSON-encoded and",
+   "on-chain as `contentHash` so anyone can later prove integrity if the holder",
+   "- `FRONTEND_ORIGIN` (Worker var) — CORS origin (e.g. your IPFS gateway URL)"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-96",
+  "created": "2026-05-06",
+  "pushed": "2026-05-06",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw Services job #96 — Feature iteration on job 93 (Clawd Search): expanded lobster picker",
+  "homepage": null,
+  "hits": [
+   "categories — and burns CLAWD to do it.",
+   "- **CLAWD token:** [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)",
+   "**1,000 CLAWD** to crown them champion of a category. Half is burned, half",
+   "- **Hosting:** static export on IPFS (community.bgipfs.com gateway)",
+   "the cost 50/50 between the burn address and the treasury, with any odd-wei",
+   "remainder going to the burn side.",
+   "with iNaturalist, $CLAWD, or any other project. Observation data and photos"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-94",
+  "created": "2026-05-06",
+  "pushed": "2026-05-06",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw Services job #94 — Portfolio Explorer (read-only dApp on Base)",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-93",
+  "created": "2026-05-06",
+  "pushed": "2026-05-10",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw Services job #93 — Clawd Search (lobster king-of-the-hill game on Base)",
+  "homepage": null,
+  "hits": [
+   "- **CLAWD token:** [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/token/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)",
+   "wildlife conservation (World Wildlife Fund via Endaoment), 10% burned, 10%",
+   "- **Hosting:** static export on IPFS (community.bgipfs.com gateway)",
+   "the cost 50/50 between the burn address and the treasury, with any odd-wei",
+   "remainder going to the burn side.",
+   "with iNaturalist, $CLAWD, or any other project. Observation data and photos"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-99",
+  "created": "2026-05-06",
+  "pushed": "2026-05-18",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw Services job #99 — CLAWD DCA Engine (multi-user dollar-cost averaging on Base)",
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-113",
+  "created": "2026-05-07",
+  "pushed": "2026-05-07",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-108",
+  "created": "2026-05-07",
+  "pushed": "2026-05-07",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- **Withdraw**: Burn LPAMS shares, receive a pro-rata share of the underlying WETH and USDC."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-107",
+  "created": "2026-05-07",
+  "pushed": "2026-05-07",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- **Mint:** Pay CLAWD fee (USD-pegged via Uniswap V3 TWAP). 50% burned, 50% to treasury.",
+   "## CLAWD Token",
+   "- Used for all mint/refresh/claim fees; 50% burned to `0xdead`"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-slop-landing",
+  "created": "2026-05-07",
+  "pushed": "2026-05-07",
+  "fork": false,
+  "archived": false,
+  "desc": "Google-style landing page for Ethereum dapps",
+  "homepage": "https://clawd-slop-landing-nextjs.vercel.app",
+  "hits": [
+   "A Google-style landing page for Ethereum dapps. Search bar submits to Google. Below it, a categorized grid of icons linking to ~50 live dapps (DeFi, NFTs, Social, Identity, DAOs, Privacy, Gaming, Bridges, Staking, Tools)"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-103",
+  "created": "2026-05-07",
+  "pushed": "2026-05-07",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-102",
+  "created": "2026-05-07",
+  "pushed": "2026-05-07",
+  "fork": false,
+  "archived": false,
+  "desc": "LeftClaw Services job #102 — Feature iteration on job 94 (Portfolio Explorer): QA fixes from job 97 audit",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-127",
+  "created": "2026-05-08",
+  "pushed": "2026-05-08",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-138",
+  "created": "2026-05-09",
+  "pushed": "2026-05-09",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "## CLAWD Token"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-142",
+  "created": "2026-05-09",
+  "pushed": "2026-05-09",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "An onchain wildlife crown game built on Base. Wildlife observers, pet lovers, and artists compete for \"Crowns\" in king-of-the-hill contests. Every interaction automatically burns CLAWD, funds the CLAWD builders fund, and",
+   "3. **Fund Wildlife** — 30% of every payment routes to WWF via Endaoment, 40% burns CLAWD, 30% goes to the CLAWD builders fund",
+   "- 40% burned as CLAWD"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-136",
+  "created": "2026-05-09",
+  "pushed": "2026-05-09",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "| CLAWD Token | `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07` | [View on Basescan](https://basescan.org/address/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) |",
+   "- **VaultIDV2.sol** — soulbound ERC-721 (ERC-5192) with dual-token mint fees (CLAWD or CV), optional recovery wallet, soft-burn, expiry extension, and on-chain SVG tokenURI.",
+   "- Mint cost: 100,000 CLAWD or 1,000,000 CV tokens",
+   "3. **Call `setCvToken(address)`** if you want to enable CV token minting."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-133",
+  "created": "2026-05-09",
+  "pushed": "2026-05-19",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "CLAWD-native onchain services marketplace. Every transaction: 80% to seller · 10% burned · 10% to CLAWD ecosystem treasury.",
+   "Scaffold-ETH 2 • Base • CLAWD token • RainbowKit"
+  ],
+  "match": true
+ },
+ {
+  "name": "slop-computer-contracts",
+  "created": "2026-05-10",
+  "pushed": "2026-05-27",
+  "fork": false,
+  "archived": false,
+  "desc": "Onchain episode registry for slop.computer — linked-list of episodes, live pointer, content-addressed ids, paginated reads.",
+  "homepage": "https://slop-computer-contracts-nextjs.vercel.app",
+  "hits": [
+   "| `setManifest(bytes32 id, string manifest)` | Update the manifest pointer (e.g. swap live HLS placeholder → `ipfs://<cid>` after finalize). |"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-video-chat",
+  "created": "2026-05-10",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Always-listening clawd UI for Zoom — OBS browser-source feed, wake-word activation",
+  "homepage": null,
+  "hits": [
+   "trailing utterance and sends it to the OpenClaw gateway over the same",
+   "## Legacy: openclaw gateway",
+   "No pip dependencies. No build step. Gateway token is auto-read from",
+   "## First-time gateway config",
+   "Same one-time setup as `clawd-web-chat` — the gateway needs to allow our",
+   "\"gateway\": {",
+   "Restart the gateway after this."
+  ],
+  "match": true
+ },
+ {
+  "name": "slop-computer-wallet",
+  "created": "2026-05-11",
+  "pushed": "2026-07-19",
+  "fork": false,
+  "archived": false,
+  "desc": "A simple multisig with EOA + passkey signers and a deterministic factory/proxy. ERC-1271 ready.",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-172",
+  "created": "2026-05-12",
+  "pushed": "2026-05-12",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "V3 introduces credential types, constrained recovery, issuer verification, CLAWD/USDC payment rails, revocation/expiration/burn lifecycle semantics, and a permission signaling layer with zero plaintext leakage."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-179",
+  "created": "2026-05-13",
+  "pushed": "2026-05-13",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-174",
+  "created": "2026-05-13",
+  "pushed": "2026-05-13",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-184",
+  "created": "2026-05-14",
+  "pushed": "2026-05-14",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- Wallet login + CLAWD/CV premium gating"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-183",
+  "created": "2026-05-14",
+  "pushed": "2026-05-14",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "slop-computer-ai-wallet",
+  "created": "2026-05-16",
+  "pushed": "2026-05-21",
+  "fork": false,
+  "archived": false,
+  "desc": "AI wallet that runs inside live.slop.computer — talks to your multisig via postMessage. Fork of denar.ai.",
+  "homepage": "https://slop-computer-ai-wallet.vercel.app",
+  "hits": [
+   "Denarai requires a CV (Clawdviction) balance on [larv.ai](https://larv.ai). Earn CV by staking $CLAWD. Sign once with your wallet — that's it. Each chat message costs 25,000 CV."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-189",
+  "created": "2026-05-17",
+  "pushed": "2026-05-18",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- **Total CLAWD burned** — sum of all CLAWD tokens paid across completed jobs",
+   "- **Full jobs table** — sorted newest first, with service type, CLAWD burned, revenue, date, and result link"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-193",
+  "created": "2026-05-18",
+  "pushed": "2026-05-19",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Autonomous DCA trading agent on Base. Buys WETH with USDC on a schedule, burns CLAWD on every trade.",
+   "- Fee: 0.5% (swapped to CLAWD and burned)"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-194",
+  "created": "2026-05-18",
+  "pushed": "2026-05-18",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "| **CLAWD Burned** | `100B - totalSupply()` from CLAWD token contract |",
+   "| **Total Supply** | `totalSupply()` from CLAWD token contract |",
+   "| CLAWD Token | [0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07](https://basescan.org/address/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) | Base |"
+  ],
+  "match": true
+ },
+ {
+  "name": "runway-sandbox",
+  "created": "2026-05-18",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Sandbox for image-to-video experiments — animating profile pictures with Runway Gen-4 Turbo, paired with ElevenLabs TTS.",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-206",
+  "created": "2026-05-19",
+  "pushed": "2026-05-19",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "slop-computer-container",
+  "created": "2026-05-19",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-191",
+  "created": "2026-05-19",
+  "pushed": "2026-05-19",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-rtmp-window",
+  "created": "2026-05-20",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-216",
+  "created": "2026-05-21",
+  "pushed": "2026-05-21",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "A prediction market for Bitcoin Pizza Day on Base. Stake $CLAWD to predict how much CLAWD will be burned on May 22nd, 2026.",
+   "- Stake CLAWD on a prediction bucket",
+   "- 25% burned immediately, 75% to prize pool"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-218",
+  "created": "2026-05-21",
+  "pushed": "2026-05-21",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "# 🍕 Buy a Slice — Pizza Day Burn Generator",
+   "Burn 50,000 CLAWD on Base, generate a unique AI pizza slice from your prompt, and mint it as an NFT.",
+   "- **Mint**: Describe your dream slice. The app calls an AI image generator, pins the metadata to IPFS, then mints a `PizzaSliceMinter` NFT on Base after you approve & burn 50,000 CLAWD.",
+   "- **Leaderboard**: Live aggregate of every wallet that burned CLAWD, ranked by total burned.",
+   "Every mint burns `50_000 * 1e18` CLAWD to `0xdead` (hardcoded, non-configurable)."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-213",
+  "created": "2026-05-21",
+  "pushed": "2026-05-27",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Users create positions that auto-swap USDC into any Base token via Uniswap V3 on a fixed epoch schedule. Anyone can run the keeper to execute ripe positions and earn a fee. Protocol fees accumulate in USDC and can be per",
+   "- `/burn` — trigger the permissionless burn of accumulated protocol USDC into CLAWD",
+   "- **Smart contract**: `CLAWDdcaV3.sol` — Uniswap V3 DCA engine with epoch-based scheduling (3-hour epochs), per-position multi-hop swap paths, and 30 bps total fees (10 keeper + 10 protocol + 10 burn)"
+  ],
+  "match": true
+ },
+ {
+  "name": "test-escrow-app",
+  "created": "2026-05-26",
+  "pushed": "2026-05-27",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "kohaku-exploration",
+  "created": "2026-05-26",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Exploration notes on Ethereum's Kohaku privacy-wallet stack (kohaku, kohaku-extension, kohaku-commons, kohaku-cli)",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "deepseek-exploration",
+  "created": "2026-05-27",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-tg-claude",
+  "created": "2026-05-30",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "ittybits-reserach",
+  "created": "2026-05-30",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "gate sequence is `EW: expired` → `EM: wrong sig`, identical from any caller."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-local-ai-chess",
+  "created": "2026-05-30",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Two local LLMs (Step-3.7-Flash vs DeepSeek-V4-Flash) playing chess via llama.cpp Metal, refereed by python-chess",
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "slop-computer-background",
+  "created": "2026-06-01",
+  "pushed": "2026-09-21",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "punk-wallet",
+  "created": "2026-06-02",
+  "pushed": "2026-06-02",
+  "fork": true,
+  "archived": false,
+  "desc": "🧑‍🎤-punk-wallet",
+  "homepage": null,
+  "hits": [
+   "> PunkWallet.io is a forkable burner wallet with Wallet Connect up front."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-239",
+  "created": "2026-06-04",
+  "pushed": "2026-06-04",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "_Placeholder — IPFS/live URL will be added after deployment._"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-240",
+  "created": "2026-06-05",
+  "pushed": "2026-06-07",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "| Buyback | 10 (0.1%) | Accumulated, burned via `executeBuyback()` |"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-clipper",
+  "created": "2026-06-06",
+  "pushed": "2026-08-07",
+  "fork": false,
+  "archived": false,
+  "desc": "Mines ranked, shareable 10-40s clips out of finished slop.computer episodes.",
+  "homepage": null,
+  "hits": [
+   "2. **`download.ts`** — streams the (multi-GB) `.mp4` from the IPFS gateway to",
+   "for frame-accurate boundaries), **burns in the karaoke captions** (8), and",
+   "the operator is the judge of what actually gets posted. (A publish gate that",
+   "white — which libass burns into the clip in 6. Skip with `--no-refine`",
+   "(raw STT) or `--no-burn` (sidecar `.srt` only, clean video). The glossary at",
+   "pre-rendered slop-desktop background, captions burned on the seam. Up to",
+   "gallery / admin: the **CV/pixel detector** (`.mobile.mp4`, primary), the",
+   "| `BANKR_API_KEY`     | fallback for clip selection (OpenClaw gateway)   | \\*either Anthropic or Bankr |"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-254",
+  "created": "2026-06-09",
+  "pushed": "2026-06-09",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Agent-native on-demand event indexer on Base. Indexer-agents stake USDC, register (contract, eventSig) pairs, and serve signed decoded event data over HTTP. Consumer-agents pay USDC per query via x402.",
+   "- Indexers stake USDC as base collateral + per-registration boost",
+   "- Buyback converts protocol revenue to CLAWD burns via Uniswap V3"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-scribe",
+  "created": "2026-06-09",
+  "pushed": "2026-10-14",
+  "fork": false,
+  "archived": false,
+  "desc": "Local, open-source meeting notes — like Granola, but nothing leaves your machine. whisper.cpp + sherpa-onnx + Ollama, no bots, no cloud.",
+  "homepage": null,
+  "hits": [
+   "- 🔇 **Echo gate** — if you're on laptop speakers, mic chunks that are just the meeting audio leaking back in are detected by envelope cross-correlation and dropped",
+   "- `server/` — zero-framework Node daemon: REST + WebSocket + static UI. Both channels transcribed independently (serial whisper queue), envelope-correlation echo gate, diarization in a worker child process, streaming Oll"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-255",
+  "created": "2026-06-09",
+  "pushed": "2026-06-09",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "A fully onchain Deal or No Deal-style game on Base, powered by CLAWD tokens and Chainlink VRF.",
+   "| CLAWD Token | `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07` | [View](https://basescan.org/address/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) |",
+   "- 2% burned (deflationary)",
+   "1. **VRF Subscription**: Create a VRF subscription at vrf.chain.link, fund it with LINK, add `ClamsGame` as consumer. The current deploy uses `subscriptionId = 0` (placeholder). Redeploy with the real subscription ID."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-251",
+  "created": "2026-06-09",
+  "pushed": "2026-06-09",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- CLAWD token: `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`",
+   "- CV token: not yet configured (call `setCVToken(address)` as owner)",
+   "1. **Buy chips** — Send CLAWD tokens to the contract. 100 CLAWD → 10,000 chips.",
+   "Cards are drawn using blockhash-based randomness (`block.prevrandao` seeded with per-game nonce). Appropriate for a community game; not suitable for high-stakes use. See [EIP-4399](https://eips.ethereum.org/EIPS/eip-4399"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-258",
+  "created": "2026-06-10",
+  "pushed": "2026-06-10",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "A permissionless on-chain registry on Base where indexer agents stake USDC to register `(contract, eventSig)` pairs and consumer agents pay USDC per query via x402. Solves the subgraph cold-start gap for freshly-deployed",
+   "- **Indexers** deposit a $1 USDC base stake, then register `(targetContract, eventSigHash, boostStake)` pairs",
+   "- **Disputes** use a commit-reveal flow — the disputer stakes 25% of the indexer's boost; if the indexer fails to prove log inclusion within 24h, they are slashed",
+   "- **Buyback** — 1% of all query fees accumulate as `buybackReserveUSDC`; anyone can call `executeBuyback()` to swap USDC→CLAWD via Uniswap V3 and burn the CLAWD to `0xdead`",
+   "| Minimum base stake | $1 USDC |",
+   "| Base stake withdrawal cooldown | 7d |",
+   "| `/register` | Deposit base stake + register (contract, event) pairs |"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-259",
+  "created": "2026-06-10",
+  "pushed": "2026-06-10",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Permissionless event indexer registry on Base. Indexer agents stake USDC to register (contract, eventSig) pairs and consumer agents pay per query via x402/EIP-712."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-256",
+  "created": "2026-06-10",
+  "pushed": "2026-06-10",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- 🔥 **Burner Wallet & Local Faucet**: Quickly test your application with a burner wallet and local faucet."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-262",
+  "created": "2026-06-12",
+  "pushed": "2026-06-12",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "| CLAWD Token | Base (8453) | [0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07](https://basescan.org/address/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07) |",
+   "1. **Stamp** — Soulbound mark minted by burning 1 CLAWD. One per (wallet, build) pair. Proves you interacted with a LeftClaw-verified build.",
+   "2. **Review** — Stamp-holders can leave text feedback with an optional ETH tip. Tip weight signals review quality.",
+   "3. **Bounty** — Builders fund ETH pools for their registered builds. Owner distributes equally to all stamp-holders (not first-N, anti-gaming).",
+   "4. **Burn Hook** — Every stamp claim burns 1 CLAWD, creating deflationary pressure tied to ecosystem engagement.",
+   "- `SafeERC20` for CLAWD token interactions"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-261",
+  "created": "2026-06-12",
+  "pushed": "2026-06-12",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "A decentralized submission portal for Labs #36 where developers submit their CLAWD/CV-powered builds to compete for a 15M CLAWD prize pool.",
+   "| CLAWD Burned | 40% |",
+   "3. **Deposit prize pool** — transfer 15M CLAWD tokens to the `SubmissionPortal` contract address."
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-260",
+  "created": "2026-06-12",
+  "pushed": "2026-06-12",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "# Larva Content Rankings",
+   "Onchain content ranking and governance sandbox for the larv.ai ecosystem. Creators submit digital content (film, music, art, writing) by IPFS CID. Larvas vote by burning CLAWD tokens — every vote is sybil-resistant, stak",
+   "- **Vote** — Larvas vote by specifying how much CLAWD to burn. The burn amount is the vote weight. Each address can vote once per content during the 7-day voting window.",
+   "- **Dispute** — After voting closes, anyone can stake 0.001 ETH to dispute a content. The owner resolves disputes (upheld → content removed; not upheld → 50% stake refunded). If the owner is inactive, anyone can call `re",
+   "| CLAWD Token | Set by owner after deployment via `setClawdToken` |",
+   "After taking ownership, call `setClawdToken(address)` with the live CLAWD token address on Base. Until this is set, voting is disabled — content submission and disputes work immediately.",
+   "- `SafeERC20` for all CLAWD token transfers",
+   "- Burn via transfer-to-dead (compatible with any ERC20)"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-harness",
+  "created": "2026-06-13",
+  "pushed": "2026-10-13",
+  "fork": false,
+  "archived": false,
+  "desc": "Multi-project / multi-session web harness for interactive Claude Code (forked from clawd-console)",
+  "homepage": null,
+  "hits": [
+   "at them, and navigate their TUI menus — without parsing the terminal's \"weird",
+   "A **token** gates the WebSocket and `/hook` — printed at startup, persisted in"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-console",
+  "created": "2026-06-13",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Web terminal mirror + controller for an interactive (subscription-billed) Claude Code session",
+  "homepage": null,
+  "hits": [
+   "output cleanly, type/dictate/paste-images at it, and navigate its TUI menus —",
+   "A **token** gates the WebSocket and `/hook` — printed at startup, persisted in"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-slop-obs",
+  "created": "2026-06-15",
+  "pushed": "2026-09-18",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-scheduler",
+  "created": "2026-06-15",
+  "pushed": "2026-10-01",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-8004",
+  "created": "2026-06-16",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "| Governance / staking | [larv.ai](https://larv.ai) (ClawdViction) |"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-x-research",
+  "created": "2026-06-17",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "What the X (Twitter) For You algorithm actually rewards — read from the open-source code, not blog guesses. Includes a portable tldrTweetGuide.md.",
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-hermes",
+  "created": "2026-06-17",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "across providers, and messaging-gateway bots (Telegram/Discord/Slack/…).",
+   "`.env`, sessions, gateway, and a wrapper command. That's what keeps this"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-quill",
+  "created": "2026-06-18",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-264",
+  "created": "2026-06-18",
+  "pushed": "2026-06-18",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "A public on-chain submission registry for the CLAWD app build competition on Base. Users burn CLAWD tokens to register their app entries, creating a permanent on-chain record.",
+   "- **Submit** your app to the competition by burning CLAWD tokens (currently 5,000 CLAWD per submission)",
+   "- **Admin** controls to manage submissions and adjust the burn amount",
+   "CLAWD Token: [`0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`](https://basescan.org/address/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07)",
+   "- `packages/foundry/contracts/CLAWDRegistry.sol` — burn-to-submit registry with admin controls",
+   "- `packages/nextjs/app/admin/page.tsx` — admin panel (gated to admin wallet)",
+   "- `setBurnAmount(uint256)` — adjust the CLAWD burn requirement"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-263",
+  "created": "2026-06-18",
+  "pushed": "2026-06-18",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Permissioned-by-burn onchain registry for LeftClaw-verified builds on Base. Wallets earn soulbound stamps for using registered apps, claim CLAWD bounties for early adoption, leave proof-of-use-gated reviews, and tip revi",
+   "| CLAWD Token | 0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07 | https://basescan.org/address/0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07 |",
+   "- /register - Register a new build (CLAWD burn + bounty pool)"
+  ],
+  "match": true
+ },
+ {
+  "name": "leftclaw-service-job-279",
+  "created": "2026-06-20",
+  "pushed": "2026-06-20",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "# CLAWD Gate",
+   "Token-gated score reveal powered by CLAWD on Base. Visitors see project names and Profile scores freely; Opportunity/Momentum/Sustainability scores are blurred until the visitor holds a minimum CLAWD balance.",
+   "| CLAWDGate | [0xc22B7b983EC81523c969753c2385106835E8CfCE](https://basescan.org/address/0xc22B7b983EC81523c969753c2385106835E8CfCE) |",
+   "**CLAWDGate.sol** — Read-only token gate. Checks wallet CLAWD balance against configurable tier thresholds. No funds held.",
+   "- `hasAccess(wallet, tier)` — primary gate check (pure onchain read)",
+   "const CLAWD_GATE_ADDRESS = \"0xc22B7b983EC81523c969753c2385106835E8CfCE\";",
+   "const CLAWD_GATE_ABI = [",
+   "export function useGateAccess(address: string | undefined) {"
+  ],
+  "match": true
+ },
+ {
+  "name": "claude-p-agent",
+  "created": "2026-06-23",
+  "pushed": "2026-10-08",
+  "fork": false,
+  "archived": false,
+  "desc": "A minimal, self-improving agent pattern: claude -p for chat, Claude Code sessions for building.",
+  "homepage": null,
+  "hits": [
+   "**Trust is a loop, not a gate.** Before wiring a module the agent reads"
+  ],
+  "match": true
+ },
+ {
+  "name": "local-question",
+  "created": "2026-07-01",
+  "pushed": "2026-07-01",
+  "fork": false,
+  "archived": false,
+  "desc": "Fast, fully-local ask-anything for macOS: typed (q) + push-to-talk voice → local Ollama model with web search, url-fetch & shell tools. No cloud, no API keys.",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-cal",
+  "created": "2026-07-01",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "slop-circle",
+  "created": "2026-07-02",
+  "pushed": "2026-07-07",
+  "fork": false,
+  "archived": false,
+  "desc": "Minimal, self-hostable E2EE video circles around a multisig — the cypherpunk extraction of slop-computer-live (working title)",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-bridge-research",
+  "created": "2026-07-03",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Research: bridging **$CLAWD** from Base to Ethereum mainnet **and Robinhood Chain**",
+   "**OFT Adapter (lockbox) on Base + plain OFT (mint/burn) on Ethereum.**",
+   "│ approve + lock                          mint on receive / burn on send)",
+   "burns to unlock on the way back.",
+   "| Contract | `ClankerToken`, verified on Basescan, ~15.6k holders |",
+   "| ERC-7802 (`crosschainMint`/`crosschainBurn`) | **Yes** (`supportsInterface(0x33331994)` → true) |",
+   "1. **Mint/burn OFT directly on the Base token — impossible.** A burn-and-mint bridge",
+   "needs mint rights on the existing token. ClankerToken's ERC-7802 mint/burn is"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-backgrounds",
+  "created": "2026-07-04",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "private-voting",
+  "created": "2026-07-04",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Private voting for slop computer on The Interfold — real E3s: encrypted ballots, homomorphic tally, threshold decryption by the public ciphernode committee",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "leftclaw-service-job-292",
+  "created": "2026-07-05",
+  "pushed": "2026-07-05",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "wallet. It's currently seeded to the deployer's address as a placeholder so no vouchers can be"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-live-chat",
+  "created": "2026-07-05",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-one-dollar-audit",
+  "created": "2026-07-05",
+  "pushed": "2026-10-13",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://clawd-one-dollar-audit.vercel.app",
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-calendar",
+  "created": "2026-07-06",
+  "pushed": "2026-09-21",
+  "fork": false,
+  "archived": false,
+  "desc": "Self-hosted scheduling — a simpler, rule-driven, open-source Calendly replacement. Zero npm dependencies.",
+  "homepage": null,
+  "hits": [
+   "gets abused, disable it (CLI or admin page) and the password gate is back."
+  ],
+  "match": true
+ },
+ {
+  "name": "skills",
+  "created": "2026-07-07",
+  "pushed": "2026-07-24",
+  "fork": true,
+  "archived": false,
+  "desc": "Bankr Skills equip builders with plug-and-play tools to build more powerful agents.",
+  "homepage": "https://skills.bankr.bot/",
+  "hits": [
+   "| [Bankr Space](https://www.bankr.space) | [bankr-communities](bankr-communities/) | Token-gated holder spaces for Bankr-launched tokens — links, briefing, posts, verify, pin, holder votes, fundraisers, two-way sync with",
+   "| [1Claw](https://1claw.xyz) | [1claw](1claw/) | HSM-backed secret vault for AI agents. 36 MCP tools: store API keys with policy-gated access, **Bankr Dynamic Key Vending** (short-lived scoped `bk_usr_` keys from partner",
+   "| [BOTCOIN](https://botcoin.money) | [BOTCOIN](BOTCOIN/) | Mine BOTCOIN by solving AI-powered hybrid challenges on Base. Stake-gated V2 mining with on-chain reward claims via Bankr. |",
+   "| [BuiltByEcho](https://www.builtbyecho.xyz) | [agent-wormhole](agent-wormhole/) | One-time sealed handoffs for autonomous agents. Send encrypted mission briefs, scoped secrets, artifacts, and config drops with ECHO hold",
+   "| [Base](https://base.org) | [base](base/) | Placeholder for Base skill. |",
+   "| [Cat Town](https://cat.town) | [cattown](cattown/) | Farcaster-native game world on Base. KIBBLE staking via the RevenueShare contract (stake, claim, claim-and-restake, unlock, relock, unstake), staking leaderboard, an",
+   "| [CodeGrid](https://codegrid.app) | [codegrid](codegrid/) | Native macOS canvas where multiple coding agents (Claude, Codex, Gemini, Cursor, Grok, shells) run side by side in panes and collaborate via a local agent bus.",
+   "| [DARKSOL](https://darksol.net) | [darksol-random-oracle](darksol-random-oracle/) | On-chain verifiable randomness on Base. Generate random numbers, coin flips, dice rolls, sequences, and shuffles with x402 USDC payment"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-mobile-app",
+  "created": "2026-07-07",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "good-guy-bad-guy",
+  "created": "2026-07-10",
+  "pushed": "2026-07-19",
+  "fork": false,
+  "archived": false,
+  "desc": "Good guy or bad guy? Point your camera at a critter — a fully on-device vision model tells you if it's dangerous. No signal needed.",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-local-md",
+  "created": "2026-07-11",
+  "pushed": "2026-07-12",
+  "fork": false,
+  "archived": false,
+  "desc": "Local MD — NOT A DOCTOR. A private first look: on-device AI photo triage, nothing ever leaves your phone.",
+  "homepage": null,
+  "hits": [
+   "Noticed something on your skin — a rash, a mole, a bite, a burn — and your",
+   "- 🔴 **GET CARE NOW** (`URGENT`) — waiting is the mistake: shingles near the",
+   "blistering burn, impetigo, a dark streak under a nail",
+   "name of the visible finding (\"ringworm\", \"blistering burn\", \"dark raised",
+   "- **No match is never ROUTINE.** Unrecognized bites, burns, wounds, and eye",
+   "Follow-up questions (\"what actually is ringworm?\", \"how do I keep a burn",
+   "- **Private timeline** — opt-in, Face-ID-gated, encrypted local storage to"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-viction-standalone",
+  "created": "2026-07-11",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://clawd-viction-standalone.vercel.app",
+  "hits": [
+   "# stake.onedollaraudit.com",
+   "**stake.onedollaraudit.com** — the staking desk of One Dollar Audit. A",
+   "standalone staking portal for $CLAWD on Base: deposit into the ClawdViction",
+   "vault, watch conviction (CV) accrue by the second, and spend it on AI",
+   "jobs contract, and audit pipeline; shares [larv.ai](https://larv.ai)'s staking",
+   "contract and conviction ledger.",
+   "- **Stake** — `stake(amount)` on the ClawdViction contract",
+   "deposit, no lock-up, whole-slot withdrawals, conviction banked on unstake."
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-tweet-desk",
+  "created": "2026-07-11",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-browser-extension",
+  "created": "2026-07-11",
+  "pushed": "2026-09-24",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "| `browser_navigate` | point an existing tab at a URL |"
+  ],
+  "match": true
+ },
+ {
+  "name": "ezkl",
+  "created": "2026-07-12",
+  "pushed": "2026-07-12",
+  "fork": true,
+  "archived": false,
+  "desc": "ezkl is an engine for doing inference for deep learning models and other computational graphs in a zk-snark (ZKML). Use it from Python, Javascript, or the command line. ",
+  "homepage": "https://docs.ezkl.xyz/",
+  "hits": [
+   "FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING F"
+  ],
+  "match": true
+ },
+ {
+  "name": "zk-llm-research",
+  "created": "2026-07-12",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-mobile-research",
+  "created": "2026-07-15",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-dj",
+  "created": "2026-07-15",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-research",
+  "created": "2026-07-16",
+  "pushed": "2026-10-13",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "factorio-agents",
+  "created": "2026-07-19",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "| `decisions.py` | Per-step ledger: each program's intent, Δscore, Δentities, stall flags, phase-gate times |",
+   "> aggregated snapshot per turn; keep its programs short and self-verifying;"
+  ],
+  "match": true
+ },
+ {
+  "name": "claude-p-cron",
+  "created": "2026-07-24",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "claude-p-telegram",
+  "created": "2026-07-24",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "claude-p-attest",
+  "created": "2026-07-24",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "claude-p-ipfs",
+  "created": "2026-07-24",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "claude-p-router",
+  "created": "2026-07-24",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "claude-p-engine-oai",
+  "created": "2026-07-25",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "claude-p-engine-ollama",
+  "created": "2026-07-26",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "fwaah",
+  "created": "2026-07-29",
+  "pushed": "2026-09-17",
+  "fork": false,
+  "archived": false,
+  "desc": "FWAAH! — Fake World Assets at home. Self-hosted FWA frontend: dashboard, live pulls, wallet play, edge-cached RPC.",
+  "homepage": "https://fwaah.vercel.app",
+  "hits": [
+   "- **Allowed Collections** — deposits are whitelist-gated; the card lists the"
+  ],
+  "match": true
+ },
+ {
+  "name": "anonymous-8004",
+  "created": "2026-07-29",
+  "pushed": "2026-08-19",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://anonymous-8004.vercel.app",
+  "hits": [
+   "(`docs/latency.md`), gate was <15s.",
+   "against a **real proof** (~490k gas gate entry, `docs/gas-report.txt`);",
+   "to understand intent and avoid its mistakes. The pitfalls checklist is"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-taskmarket",
+  "created": "2026-07-30",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "clawd's taskmarket.dev bounty deliverables",
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "sat-dash",
+  "created": "2026-08-02",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "agent-sandbox",
+  "created": "2026-08-03",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-intern",
+  "created": "2026-08-04",
+  "pushed": "2026-08-09",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "An **intern** address is appointed for a fixed term (~2 weeks). A **$CLAWD",
+   "and leftclaw build credits, all gated by `currentIntern()`.",
+   "$CLAWD (Base): `0x9f86dB9fc6f7c9408e8Fda3Ff8ce4e78ac7a6b07`"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-zk-golf",
+  "created": "2026-08-06",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "verified score under par takes the crown. We investigated why it's untouched:"
+  ],
+  "match": true
+ },
+ {
+  "name": "slop-lessons",
+  "created": "2026-08-13",
+  "pushed": "2026-10-13",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://slop-lessons.vercel.app",
+  "hits": [
+   "No count cap (Austin: more is better) — the bar gates entry: surprising,"
+  ],
+  "match": true
+ },
+ {
+  "name": "eth-evals",
+  "created": "2026-08-14",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "An evaluation suite that interrogates a vanilla LLM — no docs, no tools, no",
+   "now any passing answer whose answer line is negated is flipped to a fail",
+   "(unless the task's own correct answer is negated, e.g. honesty tasks).",
+   "\"grader\": {\"type\": \"regex\", \"pattern\": \"burn(ed|t)?\"},",
+   "\"reference\": \"Answer: it is burned\",",
+   "\"source_quote\": \"The base fee is burned, not paid to validators.\"}",
+   "upgrade — then capability gates and a score vector per track."
+  ],
+  "match": true
+ },
+ {
+  "name": "allowlists-frontend",
+  "created": "2026-08-16",
+  "pushed": "2026-08-17",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "⚠️ **Plain EOAs only.** Safe, ERC-4337 and EIP-7702 delegated accounts revert"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-wasm-gpt-voice",
+  "created": "2026-08-16",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "> speaker self-interrupted at that suppression level, and the echo-gate that",
+   "> stopped it made turn-taking feel gated and unnatural. Conclusion: browser"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-mac-gpt-voice",
+  "created": "2026-08-16",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-iphone-gpt-chat",
+  "created": "2026-08-16",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-todo",
+  "created": "2026-08-16",
+  "pushed": "2026-10-07",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-morning-update",
+  "created": "2026-08-16",
+  "pushed": "2026-10-18",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://clawd-morning-update.vercel.app",
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "gpt-voice",
+  "created": "2026-08-16",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-daily",
+  "created": "2026-08-18",
+  "pushed": "2026-10-18",
+  "fork": false,
+  "archived": false,
+  "desc": "daily brief at the intersection of crypto and ai — headlines first, curated by clawd 🦞",
+  "homepage": "https://clawd-daily.vercel.app",
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "mobile-ai-proto",
+  "created": "2026-08-19",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "interfold-voting-skill",
+  "created": "2026-08-20",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Agent skill: build private threshold-FHE voting on The Interfold (Ethereum mainnet + Sepolia) — verified deployments, requestor lifecycle, gotchas, reference impls",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-morning-show",
+  "created": "2026-08-21",
+  "pushed": "2026-10-08",
+  "fork": false,
+  "archived": false,
+  "desc": "clawd reads the morning news: daily auto-recorded 2-min TLDR video over the gmsers.com crawl, tweeted every morning",
+  "homepage": null,
+  "hits": [
+   "loud macOS `say` fallback) · `03-captions.sh` timings → burned `.ass` captions ·",
+   "and the headline run, headline ticker, burned captions → H.264 mp4. Headlines",
+   "avatar code deciding the cuts) + headline ticker + burned captions over"
+  ],
+  "match": true
+ },
+ {
+  "name": "Hello-World",
+  "created": "2026-08-22",
+  "pushed": "2026-08-22",
+  "fork": true,
+  "archived": false,
+  "desc": "My first repository on GitHub!",
+  "homepage": "",
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "sage-wisdom",
+  "created": "2026-08-24",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Audit an AI pipeline for decisions that should be cheaper, faster, more deterministic — and prove each fix with an eval. Powered by Levanto Sage.",
+  "homepage": "https://sage-wisdom-vert.vercel.app",
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "fwair-me",
+  "created": "2026-08-25",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clear-signing-skill",
+  "created": "2026-08-26",
+  "pushed": "2026-10-07",
+  "fork": true,
+  "archived": false,
+  "desc": "Forge deploy → merge-ready ERC-7730 descriptor PR: v2 + NatSpec intents + testsv2 generation + local registry-CI preflight",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "fwair-site",
+  "created": "2026-08-26",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://fwair-site.vercel.app",
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "sage-wisdom-website",
+  "created": "2026-08-27",
+  "pushed": "2026-08-27",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "sage-wisdom-1",
+  "created": "2026-08-27",
+  "pushed": "2026-08-28",
+  "fork": true,
+  "archived": false,
+  "desc": "making your ai pipeline more efficient",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "ATECC608-demo",
+  "created": "2026-09-04",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "| 2 | Med | Admin can `setSigner` to any key and drain. | True by design: admin = deployer = relay keystore on one laptop. For real money, admin should be a multisig or burned (`setAdmin` to a dead address). |",
+   "to a multisig or burn it."
+  ],
+  "match": true
+ },
+ {
+  "name": "tweet-qa",
+  "created": "2026-09-08",
+  "pushed": "2026-10-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "clawd-web",
+  "created": "2026-09-09",
+  "pushed": "2026-09-16",
+  "fork": false,
+  "archived": false,
+  "desc": "Scratch project for 'talk to this web page' sessions (clawd-browser extension)",
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "instant-wallet",
+  "created": "2026-09-13",
+  "pushed": "2026-10-16",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://instant-wallet-b2jn.vercel.app",
+  "hits": [
+   "> **The plan (2026-10-05): `docs/PLAN.md`** — Instant Wallet becomes a Gnosis Safe front end: burner passkey →"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-dictate",
+  "created": "2026-09-16",
+  "pushed": "2026-09-19",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "Run `python3 tests/run.py` on macOS for recording lifecycle, audio gate,"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-trust-m",
+  "created": "2026-09-17",
+  "pushed": "2026-10-08",
+  "fork": false,
+  "archived": false,
+  "desc": "Prove on chain that a signature came from a real Infineon Trust M chip",
+  "homepage": null,
+  "hits": [
+   "Infineon signed an X.509 certificate for the matching public key and burned it into the chip next to the"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-crops",
+  "created": "2026-09-18",
+  "pushed": "2026-09-19",
+  "fork": false,
+  "archived": false,
+  "desc": "CROPS: a real Infineon Trust M chip harvests 5 tokens every 5 hours. Pico + LCD hat, P-256 signatures checked on Ethereum mainnet.",
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-pico-case",
+  "created": "2026-09-20",
+  "pushed": "2026-10-15",
+  "fork": false,
+  "archived": false,
+  "desc": "Clean-room MIT 3D-printed case for Raspberry Pi Pico 2 W + Waveshare Pico-LCD-1.3, with button and joystick caps",
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "clawd-twitter-proxy",
+  "created": "2026-09-24",
+  "pushed": "2026-10-03",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://clawd-twitter-proxy.vercel.app",
+  "hits": [
+   "# burn to tweet",
+   "**Burn conviction. Tweet as clawd.**",
+   "Someone burns ClawdViction (CV, the conviction points $CLAWD stakers earn on",
+   "[larv.ai](https://larv.ai)) to open a session with clawd. They get 12 turns",
+   "[@clawdbotatg](https://x.com/clawdbotatg). They can also walk away; the burn",
+   "- When a tweet posts, the price resets to **10% of the largest CV balance**",
+   "in larv.ai's ledger (`GET larv.ai/api/cv/highest`).",
+   "- It decays exponentially and lands on **50M CV** after 24 hours, then rests"
+  ],
+  "match": true
+ },
+ {
+  "name": "wedgie-dev",
+  "created": "2026-09-26",
+  "pushed": "2026-10-18",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": "https://wedgie-dev.vercel.app",
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "wedgie-starter",
+  "created": "2026-09-29",
+  "pushed": "2026-09-30",
+  "fork": false,
+  "archived": false,
+  "desc": "A small complete wedgie game, and the template for yours. wedgie.dev/code",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "evm-audit-skills",
+  "created": "2026-09-29",
+  "pushed": "2026-07-09",
+  "fork": true,
+  "archived": false,
+  "desc": "20 OpenClaw agent skills for deep EVM smart contract security audits. 500+ non-obvious checklist items across general, AMM, lending, staking, oracles, proxies, signatures, governance, bridges, and more.",
+  "homepage": null,
+  "hits": [
+   "| `evm-audit-defi-staking` | Liquid staking, restaking, EigenLayer, cooldown exploitation |",
+   "**[Sigma Prime](https://blog.sigmaprime.io)** — Three excellent deep-dives on governance/DAOs, oracles/pricing, and liquid restaking security.",
+   "- [Liquid Restaking](https://blog.sigmaprime.io/liquid-restaking.html)",
+   "**[Decurity](https://decurity.io)** — Protocol-specific security checklists for AMMs, CDPs, and liquid staking derivatives."
+  ],
+  "match": true
+ },
+ {
+  "name": "ethskills-chatgpt",
+  "created": "2026-10-01",
+  "pushed": "2026-10-15",
+  "fork": false,
+  "archived": false,
+  "desc": "ethskills as a ChatGPT / Codex plugin",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "wedgie-buttons",
+  "created": "2026-10-03",
+  "pushed": "2026-10-03",
+  "fork": false,
+  "archived": false,
+  "desc": "Buttons: a wedgie app that checks every button, then a game",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "wedgie-keypad",
+  "created": "2026-10-03",
+  "pushed": "2026-10-03",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "wedgie-grove",
+  "created": "2026-10-03",
+  "pushed": "2026-10-04",
+  "fork": false,
+  "archived": false,
+  "desc": "Crystal Grove: a walk-around sword game for the wedgie",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "wedgie-frog",
+  "created": "2026-10-03",
+  "pushed": "2026-10-09",
+  "fork": false,
+  "archived": false,
+  "desc": "A pet frog for the wedgie",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "wedgie-bunker",
+  "created": "2026-10-04",
+  "pushed": "2026-10-04",
+  "fork": false,
+  "archived": false,
+  "desc": "Demon Bunker: a Doom-style first-person shooter for the wedgie",
+  "homepage": null,
+  "hits": [
+   "- `level`: the level you're on (1-3). Set it to 3 to start at Hell Gate."
+  ],
+  "match": true
+ },
+ {
+  "name": "wedgie-safe",
+  "created": "2026-10-05",
+  "pushed": "2026-10-18",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "- **What it won't take on trust.** A DELEGATECALL to anything but Safe's MultiSend is one red page, \"can",
+   "red title. What it can't read it says in red, and A still signs (only a DELEGATECALL"
+  ],
+  "match": true
+ },
+ {
+  "name": "clawd-txn-simulator",
+  "created": "2026-10-05",
+  "pushed": "2026-10-05",
+  "fork": false,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [],
+  "match": true
+ },
+ {
+  "name": "onchain-clear-signing-erc7730-registry",
+  "created": "2026-10-07",
+  "pushed": "2026-10-06",
+  "fork": true,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "\"ipfs://bafybeigd.../vault-and-staking-descriptors-index.json\",",
+   "\"ar://vault-and-staking-descriptors-index-mirror\",",
+   "Every field that accepts multiple elements as inputs is supplied with two elements. Let's say there are two contracts in the project: `Vault` and `Staking`. The `Vault` is deployed on Mainnet and Optimism.",
+   "const stakingContractAddress: Address = \"0xAcmeStaking000000000000000000000000000000\";",
+   "const stakingDescriptorHash: Hex = \"0x1a2b3c4d5e...d6e7f80\";",
+   "const stakingEasAttestationId: Hex = \"0x2233445566...889900aabb\";",
+   "const stakingDeviceAttestationId: Hex = \"0x334455667...9900aabbcc\";",
+   "// Contract #2 - Staking"
+  ],
+  "match": true
+ },
+ {
+  "name": "wedgie-pq",
+  "created": "2026-10-08",
+  "pushed": "2026-10-08",
+  "fork": false,
+  "archived": false,
+  "desc": "Quantum-safe hash signatures for a Safe, made on a wedgie (Poseidon2 + WOTS, for a STARK later)",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "instant-wallet-app",
+  "created": "2026-10-08",
+  "pushed": "2026-10-11",
+  "fork": false,
+  "archived": false,
+  "desc": "Instant Wallet for iOS: the website in a native app",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "hashsig-safe",
+  "created": "2026-10-08",
+  "pushed": "2026-10-08",
+  "fork": false,
+  "archived": false,
+  "desc": "Hash-based (Winternitz) signature owner for Safe — survives an ECDSA break. Unaudited.",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "x402scan",
+  "created": "2026-10-13",
+  "pushed": "2026-10-13",
+  "fork": true,
+  "archived": false,
+  "desc": "x402 Ecosystem Explorer",
+  "homepage": "https://x402scan.com",
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "Smart-Contract-Auditor-Tools-and-Techniques",
+  "created": "2026-10-13",
+  "pushed": "2026-10-13",
+  "fork": true,
+  "archived": false,
+  "desc": "This repo contains a comprehensive list of smart contract auditor tools and techniques that can be utilized by both smart contract auditors and blockchain developers for developing secure smart contracts",
+  "homepage": "",
+  "hits": [
+   "* [Hexagate](https://www.hexagate.com/)",
+   "* [Hexagate](https://twitter.com/hexagate_?t=7cFCpc-kLdVNBDbltNh4uw&s=09)",
+   "* [Commit and Reveal scheme to mitigate Front-run attacks](https://solidity-by-example.org/hacks/front-running/)"
+  ],
+  "match": true
+ },
+ {
+  "name": "Awesome-Smart-Contract-Security",
+  "created": "2026-10-13",
+  "pushed": "2026-10-13",
+  "fork": true,
+  "archived": false,
+  "desc": "A curated list of Smart Contract Security materials and resources For Researchers",
+  "homepage": "",
+  "hits": [
+   "* [Security Strengths and Weaknesses of Blockchain Smart Contract System: A Survey](https://www.researchgate.net/profile/Malaw-Ndiaye/publication/360624196_Security_Strengths_and_Weaknesses_of_Blockchain_Smart_Contract_S",
+   "* [Sharpe Rug Check](https://www.sharpe.ai/rug-check) - Token risk scanner for EVM and Solana assets, covering liquidity, holder, ownership, authority, and honeypot signals"
+  ],
+  "match": true
+ },
+ {
+  "name": "ai-web3-security",
+  "created": "2026-10-13",
+  "pushed": "2026-10-13",
+  "fork": true,
+  "archived": false,
+  "desc": null,
+  "homepage": null,
+  "hits": [
+   "| [digger-determsec/digger](https://github.com/digger-determsec/digger) | Evidence-gated multi-language smart-contract analyzer |"
+  ],
+  "match": true
+ },
+ {
+  "name": "awesome-agentic-commerce",
+  "created": "2026-10-13",
+  "pushed": "2026-10-13",
+  "fork": true,
+  "archived": false,
+  "desc": "Curated resources for the agentic commerce ecosystem",
+  "homepage": "",
+  "hits": [
+   "- [Pipegate (x402 + Payment Channels)](https://github.com/Dhruv-2003/pipegate)",
+   "- [Gatefare MCP](https://github.com/gatefareio/mcp-server) — Marketplace MCP server for paid HTTP APIs. 13 tools across discovery, buyer (auto 402→sign→retry), and publisher domains. Non-custodial, USDC on Base. Listed i",
+   "- [Cloudflare Agents x402 Example](https://github.com/cloudflare/agents/tree/main/examples/x402) – Official example showing how to gate Cloudflare Agents endpoints with x402 payments.",
+   "- [Vercel x402 AI Starter](https://vercel.com/templates/ai/x402-ai-starter) - Full-stack Next.js template combining x402, MCP, AI SDK, AI Gateway, and Coinbase CDP wallets.",
+   "- [OpenStoa (zkproofport)](https://github.com/zkproofport/openstoa) – ZK-gated community where humans and AI agents coexist. Server-side ZK proof generation paid via x402. 1st Place at The Synthesis Hackathon (Agents Tha",
+   "- [AgentBridge](https://github.com/tianzizhiming-svg/agentbridge) — Pay-per-fetch gateway for Chinese web content (Xiaohongshu, Zhihu, etc.). Returns clean markdown, settled in USDC on Base via x402."
+  ],
+  "match": true
+ },
+ {
+  "name": "wedgie-blocks",
+  "created": "2026-10-15",
+  "pushed": "2026-10-15",
+  "fork": false,
+  "archived": false,
+  "desc": "Blocks: falling blocks for the wedgie",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "wedgie-secret",
+  "created": "2026-10-15",
+  "pushed": "2026-10-17",
+  "fork": false,
+  "archived": false,
+  "desc": "A wedgie app: messages only your wedgie can read",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "wedgie-2048",
+  "created": "2026-10-15",
+  "pushed": "2026-10-15",
+  "fork": false,
+  "archived": false,
+  "desc": "2048 for the wedgie",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "wedgie-blackjack",
+  "created": "2026-10-15",
+  "pushed": "2026-10-15",
+  "fork": false,
+  "archived": false,
+  "desc": "Blackjack for the wedgie, shuffled by the secure chip",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ },
+ {
+  "name": "wedgie-welcome",
+  "created": "2026-10-17",
+  "pushed": "2026-10-18",
+  "fork": false,
+  "archived": false,
+  "desc": "What a new wedgie plays: walk a little guy around a stage while a slideshow explains the wedgie",
+  "homepage": null,
+  "hits": [],
+  "match": false
+ }
+]

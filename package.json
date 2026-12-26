@@ -1,0 +1,40 @@
+{
+  "name": "matrioshka-build-report",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/check-hobby-crons.mjs && next build",
+    "check:hobby-crons": "node scripts/check-hobby-crons.mjs",
+    "start": "next start",
+    "debug:burn": "node scripts/debug-burn-scan.mjs",
+    "debug:promo": "node scripts/debug-promo-eligibility.mjs",
+    "debug:theme": "node scripts/debug-custom-theme.mjs",
+    "debug:theme:local": "node scripts/debug-custom-theme.mjs http://localhost:3000",
+    "scan:dictionary": "node scripts/scan-dictionary-candidates.mjs",
+    "scan:dictionary:offline": "node scripts/scan-dictionary-candidates.mjs --offline --fixture",
+    "setup:playwright": "playwright install chromium"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.0",
+    "@google/genai": "^2.13.0",
+    "@tanstack/react-query": "^5.56.0",
+    "@upstash/ratelimit": "^2.0.5",
+    "@upstash/redis": "^1.28.4",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.0.0",
+    "@wagmi/core": "^2.12.0",
+    "next": "14.2.3",
+    "react": "^18",
+    "react-dom": "^18",
+    "viem": "^2.21.0",
+    "wagmi": "^2.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "playwright": "^1.61.1",
+    "typescript": "^5"
+  }
+}

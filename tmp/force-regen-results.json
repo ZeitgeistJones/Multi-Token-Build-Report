@@ -1,0 +1,219 @@
+{
+  "total": 21,
+  "ok": 21,
+  "realStories": 21,
+  "templates": 0,
+  "failed": 0,
+  "results": [
+    {
+      "accountId": "gitlawb",
+      "ok": true,
+      "commits": 0,
+      "repos": 0,
+      "headline": "Gitlawb Repos Stay Quiet Overnight",
+      "template": false,
+      "llmFallback": false,
+      "ms": 22197
+    },
+    {
+      "accountId": "1clawAI",
+      "ok": true,
+      "commits": 2,
+      "repos": 1,
+      "headline": "Homebrew Tap Fixes Auto Updater Workflows",
+      "template": false,
+      "llmFallback": false,
+      "ms": 10180
+    },
+    {
+      "accountId": "agoreums",
+      "ok": true,
+      "commits": 0,
+      "repos": 0,
+      "headline": "Presses Idle Overnight",
+      "template": false,
+      "llmFallback": false,
+      "ms": 39989
+    },
+    {
+      "accountId": "gblinproject",
+      "ok": true,
+      "commits": 11,
+      "repos": 2,
+      "headline": "Gblin Ships Treasury Risk and Webapp Updates",
+      "template": false,
+      "llmFallback": false,
+      "ms": 4867
+    },
+    {
+      "accountId": "openclaw",
+      "ok": true,
+      "commits": 115,
+      "repos": 1,
+      "headline": "OpenClaw Smoothes UI Performance and Agent Execution",
+      "template": false,
+      "llmFallback": false,
+      "ms": 25837
+    },
+    {
+      "accountId": "eliza",
+      "ok": true,
+      "commits": 563,
+      "repos": 1,
+      "headline": "ElizaOS Hardens Core Transport and Memory",
+      "template": false,
+      "llmFallback": false,
+      "ms": 9374
+    },
+    {
+      "accountId": "openai-agents-python",
+      "ok": true,
+      "commits": 10,
+      "repos": 1,
+      "headline": "OpenAI Agents SDK Customizes Guardrail Messages",
+      "template": false,
+      "llmFallback": false,
+      "ms": 30686
+    },
+    {
+      "accountId": "mastra",
+      "ok": true,
+      "commits": 44,
+      "repos": 1,
+      "headline": "Mastra Patches Workflow Memory and Execution Leaks",
+      "template": false,
+      "llmFallback": false,
+      "ms": 9341
+    },
+    {
+      "accountId": "crewai",
+      "ok": true,
+      "commits": 0,
+      "repos": 0,
+      "headline": "Codebase Quiet Overnight",
+      "template": false,
+      "llmFallback": false,
+      "ms": 5232
+    },
+    {
+      "accountId": "openhands",
+      "ok": true,
+      "commits": 3,
+      "repos": 1,
+      "headline": "OpenHands Links Telemetry to Canvas Identity",
+      "template": false,
+      "llmFallback": false,
+      "ms": 19252
+    },
+    {
+      "accountId": "google-adk",
+      "ok": true,
+      "commits": 1,
+      "repos": 1,
+      "headline": "ADK Python Fixes Agent Resumption Bug",
+      "template": false,
+      "llmFallback": false,
+      "ms": 18200
+    },
+    {
+      "accountId": "goose",
+      "ok": true,
+      "commits": 0,
+      "repos": 0,
+      "headline": "Goose Repositories Rest Overnight",
+      "template": false,
+      "llmFallback": false,
+      "ms": 15535
+    },
+    {
+      "accountId": "composio",
+      "ok": true,
+      "commits": 2,
+      "repos": 1,
+      "headline": "Composio Adjusts Python Execution Responses",
+      "template": false,
+      "llmFallback": false,
+      "ms": 22032
+    },
+    {
+      "accountId": "aeon",
+      "ok": true,
+      "commits": 3,
+      "repos": 1,
+      "headline": "Aeon Hardens Agent Memory Flush Strategy",
+      "template": false,
+      "llmFallback": false,
+      "ms": 24842
+    },
+    {
+      "accountId": "clawbank",
+      "ok": true,
+      "commits": 0,
+      "repos": 0,
+      "headline": "ClawBank Presses Idle Overnight",
+      "template": false,
+      "llmFallback": false,
+      "ms": 5792
+    },
+    {
+      "accountId": "miroshark",
+      "ok": true,
+      "commits": 0,
+      "repos": 0,
+      "headline": "MiroShark Commits Pause Overnight",
+      "template": false,
+      "llmFallback": false,
+      "ms": 5469
+    },
+    {
+      "accountId": "clawnchdev",
+      "ok": true,
+      "commits": 0,
+      "repos": 0,
+      "headline": "Clawnchdev Repos Stay Quiet",
+      "template": false,
+      "llmFallback": false,
+      "ms": 9081
+    },
+    {
+      "accountId": "tachikomared",
+      "ok": true,
+      "commits": 0,
+      "repos": 0,
+      "headline": "Repos Remain Quiet Overnight",
+      "template": false,
+      "llmFallback": false,
+      "ms": 19175
+    },
+    {
+      "accountId": "darks0l",
+      "ok": true,
+      "commits": 0,
+      "repos": 0,
+      "headline": "Presses Idle Overnight",
+      "template": false,
+      "llmFallback": false,
+      "ms": 3672
+    },
+    {
+      "accountId": "irora-dev",
+      "ok": true,
+      "commits": 0,
+      "repos": 0,
+      "headline": "Prism Codebase Presses Idle Overnight",
+      "template": false,
+      "llmFallback": false,
+      "ms": 9715
+    },
+    {
+      "accountId": "base",
+      "ok": true,
+      "commits": 0,
+      "repos": 0,
+      "headline": "Base Codebase Presses Idle Overnight",
+      "template": false,
+      "llmFallback": false,
+      "ms": 13445
+    }
+  ]
+}

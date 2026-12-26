@@ -1,0 +1,141 @@
+import { Redis } from '@upstash/redis'
+import { generateText, hasLlmApiKey } from './llm'
+import { getRedis } from '@/lib/redis'
+import { stripMarkdown } from './textCleanup'
+import { LetterBucketDistribution, OverallGradeContext } from './overallGrade'
+import { Period } from './grades'
+
+const SUMMARY_KEYS: Record<Period, string> = {
+  '24h': 'matrioshka-build-report:overall-summary-24h-v2',
+  '30d': 'matrioshka-build-report:overall-summary-v2',
+  '7d': 'matrioshka-build-report:overall-summary-7d-v2',
+  '60d': 'matrioshka-build-report:overall-summary-60d-v2',
+}
+
+const PERIOD_LABELS: Record<Period, string> = {
+  '24h': '24-hour',
+  '7d': '7-day',
+  '30d': '30-day',
+  '60d': '60-day',
+}
+
+const PERIOD_FOCUS: Record<Period, string> = {
+  '24h': 'Focus on what happened in the last day: same-day momentum, where commits landed, and the immediate signal for readers.',
+  '7d': 'Focus on what happened this week: recent momentum, where commits landed, and the short-term signal for readers.',
+  '30d': 'Focus on the current month: what is being built right now and what the grades mean today.',
+  '60d': 'Focus on the broader two-month picture: sustained patterns, whether activity is consistent or bursty, and how this week\'s work fits the longer arc.',
+}
+
+function formatDistribution(dist: LetterBucketDistribution): string {
+  return Object.entries(dist)
+    .filter(([, n]) => n > 0)
+    .map(([k, n]) => `${k}: ${n}`)
+    .join(', ') || 'none'
+}
+
+function formatContext(ctx: OverallGradeContext): string {
+  const tm = ctx.tokenMechanic
+    ? `Token mechanic: ${ctx.tokenMechanic.letter} (${ctx.tokenMechanic.pct}%)`
+    : 'Token mechanic: unavailable'
+  const builder = ctx.builder
+    ? `Builder activity: ${ctx.builder.letter} (${ctx.builder.pct}%)`
+    : 'Builder activity: unavailable (GitHub data missing — weight redistributed)'
+  const integrity = `Evidence standards: ${ctx.integrity.letter} (${ctx.integrity.pct}%)`
+  const overall = `Overall (${PERIOD_LABELS[ctx.period]} window): ${ctx.overall.letter} (${ctx.overall.pct}%)`
+  const reposScored = `Repos scored: ${ctx.overall.reposScored}`
+
+  const tags = ctx.dominantTags
+    .slice(0, 4)
+    .map(t => `${t.tag} (${t.count})`)
+    .join(', ')
+
+  const active = ctx.mostActiveRepos
+    .map(r => `${r.name} (${r.commits} commits)`)
+    .join(', ')
+
+  const activity = ctx.builderStats
+    ? `${PERIOD_LABELS[ctx.period]} activity: ${ctx.builderStats.commits} commits, ${ctx.builderStats.activeDays} active days`
+    : `${PERIOD_LABELS[ctx.period]} activity: unavailable`
+
+  return [
+    overall,
+    reposScored,
+    tm,
+    builder,
+    integrity,
+    `Repos with token mechanic grade: ${ctx.reposWithTokenMechanicGrade}`,
+    `Token mechanic grade distribution (${ctx.reposWithTokenMechanicGrade} grades): ${formatDistribution(ctx.tokenMechanicDistribution)}`,
+    `Evidence standards grade distribution (${ctx.overall.reposScored} grades): ${formatDistribution(ctx.builderIntegrityDistribution)}`,
+    `Dominant tags: ${tags}`,
+    `Most active repos (${ctx.period}): ${active || 'none'}`,
+    activity,
+  ].join('\n')
+}
+
+const SUMMARY_RULES = `Write exactly 2 sentences of plain English. Sound like a knowledgeable reader following Matrioshka Brain — direct and human, not corporate or hype-y.
+
+Rules:
+- Be accurate about the scores shown. Acknowledge weaknesses honestly.
+- Distribution numbers are grade counts per axis, not repo counts. Never say "X F-graded repos" unless X equals repos scored. If many token mechanic grades are F, say that — do not imply more repos exist than repos scored.
+- Frame the picture in terms of trajectory and context, not a demoralizing snapshot.
+- Avoid token-burn or staking language. Score the two-speed brain, evidence, paper-first safety, and Murmuration on the read API.
+- If Murmuration is quiet, say so. If the brain repo is quiet, say so. Do not invent shipping.
+- Dormant but stable repos: "stable; core work is done" beats only "low activity."
+- Still be honest — do not invent positive framing that is not warranted by the data.
+- No bullet points, no markdown.`
+
+async function generateOverallSummary(ctx: OverallGradeContext): Promise<string | null> {
+  if (!hasLlmApiKey()) return null
+
+  const prompt = `You are summarizing the overall health of the two tracked Matrioshka Brain GitHub repos.
+
+${formatContext(ctx)}
+
+${PERIOD_FOCUS[ctx.period]}
+
+${SUMMARY_RULES}`
+
+  try {
+    const { text } = await generateText({
+      prompt,
+      maxTokens: 150,
+      label: 'overall-summary',
+    })
+    return text ? stripMarkdown(text) : null
+  } catch {
+    return null
+  }
+}
+
+export async function getOverallSummary(ctx: OverallGradeContext): Promise<string | null> {
+  // Skip LLM/Redis during next build static collection — summaries run at request time.
+  if (process.env.NEXT_PHASE === 'phase-production-build') return null
+
+  const key = SUMMARY_KEYS[ctx.period]
+
+  try {
+    const r = getRedis()
+    const cached = await r.get<string>(key)
+    if (cached) return stripMarkdown(cached)
+  } catch {
+    // fall through
+  }
+
+  const summary = await generateOverallSummary(ctx)
+  if (!summary) return null
+
+  try {
+    const r = getRedis()
+    await r.set(key, summary, { ex: 86400 })
+  } catch {
+    // non-fatal
+  }
+
+  return summary
+}
+
+export const OVERALL_SUMMARY_CACHE_KEYS = Object.values(SUMMARY_KEYS)
+
+export async function bustOverallSummaryCache(redis: Redis): Promise<void> {
+  await Promise.all(OVERALL_SUMMARY_CACHE_KEYS.map(key => redis.del(key)))
+}

@@ -1,0 +1,400 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-26",
+  "purpose": "Private editorial seed and evidence for a proposed Build Report. All entries are baseline observations. No permission to run collection or publish.",
+  "identity_scope": "Public attribution only. Each example identifies a contributor on a change. No KYC, endorsement or project-wide identity claim.",
+  "scope": "GitHub and documentation only. Empty chain bindings mean no verified market or on-chain joins in this file. Never join by ticker.",
+  "projects": [
+    {
+      "key": "swarm",
+      "symbol": "BZZ",
+      "project": "Swarm",
+      "classification": "proposed_core",
+      "product": "File storage",
+      "utility": "Gnosis xBZZ pays for storage stamps and provides node stake.",
+      "utility_source": "https://docs.ethswarm.org/docs/concepts/incentives/redistribution-game/",
+      "question": "Separate repeat stamp purchases and storage price changes from later node payouts.",
+      "developer": {
+        "name": "Viktor Trón",
+        "login": "zelig",
+        "identity_source": "https://github.com/zelig",
+        "credit": "co-author",
+        "proof": {
+          "repo": "ethersphere/bee",
+          "commit": "7ec1f92dd3682c5559a17ac1298e477d99c332ef",
+          "url": "https://github.com/ethersphere/bee/commit/7ec1f92dd3682c5559a17ac1298e477d99c332ef",
+          "github_author": "acud",
+          "github_timestamp": "2026-12-11T08:33:33Z",
+          "change": "Bee access-control fix",
+          "release_or_use_proven_by_this_change": false
+        }
+      },
+      "repos": [
+        {
+          "github_id": "234530887",
+          "full_name": "ethersphere/bee",
+          "url": "https://github.com/ethersphere/bee",
+          "default_branch": "master",
+          "owner_type": "Organization",
+          "role": "core",
+          "public": true,
+          "archived": false,
+          "source": "https://www.ethswarm.org/blog/2026/bee-2-8-5-release/"
+        }
+      ],
+      "grade": null,
+      "chain_bindings": []
+    },
+    {
+      "key": "nym",
+      "symbol": "NYM",
+      "project": "Nym",
+      "classification": "proposed_core",
+      "product": "Private internet access",
+      "utility": "NYM backs node staking. Nym describes subscription-funded purchases.",
+      "utility_source": "https://nym.com/token",
+      "question": "Require dated order evidence before claiming subscription growth caused net buying.",
+      "developer": {
+        "name": "Bogdan-Ștefan Neacșu",
+        "login": "neacsu",
+        "identity_source": "https://keybase.io/neacsubn",
+        "credit": "author",
+        "proof": {
+          "repo": "nymtech/nym",
+          "commit": "8acda7534c1157851e828d3166c07c7997d5e8ad",
+          "url": "https://github.com/nymtech/nym/commit/8acda7534c1157851e828d3166c07c7997d5e8ad",
+          "github_author": "neacsu",
+          "github_timestamp": "2026-12-22T11:07:06Z",
+          "change": "Added cover packets to the mixnet",
+          "release_or_use_proven_by_this_change": false
+        }
+      },
+      "repos": [
+        {
+          "github_id": "232312458",
+          "full_name": "nymtech/nym",
+          "url": "https://github.com/nymtech/nym",
+          "default_branch": "develop",
+          "owner_type": "Organization",
+          "role": "core",
+          "public": true,
+          "archived": false,
+          "source": "https://github.com/nymtech/nym/blob/053a6e54c18c2dbe81a3bb22889266f64bb425d2/README.md"
+        },
+        {
+          "github_id": "725184343",
+          "full_name": "nymtech/nym-vpn-client",
+          "url": "https://github.com/nymtech/nym-vpn-client",
+          "default_branch": "develop",
+          "owner_type": "Organization",
+          "role": "application",
+          "public": true,
+          "archived": false,
+          "source": "https://nym.com/download/linux"
+        }
+      ],
+      "grade": null,
+      "chain_bindings": []
+    },
+    {
+      "key": "olas",
+      "symbol": "OLAS",
+      "project": "Olas",
+      "classification": "proposed_core",
+      "product": "Autonomous agents",
+      "utility": "Operators stake OLAS against agent activity. The marketplace reports protocol fees.",
+      "utility_source": "https://olas.network/staking",
+      "question": "Separate payments, eligible fees, executed burns and emissions. Model token counts are unrelated to OLAS spent.",
+      "developer": {
+        "name": "Jose Moreira Sanchez",
+        "login": "jmoreira-valory",
+        "identity_source": "https://github.com/valory-xyz/open-autonomy/blob/main/AUTHORS.md",
+        "credit": "author",
+        "proof": {
+          "repo": "valory-xyz/mech",
+          "commit": "d96d2350e222abaf34d2cd44071fe43cfed5199d",
+          "url": "https://github.com/valory-xyz/mech/commit/d96d2350e222abaf34d2cd44071fe43cfed5199d",
+          "github_author": "jmoreira-valory",
+          "github_timestamp": "2026-12-03T18:22:57Z",
+          "change": "Preserved model usage counts when prices are missing",
+          "release_or_use_proven_by_this_change": false
+        }
+      },
+      "repos": [
+        {
+          "github_id": "639905195",
+          "full_name": "valory-xyz/mech",
+          "url": "https://github.com/valory-xyz/mech",
+          "default_branch": "main",
+          "owner_type": "Organization",
+          "role": "core",
+          "public": true,
+          "archived": false,
+          "source": "https://stack.olas.network/dependency_graph/"
+        },
+        {
+          "github_id": "749813291",
+          "full_name": "valory-xyz/olas-operate-app",
+          "url": "https://github.com/valory-xyz/olas-operate-app",
+          "default_branch": "main",
+          "owner_type": "Organization",
+          "role": "application",
+          "public": true,
+          "archived": false,
+          "source": "https://stack.olas.network/dependency_graph/"
+        }
+      ],
+      "grade": null,
+      "chain_bindings": [],
+      "economic_source": "https://olas.network/"
+    },
+    {
+      "key": "aleph-cloud",
+      "symbol": "ALEPH",
+      "project": "Aleph Cloud",
+      "classification": "proposed_core",
+      "product": "Cloud compute",
+      "utility": "ALEPH buys discounted credits. Customers can also pay in other currencies.",
+      "utility_source": "https://aleph.cloud/blog/articles/sunsetting-payg-holder-tier",
+      "question": "Inspect processor logs for swaps. Direct token payments and automatic ledger refreshes give no proof of a new market order.",
+      "developer": {
+        "name": "Olivier Desenfans",
+        "login": "odesenfans",
+        "identity_source": "https://be.linkedin.com/in/odesenfans",
+        "credit": "author",
+        "proof": {
+          "repo": "aleph-im/pyaleph",
+          "commit": "431753a185e87504788e93b9e65010ccb2896942",
+          "url": "https://github.com/aleph-im/pyaleph/commit/431753a185e87504788e93b9e65010ccb2896942",
+          "github_author": "odesenfans",
+          "github_timestamp": "2026-12-21T09:51:41Z",
+          "change": "Skipped credit balance rebuilding when balances agree",
+          "release_or_use_proven_by_this_change": false
+        },
+        "corroboration": "https://githubhelp.com/odesenfans"
+      },
+      "repos": [
+        {
+          "github_id": "175032889",
+          "full_name": "aleph-im/pyaleph",
+          "url": "https://github.com/aleph-im/pyaleph",
+          "default_branch": "main",
+          "owner_type": "Organization",
+          "role": "core",
+          "public": true,
+          "archived": false,
+          "source": "https://docs.aleph.cloud/nodes/compute/troubleshooting/"
+        },
+        {
+          "github_id": "1264863921",
+          "full_name": "aleph-im/aleph-buyflow-dashboard",
+          "url": "https://github.com/aleph-im/aleph-buyflow-dashboard",
+          "default_branch": "main",
+          "owner_type": "Organization",
+          "role": "evidence_only",
+          "public": true,
+          "archived": false,
+          "source": "https://github.com/aleph-im/aleph-buyflow-dashboard"
+        }
+      ],
+      "grade": null,
+      "chain_bindings": [],
+      "economic_source": "https://github.com/aleph-im/aleph-buyflow-dashboard/blob/beccd83b76287c1a268883191b3f1a2a655ce95a/web/data/flow.json"
+    },
+    {
+      "key": "helium",
+      "symbol": "HNT",
+      "project": "Helium",
+      "classification": "proposed_core",
+      "product": "Wireless data",
+      "utility": "HNT is burned to create Data Credits for network use.",
+      "utility_source": "https://docs.helium.com/tokens/data-credit/",
+      "question": "Check inventory, actual purchases, subsidies and new issuance separately. A wallet change cannot establish higher traffic.",
+      "developer": {
+        "name": "Marc Nijdam",
+        "login": "madninja",
+        "identity_source": "https://github.com/helium/denylist/releases",
+        "credit": "author",
+        "proof": {
+          "repo": "helium/helium-wallet-rs",
+          "commit": "eacd33031f44eab5932458137d073475b495180f",
+          "url": "https://github.com/helium/helium-wallet-rs/commit/eacd33031f44eab5932458137d073475b495180f",
+          "github_author": "madninja",
+          "github_timestamp": "2026-12-22T17:38:30Z",
+          "change": "Wallet verifies accounts loaded through lookup tables",
+          "release_or_use_proven_by_this_change": false
+        }
+      },
+      "repos": [
+        {
+          "github_id": "489949733",
+          "full_name": "helium/oracles",
+          "url": "https://github.com/helium/oracles",
+          "default_branch": "main",
+          "owner_type": "Organization",
+          "role": "core",
+          "public": true,
+          "archived": false,
+          "source": "https://docs.helium.com/network-data/network-data/"
+        },
+        {
+          "github_id": "218693300",
+          "full_name": "helium/helium-wallet-rs",
+          "url": "https://github.com/helium/helium-wallet-rs",
+          "default_branch": "master",
+          "owner_type": "Organization",
+          "role": "application",
+          "public": true,
+          "archived": false,
+          "source": "https://docs.helium.com/wallets/cli-wallet/"
+        }
+      ],
+      "grade": null,
+      "chain_bindings": [],
+      "supply_source": "https://www.helium.com/proposal"
+    },
+    {
+      "key": "livepeer",
+      "symbol": "LPT",
+      "project": "Livepeer",
+      "classification": "proposed_core",
+      "product": "Video and AI compute",
+      "utility": "Active operators need self-staked and delegated LPT.",
+      "utility_source": "https://livepeer.org/token",
+      "question": "Separate growth in fees paid in ETH from changes to required LPT stake.",
+      "developer": {
+        "name": "Josh Allmann",
+        "login": "j0sh",
+        "identity_source": "https://livepeer.org/people/josh-allmann",
+        "credit": "author",
+        "proof": {
+          "repo": "livepeer/node",
+          "commit": "b84f19b10cd85a1a34d29b1b36e2aa6344481d66",
+          "url": "https://github.com/livepeer/node/commit/b84f19b10cd85a1a34d29b1b36e2aa6344481d66",
+          "github_author": "j0sh",
+          "github_timestamp": "2026-12-22T05:35:04Z",
+          "change": "Apps can signal session completion in node code",
+          "release_or_use_proven_by_this_change": false
+        }
+      },
+      "repos": [
+        {
+          "github_id": "1391765544",
+          "full_name": "livepeer/node",
+          "url": "https://github.com/livepeer/node",
+          "default_branch": "main",
+          "owner_type": "Organization",
+          "role": "core",
+          "public": true,
+          "archived": false,
+          "source": "https://livepeer.org/blog/third-party-bonding-authorization-livepeer-node-stack"
+        }
+      ],
+      "grade": null,
+      "chain_bindings": []
+    }
+  ],
+  "reference_reports": [
+    {
+      "key": "clawd",
+      "symbol": "CLAWD",
+      "classification": "reference_only",
+      "report": "https://github.com/ZeitgeistJones/The-Build-Report/blob/d93f0d4bb4c5f0aea422f560f38e9b3143495041/README.md",
+      "reason": "Austin Griffith is publicly linked to the agent. The sampled changes use agent accounts. Verify a named human contributor on qualifying code before admission.",
+      "context_source": "https://github.com/clawdbotatg/clawd-chronicle/blob/main/clawdbotatg-overview.md",
+      "utility": "The proxy describes spending Conviction points earned by staking CLAWD. A point burn is distinct from a token burn.",
+      "utility_source": "https://github.com/clawdbotatg/clawd-twitter-proxy/blob/051a3d78ddd59015bd12746648855616d63d13ff/README.md",
+      "repos": [
+        {
+          "github_id": "1384683361",
+          "full_name": "clawdbotatg/clawd-twitter-proxy",
+          "url": "https://github.com/clawdbotatg/clawd-twitter-proxy",
+          "default_branch": "main",
+          "owner_type": "User",
+          "role": "reference",
+          "public": true,
+          "archived": false,
+          "source": "https://github.com/clawdbotatg/clawd-twitter-proxy/blob/051a3d78ddd59015bd12746648855616d63d13ff/README.md"
+        },
+        {
+          "github_id": "1268718077",
+          "full_name": "clawdbotatg/clawd-harness",
+          "url": "https://github.com/clawdbotatg/clawd-harness",
+          "default_branch": "main",
+          "owner_type": "User",
+          "role": "reference",
+          "public": true,
+          "archived": false,
+          "source": "https://github.com/clawdbotatg/clawd-chronicle/blob/main/clawdbotatg-overview.md"
+        }
+      ],
+      "examples": [
+        {
+          "repo": "clawdbotatg/clawd-twitter-proxy",
+          "commit": "051a3d78ddd59015bd12746648855616d63d13ff",
+          "url": "https://github.com/clawdbotatg/clawd-twitter-proxy/commit/051a3d78ddd59015bd12746648855616d63d13ff",
+          "github_author": "ClawdHeart",
+          "github_timestamp": "2026-12-21T14:12:40Z",
+          "change": "Browser worker behavior",
+          "release_or_use_proven_by_this_change": false
+        },
+        {
+          "repo": "clawdbotatg/clawd-harness",
+          "commit": "4e6055efb78ede251bd06ffa144d4eec401039b1",
+          "url": "https://github.com/clawdbotatg/clawd-harness/commit/4e6055efb78ede251bd06ffa144d4eec401039b1",
+          "github_author": "clawdbotatg",
+          "github_timestamp": "2026-12-26T01:36:41Z",
+          "change": "Voice note reply behavior",
+          "release_or_use_proven_by_this_change": false
+        }
+      ],
+      "grade": null
+    },
+    {
+      "key": "matrioshka",
+      "symbol": "MATRIOSHKA",
+      "classification": "reference_only",
+      "report": "https://github.com/ZeitgeistJones/Matrioshka-Build-Report/blob/6b4f8b97aa8c3f1fe2907c7ff92df6c5e8a4edb5/README.md",
+      "reason": "Jon Radoff has public project code. Own-copy use of the brain is free. Separate evidence for a live benefit tied to holding or spending the token is needed.",
+      "context_source": "https://github.com/ZeitgeistJones/Matrioshka-Build-Report/blob/6b4f8b97aa8c3f1fe2907c7ff92df6c5e8a4edb5/lib/project.ts",
+      "utility": "Solana market analysis and paper simulation. Token utility unresolved.",
+      "utility_source": "https://github.com/ZeitgeistJones/Matrioshka-Build-Report/blob/6b4f8b97aa8c3f1fe2907c7ff92df6c5e8a4edb5/components/HowWeScoreContent.tsx",
+      "repos": [
+        {
+          "github_id": "1497886966",
+          "full_name": "metavert-io/matrioshka-brain",
+          "url": "https://github.com/metavert-io/matrioshka-brain",
+          "default_branch": "main",
+          "owner_type": "Organization",
+          "role": "reference",
+          "public": true,
+          "archived": false,
+          "source": "https://github.com/ZeitgeistJones/Matrioshka-Build-Report/blob/6b4f8b97aa8c3f1fe2907c7ff92df6c5e8a4edb5/lib/project.ts"
+        },
+        {
+          "github_id": "1480131216",
+          "full_name": "metavert-io/murmuration",
+          "url": "https://github.com/metavert-io/murmuration",
+          "default_branch": "main",
+          "owner_type": "Organization",
+          "role": "reference",
+          "public": true,
+          "archived": false,
+          "source": "https://github.com/ZeitgeistJones/Matrioshka-Build-Report/blob/6b4f8b97aa8c3f1fe2907c7ff92df6c5e8a4edb5/lib/project.ts"
+        }
+      ],
+      "examples": [
+        {
+          "repo": "metavert-io/matrioshka-brain",
+          "commit": "2fda7514841ccb7a738b180f7575bc3f342b019c",
+          "url": "https://github.com/metavert-io/matrioshka-brain/commit/2fda7514841ccb7a738b180f7575bc3f342b019c",
+          "github_author": "jonradoff",
+          "github_timestamp": "2026-12-24T20:27:16Z",
+          "change": "Wallet forensics and local deployment changes",
+          "release_or_use_proven_by_this_change": false
+        }
+      ],
+      "grade": null
+    }
+  ]
+}

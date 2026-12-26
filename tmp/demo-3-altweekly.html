@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Demo 3 — Alt-Weekly Paste-Up</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;900&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#141414;
+    --paper:#FCFAF4;
+    --pop:#FF5A1F;
+    --pop2:#1F6FEB;
+    --gray:#666;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#d8d4c8;
+    font-family:Arial, sans-serif;
+    color:var(--ink);
+    padding:40px 0;
+  }
+  .demo-label{
+    max-width:740px;
+    margin:0 auto 18px;
+    font-family:Arial, sans-serif;
+    font-size:13px;
+    color:#555;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+  }
+  .paper{
+    max-width:740px;
+    margin:0 auto;
+    background:var(--paper);
+    border:2px solid var(--ink);
+    padding:18px 22px 26px;
+    position:relative;
+  }
+  .flag{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:10px;
+    font-family:'Space Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    padding-bottom:8px;
+    border-bottom:2px dashed var(--ink);
+  }
+  .flag .chip{ background:var(--pop); color:#fff; padding:3px 8px; justify-self:start; transform:rotate(-1deg); display:inline-block; }
+  .flag .issue{ background:var(--ink); color:#fff; padding:3px 8px; justify-self:end; transform:rotate(1deg); display:inline-block; }
+  .flag .date{ text-align:center; color:var(--gray); }
+
+  .masthead{ text-align:center; padding:18px 0 8px; position:relative; }
+  .masthead h1{
+    margin:0;
+    font-family:'Archivo', Arial, sans-serif;
+    font-weight:900;
+    font-size:54px;
+    letter-spacing:-0.02em;
+    text-transform:uppercase;
+    color:var(--ink);
+    display:inline-block;
+    transform:rotate(-1deg);
+  }
+  .masthead h1 span{ color:var(--pop); }
+  .tag{
+    display:inline-block;
+    margin:8px 0 0;
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    background:var(--ink);
+    color:#fff;
+    padding:3px 10px;
+    transform:rotate(1deg);
+  }
+  .deck{ margin:10px 0 0; font-size:13px; color:#333; }
+
+  .rule-double{ height:0; margin:16px 0 0; border-top:3px solid var(--ink); }
+  .rule{ height:0; margin:20px 0; border-top:2px dashed var(--ink); }
+
+  .ticker{
+    margin:10px 0 20px;
+    padding:7px 12px;
+    background:var(--ink);
+    color:#fff;
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    text-transform:uppercase;
+    display:inline-block;
+    transform:rotate(-0.5deg);
+  }
+
+  .kicker{
+    display:inline-block;
+    font-family:'Archivo', sans-serif;
+    font-weight:900;
+    font-size:12px;
+    letter-spacing:0.02em;
+    text-transform:uppercase;
+    color:#fff;
+    background:var(--pop2);
+    padding:3px 9px;
+    margin:0 0 8px;
+    transform:rotate(-1deg);
+  }
+
+  .headline{
+    margin:0 0 8px;
+    font-family:'Archivo', sans-serif;
+    font-weight:900;
+    font-size:30px;
+    line-height:1.05;
+    letter-spacing:-0.01em;
+  }
+  .headline.second{ font-size:20px; }
+  .headline.brief{ font-size:15px; font-weight:700; }
+
+  .story-deck{ margin:0 0 8px; font-size:15px; font-weight:700; color:#222; }
+  .byline{ margin:0 0 10px; font-family:'Space Mono', monospace; font-size:11px; color:var(--gray); }
+  .byline a{ color:var(--pop2); text-decoration:none; }
+
+  .hairline{ height:1px; margin:8px 0 12px; background:var(--ink); opacity:0.2; }
+
+  .body p{ margin:0 0 10px; font-size:15px; line-height:1.55; }
+
+  .secondrow{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:4px; }
+  .secondrow > div{ border-left:2px dashed var(--ink); padding-left:16px; }
+  .secondrow > div:first-child{ border-left:none; padding-left:0; }
+
+  .sectionhead{
+    display:inline-block;
+    margin:0 0 12px;
+    font-family:'Archivo', sans-serif;
+    font-weight:900;
+    font-size:14px;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    color:var(--ink);
+    border-bottom:3px solid var(--pop);
+    padding-bottom:2px;
+    transform:rotate(-0.5deg);
+  }
+
+  .shorts-row{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-bottom:16px; }
+  .shorts-row > div{ border-top:2px dashed var(--ink); padding-top:10px; }
+
+  .comic{
+    margin:20px 0;
+    padding:12px;
+    text-align:center;
+    background:#fff;
+    border:2px solid var(--ink);
+    box-shadow:4px 4px 0 rgba(0,0,0,0.15);
+    transform:rotate(0.6deg);
+  }
+  .comic .cap{ font-family:'Space Mono', monospace; font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--gray); margin-bottom:8px; }
+  .comic .box{ height:170px; display:flex; align-items:center; justify-content:center; background:repeating-linear-gradient(-45deg,#f0f0f0,#f0f0f0 8px,#e6e6e6 8px,#e6e6e6 16px); color:#888; font-size:13px; }
+
+  .banner{ margin-top:20px; padding:8px; text-align:center; background:var(--pop); color:#fff; font-family:'Archivo', sans-serif; font-weight:900; font-size:12px; text-transform:uppercase; transform:rotate(-0.4deg); display:inline-block; }
+  .banner-wrap{ text-align:center; }
+  .disclaimer{ margin:10px 0 0; font-family:'Space Mono', monospace; font-size:10.5px; color:var(--gray); text-align:center; }
+</style>
+</head>
+<body>
+  <p class="demo-label">Demo 3 — Alt-Weekly Paste-Up (DIY, bold kickers, zine energy)</p>
+  <div class="paper">
+    <div class="flag">
+      <span class="chip">Outlook: Shipping</span>
+      <span class="date">Sat Aug 22 2026</span>
+      <span class="issue">Issue No. 118</span>
+    </div>
+
+    <div class="masthead">
+      <h1>Daily <span>Loop</span></h1>
+      <br/>
+      <span class="tag">Outside Desk</span>
+      <p class="deck">Tracking builders outside CLAWD — same rigor, no holder spin.</p>
+    </div>
+
+    <div class="rule-double"></div>
+
+    <div class="ticker">This issue — 5 projects / 9 repos / 47 commits</div>
+
+    <span class="kicker">Lead story</span>
+    <h2 class="headline">Base ships router rewrite, cuts p95 latency 40%</h2>
+    <p class="story-deck">A quiet infra overhaul turns into the biggest performance jump the chain has seen this quarter.</p>
+    <p class="byline"><a href="#">github.com/base</a> · Aug 22, 2026 · 3 repos · 21 commits · $BASE</p>
+    <div class="hairline"></div>
+    <div class="body">
+      <p>
+        Base landed a routing-layer rewrite yesterday that touched three repos and twenty-one commits,
+        most of it unglamorous plumbing work: connection pooling, request batching, and a retry policy
+        that stops hammering downstream nodes during load spikes. The payoff showed up almost immediately
+        in internal benchmarks — p95 latency down roughly 40% on the affected paths.
+      </p>
+      <p>
+        None of this ships a new user-facing feature. It ships faster everything else. That's the kind of
+        commit that never trends, but tends to be the reason nothing else falls over next month.
+      </p>
+    </div>
+
+    <div class="rule"></div>
+    <div class="secondrow">
+      <div>
+        <span class="kicker">Report</span>
+        <h3 class="headline second">ClawnchDev tightens deploy pipeline, ships preview envs</h3>
+        <p class="byline"><a href="#">github.com/clawnchdev</a> · 2 repos · 9 commits · $CLAWNCH</p>
+        <div class="body"><p>Preview environments now spin up per-PR automatically, cutting review turnaround from hours to minutes.</p></div>
+      </div>
+      <div>
+        <span class="kicker">Report</span>
+        <h3 class="headline second">Tachikomared lands new indexer, backfills 30 days of history</h3>
+        <p class="byline"><a href="#">github.com/tachikomared</a> · 1 repo · 7 commits · $TACHI</p>
+        <div class="body"><p>A rewritten indexer closes a gap that had been silently dropping events since June.</p></div>
+      </div>
+    </div>
+
+    <div class="rule"></div>
+    <span class="sectionhead">Also filed</span>
+    <div class="shorts-row">
+      <div>
+        <h4 class="headline brief">Darksol · quiet commit day, docs cleanup</h4>
+        <p class="byline">2 commits · $DARKSOL</p>
+        <div class="body"><p>Mostly README and contributor-guide edits ahead of a public testnet push.</p></div>
+      </div>
+      <div>
+        <h4 class="headline brief">Prism (Irora-dev) · small fix to price feed retry logic</h4>
+        <p class="byline">1 commit · $PRISM</p>
+        <div class="body"><p>One-line fix, but it was the line causing stale quotes during RPC hiccups.</p></div>
+      </div>
+    </div>
+
+    <div class="comic">
+      <p class="cap">// comic</p>
+      <div class="box">[ comic strip placeholder ]</div>
+    </div>
+
+    <div class="banner-wrap"><span class="banner">Scored and sourced daily · the-build-report.vercel.app</span></div>
+    <p class="disclaimer">Independent coverage — not affiliated with, endorsed by, or reviewed by the projects covered.</p>
+  </div>
+</body>
+</html>

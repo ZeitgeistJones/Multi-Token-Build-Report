@@ -1,0 +1,13 @@
+.env
+.env.local
+.next
+node_modules
+.cursor/
+*.plan.md
+tsconfig.tsbuildinfo
+.vercel
+
+.env.cron.local
+
+.env.force-regen.local
+

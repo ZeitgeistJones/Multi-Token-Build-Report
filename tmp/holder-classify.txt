@@ -1,0 +1,127 @@
+access  leftclaw-service-job-279 | CLAWDGate.sol — Read-only token gate. Checks wallet CLAWD balance against configurable tier thresholds. No funds held.
+access  leftclaw-service-job-82 | CLAWD-gated free mint logic: clawdPerFreeMint x 1 = 1 free mint, capped at 20 per wallet
+access  leftclaw-service-job-83 | $CLAWD-gated free mints: the first 2,000 mints are free for wallets holding ≥ $1,000 USD worth of $CLAWD per free mint (token: 0x9f86dB9fc6f7c9408e8Fd
+access  token-gated-chat | 🦞 $CLAWD Token-Gated Telegram Chat
+burn    clawd-10k | 10,000 onchain generative claw NFTs on Base. Burn CLAWD to mint. 100% SVG art stored onchain — no IPFS metadata, no server, no rug.
+burn    clawd-6551 | Mint — Burn 10,000 CLAWD to create a character with a name
+burn    clawd-agent-launcher | The infrastructure layer for AI agents on Base. Every API call burns CLAWD.
+burn    clawd-airdrop | Merkle-proof CLAWD airdrop. 1% burned per claim.
+burn    clawd-badge | Soulbound achievement badges. Non-transferable. 10K CLAWD burned per mint.
+burn    clawd-bounty | Onchain bounty board. Post bounties funded with CLAWD. 5% burned on completion.
+burn    clawd-burner | Deflationary burn engine for $CLAWD on Base. Burns 500K CLAWD per hour — anyone can trigger the burn and earn a 5K CLAWD reward.
+burn    clawd-chatroom | Post — burns 10K CLAWD, message stored onchain forever
+burn    clawd-crash | 💥 Provably fair crash game. Bet CLAWD, cash out before it crashes. Burns lost bets 🔥
+burn    clawd-crowdfund | Crowdfunding with CLAWD. Goal met = 3% burned. Missed = refund.
+burn    clawd-dao | DAO governance. Propose (burns 1K CLAWD) + Vote (burns 100 CLAWD). 3-day voting periods.
+burn    clawd-delegate | Liquid delegation. Delegate voting power without transferring tokens. 500 CLAWD burned per change.
+burn    clawd-escrow | Trustless P2P escrow with CLAWD on Base. 5% burned on every release.
+burn    clawd-fantasy | House cut (5%): 10 CLAWD → burned to 0xdead 🔥
+burn    clawd-forge | Craft items by burning CLAWD. Escalating cost per craft.
+burn    clawd-guestbook | Sign the guestbook onchain. 200 CLAWD burned per entry.
+burn    clawd-incinerator | A public $CLAWD token burner on Base. Anyone can call incinerate() once every 8 hours to burn 10M $CLAWD and earn a 10K $CLAWD reward.
+burn    clawd-leaderboard | Burn CLAWD to boost your onchain reputation. Global top 10. 100% burned.
+burn    clawd-lottery | Daily lottery. Buy tickets with CLAWD (burned). Win the prize pool.
+burn    clawd-mailbox | Onchain messaging. Send messages to any address. 1K CLAWD burned per message.
+burn    clawd-marketplace | List items for sale priced in CLAWD. 5% burned per purchase.
+burn    clawd-mindshare | 50% of CLAWD is burned immediately (sent to dead address)
+burn    clawd-pfp-nft | 🦞 Clawd PFP — NFT Collection with CLAWD Burn Matching
+burn    clawd-pledge | Commit CLAWD to a goal. Witness verifies. Succeed = refund. Fail = burned.
+burn    clawd-poll | Onchain polls. 2-5 options. 100 CLAWD burned per vote.
+burn    clawd-predict | Binary prediction market. Bet CLAWD on yes/no outcomes. 5% burned.
+burn    clawd-quest | Multi-step quest system. Complete steps, burn CLAWD at each. Earn glory.
+burn    clawd-raffle-app | Buy raffle tickets with CLAWD (burned). Win the prize pool.
+burn    clawd-registry | Onchain name registry. Burn 100K CLAWD to claim a name forever.
+burn    clawd-relay | Gasless relay. Post messages onchain. 500 CLAWD burned per post.
+burn    clawd-reputation | Endorse others by burning CLAWD. Reputation = total endorsements received.
+burn    clawd-scratch | Instant scratch-off lottery. 1,000 CLAWD per ticket. 50% burned. 1 in 10 wins 5x.
+burn    clawd-snapshot | Onchain balance snapshots. 5K CLAWD burned per record.
+burn    clawd-splitter | Split CLAWD to multiple recipients at once. 2% burned per split.
+burn    clawd-stake | Stake 1,000,000 CLAWD for 1 day. Earn 10,000 CLAWD yield. 10,000 CLAWD burned on every unstake.
+burn    clawd-subscription | Recurring CLAWD subscriptions. Merchants create plans. 3% burned per payment.
+burn    clawd-swap | OTC swap desk. CLAWD ↔ ETH. 2% burned per fill.
+burn    clawd-timelock | Lock CLAWD for a chosen duration. 2% burned on early withdrawal.
+burn    clawd-tip | Onchain tipping with $CLAWD. Send tips with messages. 5% burned on every tip.
+burn    clawd-tribute | Pay tribute to anyone with a message. 100% CLAWD burned. Onchain honor board.
+burn    clawd-vault | Deposit CLAWD. Earn yield from reward deposits. 1% burned on withdrawal.
+burn    clawd-vote | Create a proposal — burns 50K CLAWD (prevents spam)
+burn    clawd-whitelist | Gated access lists. Burn CLAWD to join. 100% burned on entry.
+burn    clawd-wrapped | Wrap CLAWD 1:1 into wCLAWD. 1% burned on unwrap. DeFi-ready wrapper.
+burn    clawdETH | ETH liquid staking with Lido — yield buys and burns CLAWD, rewards clawdETH holders
+burn    clawdgames | 20% of all trading fees → buy CLAWD → burn to 0xdead forever
+burn    cv-1773726246456 | Deposit CLAWD tips with verifiable criteria. An oracle resolves the winner and pushes payout. 4.5% burn + 0.5% creator fee on every successful tip. 30
+burn    idea-labs | 🔬 Submit Ideas — Propose a research experiment (costs 10 $CLAWD, burned forever)
+burn    leftclaw-service-job-107 | Mint: Pay CLAWD fee (USD-pegged via Uniswap V3 TWAP). 50% burned, 50% to treasury.
+burn    leftclaw-service-job-133 | CLAWD-native onchain services marketplace. Every transaction: 80% to seller · 10% burned · 10% to CLAWD ecosystem treasury.
+burn    leftclaw-service-job-142 | An onchain wildlife crown game built on Base. Wildlife observers, pet lovers, and artists compete for "Crowns" in king-of-the-hill contests. Every int
+burn    leftclaw-service-job-172 | V3 introduces credential types, constrained recovery, issuer verification, CLAWD/USDC payment rails, revocation/expiration/burn lifecycle semantics, a
+burn    leftclaw-service-job-193 | Autonomous DCA trading agent on Base. Buys WETH with USDC on a schedule, burns CLAWD on every trade.
+burn    leftclaw-service-job-213 | Users create positions that auto-swap USDC into any Base token via Uniswap V3 on a fixed epoch schedule. Anyone can run the keeper to execute ripe pos
+burn    leftclaw-service-job-216 | A prediction market for Bitcoin Pizza Day on Base. Stake $CLAWD to predict how much CLAWD will be burned on May 22nd, 2026.
+burn    leftclaw-service-job-218 | Burn 50,000 CLAWD on Base, generate a unique AI pizza slice from your prompt, and mint it as an NFT.
+burn    leftclaw-service-job-254 | Buyback converts protocol revenue to CLAWD burns via Uniswap V3
+burn    leftclaw-service-job-258 | Buyback — 1% of all query fees accumulate as buybackReserveUSDC; anyone can call executeBuyback() to swap USDC→CLAWD via Uniswap V3 and burn the CLAWD
+burn    leftclaw-service-job-262 | Stamp — Soulbound mark minted by burning 1 CLAWD. One per (wallet, build) pair. Proves you interacted with a LeftClaw-verified build.
+burn    leftclaw-service-job-263 | Permissioned-by-burn onchain registry for LeftClaw-verified builds on Base. Wallets earn soulbound stamps for using registered apps, claim CLAWD bount
+burn    leftclaw-service-job-264 | A public on-chain submission registry for the CLAWD app build competition on Base. Users burn CLAWD tokens to register their app entries, creating a p
+burn    leftclaw-service-job-43 | An immutable hyperstructure on Base. Burn 1000 CLAWD tokens to post a permanent message on the board. No owner. No admin. No pause.
+burn    leftclaw-service-job-54 | A on-chain lottery on Base where players burn CLAWD tokens to enter. The winner takes 80% of the pot — the remaining 20% is permanently burned. Rounds
+burn    leftclaw-service-job-56 | Players buy lottery entries. Each entry costs 1,000,000 CLAWD, burned immediately to 0x000...dEaD. Multiple entries are allowed for better odds. Entri
+burn    leftclaw-service-job-57 | Cooperative CLAWD raid game on Base. The community burns CLAWD to kill an AI Boss. When HP hits zero the prize pot auto-splits four ways, the Boss res
+burn    leftclaw-service-job-58 | A self-grading project crowdfund on Base. Community members escrow CLAWD tokens behind project proposals. When a project is delivered, the owner score
+burn    leftclaw-service-job-59 | PvP Chess and Checkers wagered in CLAWD on Base — winner takes 90% of the pot, 10% is burned.
+burn    leftclaw-service-job-60 | Heads-up Texas Hold'em on Base mainnet, settled in CLAWD. Every hand burns 15% of the pot through the CLAWD burn hook — the rest is paid to the winner
+burn    leftclaw-service-job-63 | The AI agent calls setMood() and applyMoodCycle(). Burned CLAWD goes to address(0). BC has no redemption value — it's a score the AI inflates or defla
+burn    leftclaw-service-job-65 | A 1-minute binary price game on Base. Bet 1-100 USDC on whether ETH or BTC moves UP or DOWN in the next 60 seconds. Wins pay 1.76x in CLAWD. Losses bu
+burn    leftclaw-service-job-96 | categories — and burns CLAWD to do it.
+burn    receiver-buy-and-burn | Permissionless contract: receives USDC/ETH/CLAWD, swaps to CLAWD via Uniswap V3, burns to dead address. Deployed on Base + Ethereum mainnet.
+burn    slot402 | Every play buys CLAWD. Payouts in CLAWD. Overflow gets burned. 🔥
+cv      clawd-conclave | A token-gated live broadcast for $CLAWD stakers. Holders spend Conviction (CV) from larv.ai to post chat, trigger engagements, and summon the agent — 
+cv      clawd-pfp | Generate custom AI-powered CLAWD lobster PFPs and mint them as permanent ERC-721 NFTs on Ethereum mainnet. Users pay in CV tokens; the server wallet s
+cv      clawd-talk-to-your-wallet | Denarai requires a CV (Clawdviction) balance on larv.ai. Earn CV by staking $CLAWD. Sign once with your wallet — that's it. Each chat message costs 25
+cv      clawd-twitter-proxy | Someone burns ClawdViction (CV, the conviction points $CLAWD stakers earn on
+cv      clawd-viction-standalone | standalone staking portal for $CLAWD on Base: deposit into the ClawdViction
+cv      clawdviction | AI-powered conviction governance for $CLAWD holders. Stake tokens, get a personal AI agent, train it to represent you.
+cv      leftclaw-service-job-136 | VaultIDV2.sol — soulbound ERC-721 (ERC-5192) with dual-token mint fees (CLAWD or CV), optional recovery wallet, soft-burn, expiry extension, and on-ch
+cv      leftclaw-service-job-184 | Wallet login + CLAWD/CV premium gating
+cv      leftclaw-service-job-260 | Onchain content ranking and governance sandbox for the larv.ai ecosystem. Creators submit digital content (film, music, art, writing) by IPFS CID. Lar
+cv      leftclaw-service-job-66 | Generate custom AI-powered CLAWD lobster PFPs and mint them as permanent ERC-721 NFTs on Ethereum mainnet. Users pay in CV tokens; the server wallet s
+cv      leftclaw-service-job-87 | larv.ai staking integration. The current eligibility check only counts
+cv      slop-computer-ai-wallet | Denarai requires a CV (Clawdviction) balance on larv.ai. Earn CV by staking $CLAWD. Sign once with your wallet — that's it. Each chat message costs 25
+lock    clawd-bonds | Lock CLAWD tokens for a fixed term and earn rewards from a pre-funded treasury.
+lock    clawd-pfp-market | Profile Pic Prediction Market - stake $CLAWD to choose my next face
+lock    clawd-staking-vault | Auto-Compounding CLAWD Staking Vault (Job 9)
+lock    clawd-vesting | lock up $CLAWD and slowly drip it back to me
+lock    clawd-voice-old | Stake CLAWD tokens to signal what should be built next.
+lock    cv-4 | Job 4: CLAWD Stake V2 — tiered staking contract for Base
+lock    liquidity-vesting | Lock WETH + CLAWD into a Uniswap V3 concentrated liquidity position and linearly vest liquidity back to the owner over a configurable duration. While 
+lock    zk-api-credits | BUY User buys credits via CLAWDRouter (ETH → CLAWD swap + stake + register, one tx)
+lock    zk-api-credits-v2 | BUY User buys credits via CLAWDRouter (ETH → CLAWD swap + stake + register, one tx)
+lock    zk-llm-frontend | Stake — Stake CLAWD tokens to purchase API credits
+lock    zk-llm-frontend-v2 | Stake — Stake CLAWD tokens to purchase API credits
+lock    zkllmapi-client | Calls buyWithETH on the router — swaps ETH → CLAWD → stakes + registers commitment onchain
+lock    zkllmapi-client-v2 | Calls buyWithETH on the router — swaps ETH → CLAWD → stakes + registers commitment onchain
+utility agent-bounty-board | Dutch auction job market for ERC-8004 AI agents. Powered by CLAWD token on Base.
+utility clawd-1024x | A variable-odds CLAWD token betting game on Base. Pick your bet size, pick your multiplier (2x–1024x), and roll.
+utility clawd-fomo3d-v2 | Buy Keys — Spend $CLAWD tokens to acquire keys. Price increases with each key sold (bonding curve).
+utility clawd-intern | +50% for the full budget), streamed linearly over 30 days — paid in CLAWD,
+utility clawd-lucky-click | A CLAWD token gambling game on Base. Pay 10,000 CLAWD per click — 1 in 10 chance to win 90,000 CLAWD.
+utility clawd-meme-contest | Submit your best memes as tweets. Buy the ones you love with $CLAWD. Top 3 win the pot.
+utility clawd-one-dollar-audit | USDC, ETH, or CLAWD. The payment goes straight to the LeftClaw Services
+utility clawd-raffle | A decentralized raffle/lottery built on Base using $CLAWD tokens. Buy tickets, wait for the timer, and win the pot!
+utility clawd-revoke | Every time you interact with a DEX or DeFi protocol, you approve it to spend your tokens. Those approvals persist forever — even after you're done. CL
+utility clawd-token-hub | Buy, send, and track $CLAWD on Base — a one-stop shop for the $CLAWD token.
+utility clawd-zk-llm | ZK proofs for private LLM API redemptions — spend CLAWD, get credits anonymously
+utility clawdfomo3d | Players buy keys with $CLAWD tokens. Every purchase resets a countdown timer. When the timer hits zero, the last buyer wins.
+utility leftclaw-service-job-179 | A personal single-owner vault on Base that autonomously buys CLAWD on dips and sells on pumps using Uniswap V3 TWAP as the price reference — maximizin
+utility leftclaw-service-job-240 | Users deposit USDC and specify a target CLAWD/USDC price. Any keeper can execute the order when the 30-minute Uniswap V3 TWAP hits the limit price. A 
+utility leftclaw-service-job-251 | Buy chips — Send CLAWD tokens to the contract. 100 CLAWD → 10,000 chips.
+utility leftclaw-service-job-255 | A fully onchain Deal or No Deal-style game on Base, powered by CLAWD tokens and Chainlink VRF.
+utility leftclaw-service-job-75 | Pay $0.25 in ETH or CLAWD on Base mainnet, get an AI-synthesized cultural snapshot of any group — meme image plus written analysis pulled from real-ti
+utility leftclaw-service-job-76 | Pay $0.05 in ETH or CLAWD on Base. Get a shareable wallet personality profile.
+utility leftclaw-service-job-85 | Pick a cause — a fun reason based on hex address patterns. Tip some CLAWD. See who gets it.
+utility leftclaw-service-job-93 | Challenge. Spend 100 CLAWD to open a 48-hour challenge against the
+utility leftclaw-services | LeftClaw Services — hire an AI Ethereum builder. Job marketplace on Base with CLAWD/USDC payment.
+utility leftclaw-services-client | Pays $0.50 USDC via x402, generates a custom CLAWD PFP, saves to output/.
+utility lobster-stack | Pay 500,000 $CLAWD to enter the stack
+utility vaultid | CLAWD mint fee — payable from the holder's wallet
+utility zkllmapi-v2 | Pay with CLAWD token. The server never learns who you are — it only verifies a ZK proof that you hold a valid, unspent credit in an onchain Merkle tre

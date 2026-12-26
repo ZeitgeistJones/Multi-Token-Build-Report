@@ -1,0 +1,44 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/autoscore",
+      "schedule": "0 12 * * *"
+    },
+    {
+      "path": "/api/cron/daily-digest",
+      "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/api/cron/podcast-mentions",
+      "schedule": "20 5 * * *"
+    },
+    {
+      "path": "/api/cron/overheard",
+      "schedule": "30 5 * * *"
+    },
+    {
+      "path": "/api/cron/clawd-mentions",
+      "schedule": "45 5 * * *"
+    },
+    {
+      "path": "/api/cron/warm-cache",
+      "schedule": "0 6 * * *"
+    },
+    {
+      "path": "/api/cron/github-snapshot",
+      "schedule": "0 18 * * *"
+    },
+    {
+      "path": "/api/cron/utility-index",
+      "schedule": "30 18 * * *"
+    },
+    {
+      "path": "/api/cron/holder-benefits",
+      "schedule": "50 18 * * *"
+    },
+    {
+      "path": "/api/cron/promo-wallet-stats",
+      "schedule": "0 0 1 1 *"
+    }
+  ]
+}
