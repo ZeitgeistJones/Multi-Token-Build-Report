@@ -2,7 +2,12 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import GradeBadge from '@/components/GradeBadge'
+import HolderBadges from '@/components/HolderBadges'
+import { useNormieMode } from '@/components/NormieModeProvider'
+import { pickCopy } from '@/lib/plainCopy'
 import type { ProjectRow } from '@/lib/reportData'
+import type { HolderEconomicsLabel } from '@/lib/roster'
 import { FOLLOW_STORAGE_KEY } from '@/lib/visitStorage'
 
 interface Props {
@@ -12,6 +17,7 @@ interface Props {
 }
 
 export default function FollowingClient({ core, references, defaultFollowedKeys }: Props) {
+  const { normie } = useNormieMode()
   const [query, setQuery] = useState('')
   const [followed, setFollowed] = useState<string[]>(defaultFollowedKeys)
 
@@ -53,9 +59,14 @@ export default function FollowingClient({ core, references, defaultFollowedKeys 
 
   return (
     <div>
-      <h1 style={{ fontSize: '26px', margin: '0 0 8px' }}>Following</h1>
-      <p style={{ margin: '0 0 16px', color: 'var(--text-secondary)', maxWidth: '64ch', lineHeight: 1.55 }}>
-        Search the six core projects and choose follows on this device. Reference reports stay unranked and separate.
+      <p className="page-kicker">Following</p>
+      <h1 className="page-title">The six core tokens</h1>
+      <p className="page-deck">
+        {pickCopy(
+          normie,
+          'Search the roster, follow what you care about on this device, and open a full report from any card.',
+          'Local follows, initial software grades, and labeled reference reports kept separate.',
+        )}
       </p>
       <input
         value={query}
@@ -74,20 +85,20 @@ export default function FollowingClient({ core, references, defaultFollowedKeys 
         }}
       />
 
-      <div style={{ display: 'grid', gap: '10px' }}>
+      <div style={{ display: 'grid', gap: '12px' }}>
         {filtered.map(row => (
-          <article
-            key={row.key}
-            style={{
-              background: 'var(--surface-1)',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius)',
-              padding: '14px 16px',
-            }}
-          >
+          <article key={row.key} className="editorial-card editorial-card--strong">
             <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap' }}>
-              <div>
-                <strong>{row.symbol}</strong> · {row.name}
+              <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                <GradeBadge letter={row.overallLetter} size="lg" />
+                <div>
+                  <strong>
+                    {row.symbol} · {row.name}
+                  </strong>
+                  <p style={{ margin: '4px 0 0', fontSize: '13px', color: 'var(--text-muted)' }}>
+                    {row.product} · Initial grade · updates on rescore
+                  </p>
+                </div>
               </div>
               <label style={{ fontSize: '13px', display: 'flex', gap: '6px', alignItems: 'center' }}>
                 <input
@@ -98,55 +109,47 @@ export default function FollowingClient({ core, references, defaultFollowedKeys 
                 Follow
               </label>
             </div>
-            <p style={{ margin: '8px 0 0', fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-              Last substantive change: {row.lastSubstantiveLabel}
-              <br />
-              Evidence age: {row.evidenceAge}
-              <br />
-              Grade trend: {row.gradeTrend}
-              <br />
-              Token role: {row.tokenRole}
-              <br />
-              Coverage: {row.coverage}
+            <div className="mini-grades" style={{ marginTop: '12px' }}>
+              <span className="mini-grades__item">
+                Activity <GradeBadge letter={row.builderActivityLetter} size="sm" />
+              </span>
+              <span className="mini-grades__item">
+                Utility <GradeBadge letter={row.productUtilityLetter} size="sm" />
+              </span>
+              <span className="mini-grades__item">
+                Standards <GradeBadge letter={row.builderStandardsLetter} size="sm" />
+              </span>
+            </div>
+            <div style={{ marginTop: '10px' }}>
+              <HolderBadges labels={row.holderLabels as HolderEconomicsLabel[]} />
+            </div>
+            <p style={{ margin: '10px 0 0', fontSize: '14px', lineHeight: 1.5, color: 'var(--text-secondary)' }}>
+              {pickCopy(normie, row.plainEnglish, row.plainEnglishPressroom)}
             </p>
-            {row.lookup !== 'ok' && (
-              <p style={{ margin: '8px 0 0', fontSize: '13px' }}>
-                Lookup status: {row.lookup}. This is a coverage gap, not a quiet project.
-              </p>
-            )}
-            <p style={{ margin: '8px 0 0' }}>
+            <p style={{ margin: '8px 0 0', fontSize: '13px', color: 'var(--text-secondary)' }}>
+              Latest: {row.lastSubstantiveLabel}
+            </p>
+            <p style={{ margin: '10px 0 0' }}>
               <Link href={`/tokens/${row.slug}`}>Open {row.symbol} report</Link>
             </p>
           </article>
         ))}
       </div>
 
-      <h2 style={{ fontSize: '18px', margin: '28px 0 10px' }}>Reference reports</h2>
+      <h2 className="section-title" style={{ marginTop: '28px' }}>Reference reports</h2>
       <p style={{ margin: '0 0 12px', fontSize: '13px', color: 'var(--text-secondary)' }}>
-        Unranked. These rows are excluded from core averages, core What’s New counts, and core compare rankings.
+        Unranked. These stay out of core averages, What’s New counts, and compare rankings.
       </p>
       <div style={{ display: 'grid', gap: '10px' }}>
         {references.map(row => (
           <article
             key={row.key}
-            style={{
-              background: 'var(--surface-2)',
-              border: '1px dashed var(--border-strong)',
-              borderRadius: 'var(--radius)',
-              padding: '14px 16px',
-            }}
+            className="editorial-card"
+            style={{ background: 'var(--surface-2)', borderStyle: 'dashed' }}
           >
             <strong>{row.symbol}</strong> · Reference Report
             <p style={{ margin: '8px 0 0', fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-              Last substantive change: {row.lastSubstantiveLabel}
-              <br />
-              Evidence age: {row.evidenceAge}
-              <br />
-              Grade trend: {row.gradeTrend}
-              <br />
-              Token role: {row.tokenRole}
-              <br />
-              Coverage: {row.coverage}
+              {row.plainEnglish}
             </p>
             <p style={{ margin: '8px 0 0' }}>
               <Link href={`/tokens/${row.slug}`}>Open reference report</Link>

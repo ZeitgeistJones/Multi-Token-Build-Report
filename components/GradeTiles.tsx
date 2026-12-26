@@ -1,59 +1,56 @@
+'use client'
+
 import { gradeColor } from '@/lib/gradeLetters'
+import { pickCopy } from '@/lib/plainCopy'
 import type { GradeCard } from '@/lib/scoringV1'
-import { coverageSummary } from '@/lib/scoringV1'
+import { useNormieMode } from '@/components/NormieModeProvider'
 
 export default function GradeTiles({ cards }: { cards: GradeCard[] }) {
+  const { normie } = useNormieMode()
+
   return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-        gap: '12px',
-      }}
-    >
+    <div className="grade-pillar-grid">
       {cards.map(card => {
         const letter = card.letter
         const color = letter ? gradeColor(letter) : 'var(--text-muted)'
         return (
-          <div
+          <article
             key={card.id}
-            style={{
-              background: 'var(--surface-1)',
-              border: `2px solid ${letter ? color : 'var(--border-strong)'}`,
-              borderRadius: 'var(--radius-lg)',
-              padding: '16px',
-              minHeight: '148px',
-            }}
+            className="grade-pillar-card"
+            style={{ borderColor: letter ? color : 'var(--border-strong)' }}
           >
-            <div
-              style={{
-                fontSize: '11px',
-                letterSpacing: '0.08em',
-                textTransform: 'uppercase',
-                color: 'var(--text-muted)',
-                marginBottom: '8px',
-              }}
-            >
-              {card.label}
-            </div>
-            <div
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: '42px',
-                lineHeight: 1,
-                color,
-                fontWeight: 700,
-              }}
-            >
+            <div className="grade-pillar-card__kicker">{card.label}</div>
+            <div className="grade-pillar-card__letter" style={{ color }}>
               {letter ?? '—'}
+              {card.pct != null ? <span className="grade-pillar-card__pct">{card.pct}%</span> : null}
             </div>
-            <p style={{ margin: '10px 0 0', fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.45 }}>
-              {card.withheld ? 'Grade withheld' : card.verdict}
+            <p className="grade-pillar-card__copy">
+              {pickCopy(normie, card.verdict, card.verdictPressroom)}
             </p>
-            <p style={{ margin: '6px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
-              {coverageSummary(card)}
-            </p>
-          </div>
+            {card.working ? (
+              <p className="grade-pillar-card__copy">
+                <strong>What’s working.</strong> {pickCopy(normie, card.working, card.workingPressroom)}
+              </p>
+            ) : null}
+            {card.holdingBack ? (
+              <p className="grade-pillar-card__copy">
+                <strong>What’s holding it back.</strong>{' '}
+                {pickCopy(normie, card.holdingBack, card.holdingBackPressroom)}
+              </p>
+            ) : null}
+            {card.proofs.length > 0 ? (
+              <p className="grade-pillar-card__proofs">
+                {card.proofs.map((proof, i) => (
+                  <span key={proof.url}>
+                    {i > 0 ? ' · ' : ''}
+                    <a href={proof.url} target="_blank" rel="noopener noreferrer">
+                      {proof.label}
+                    </a>
+                  </span>
+                ))}
+              </p>
+            ) : null}
+          </article>
         )
       })}
     </div>

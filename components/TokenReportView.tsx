@@ -1,11 +1,18 @@
+'use client'
+
 import Link from 'next/link'
+import GradeBadge from '@/components/GradeBadge'
 import GradeTiles from '@/components/GradeTiles'
 import HolderBadges from '@/components/HolderBadges'
+import { useNormieMode } from '@/components/NormieModeProvider'
+import { pickCopy } from '@/lib/plainCopy'
 import type { TokenReportModel } from '@/lib/reportData'
 
 export default function TokenReportView({ report }: { report: TokenReportModel }) {
+  const { normie } = useNormieMode()
   const latest = report.latest
   const hintFailed = report.hint && report.hint.lookup !== 'ok'
+  const scorecard = report.scorecard
 
   return (
     <div>
@@ -13,47 +20,94 @@ export default function TokenReportView({ report }: { report: TokenReportModel }
         <Link href="/tokens">← Token reports</Link>
       </p>
       {report.classification === 'reference_only' && (
-        <p
-          style={{
-            display: 'inline-block',
-            margin: '0 0 10px',
-            padding: '4px 8px',
-            border: '1px dashed var(--border-strong)',
-            fontSize: '12px',
-            fontWeight: 600,
-          }}
-        >
+        <p className="holder-pill" style={{ marginBottom: '12px' }}>
           Reference Report
         </p>
       )}
-      <h1 style={{ fontSize: '28px', margin: '0 0 8px' }}>
-        {report.symbol} · {report.name}
-      </h1>
-      <p style={{ margin: '0 0 16px', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
-        <strong>What it is.</strong> {report.whatItIs}
-      </p>
-      <p style={{ margin: '0 0 20px', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
-        <strong>Why holders care.</strong> {report.whyHoldersCare}
-      </p>
+
+      <section className="token-hero">
+        <div>
+          <p className="page-kicker">
+            {report.classification === 'reference_only' ? 'Reference report' : 'Token report'}
+          </p>
+          <h1 className="page-title" style={{ marginBottom: '8px' }}>
+            {report.name} · {report.symbol}
+          </h1>
+          <p className="token-hero__meta">
+            <span>{report.product}</span>
+            {report.chainLabel ? <span>· {report.chainLabel}</span> : null}
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
+            <HolderBadges labels={report.economics.labels} />
+          </div>
+          <p className="page-deck" style={{ marginBottom: 0 }}>
+            {pickCopy(normie, report.verdict, report.verdictPressroom)}
+          </p>
+          {scorecard?.overallLetter ? (
+            <p style={{ margin: '12px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
+              Initial grade · updates on rescore. Holder Economics is separate.
+            </p>
+          ) : (
+            <p style={{ margin: '12px 0 0', fontSize: '12px', color: 'var(--text-muted)' }}>
+              Unranked reference. Excluded from core averages.
+            </p>
+          )}
+        </div>
+        {scorecard?.overallLetter ? (
+          <GradeBadge letter={scorecard.overallLetter} size="hero" label="Overall" />
+        ) : (
+          <GradeBadge letter={null} size="hero" label="Unranked" />
+        )}
+      </section>
 
       {hintFailed && (
-        <p style={{ margin: '0 0 16px', fontSize: '13px' }}>
-          Coverage gap: live GitHub lookup did not fully succeed. Seeded evidence is shown. This is not a quiet project.
+        <p style={{ margin: '0 0 16px', fontSize: '13px', color: 'var(--text-muted)' }}>
+          Live GitHub did not finish in time. Seeded repo cards are shown below.
         </p>
       )}
 
-      <section style={{ marginBottom: '24px' }}>
-        <h2 style={{ fontSize: '16px', margin: '0 0 8px' }}>Latest change</h2>
+      {scorecard && (
+        <section style={{ marginBottom: '28px' }}>
+          <h2 className="section-title">Software grades</h2>
+          <p style={{ margin: '0 0 12px', fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            {pickCopy(normie, scorecard.overallRationale, scorecard.overallRationalePressroom)}
+          </p>
+          <GradeTiles
+            cards={[scorecard.builderActivity, scorecard.productUtility, scorecard.builderStandards]}
+          />
+        </section>
+      )}
+
+      {report.classification === 'reference_only' && (
+        <section className="editorial-card" style={{ marginBottom: '28px' }}>
+          <h2 className="section-title">Software grades</h2>
+          <p style={{ margin: 0, color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            This is a labeled reference report. It does not receive a core letter grade and stays out of averages.
+          </p>
+        </section>
+      )}
+
+      <section style={{ marginBottom: '28px' }}>
+        <h2 className="section-title">Latest change</h2>
         {latest ? (
-          <div style={{ background: 'var(--surface-1)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', padding: '14px' }}>
+          <div className="editorial-card">
             <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)' }}>
               {latest.dateLabel} · {latest.status}
-              {latest.baseline ? ' · Baseline / historical' : ''}
             </p>
-            <p style={{ margin: '8px 0' }}>{latest.headline}</p>
-            <p style={{ margin: '0 0 6px', fontSize: '13px' }}><strong>What changed?</strong> {latest.whatChanged}</p>
-            <p style={{ margin: '0 0 6px', fontSize: '13px' }}><strong>What can users do now?</strong> {latest.whatUsersCanDo}</p>
-            <p style={{ margin: '0 0 6px', fontSize: '13px' }}><strong>Why should holders care?</strong> {latest.whyHoldersCare}</p>
+            <p style={{ margin: '8px 0', fontFamily: 'var(--font-display)', fontSize: '18px' }}>
+              {pickCopy(normie, latest.headline, latest.headlinePressroom)}
+            </p>
+            <p style={{ margin: '0 0 6px', fontSize: '13px' }}>
+              <strong>What changed?</strong> {pickCopy(normie, latest.whatChanged, latest.whatChangedPressroom)}
+            </p>
+            <p style={{ margin: '0 0 6px', fontSize: '13px' }}>
+              <strong>What can users do now?</strong>{' '}
+              {pickCopy(normie, latest.whatUsersCanDo, latest.whatUsersCanDoPressroom)}
+            </p>
+            <p style={{ margin: '0 0 6px', fontSize: '13px' }}>
+              <strong>Why should holders care?</strong>{' '}
+              {pickCopy(normie, latest.whyHoldersCare, latest.whyHoldersCarePressroom)}
+            </p>
             <p style={{ margin: 0, fontSize: '13px' }}>
               <strong>Proof</strong>{' '}
               {latest.proofs.map(proof => (
@@ -68,149 +122,135 @@ export default function TokenReportView({ report }: { report: TokenReportModel }
         )}
       </section>
 
-      <section style={{ marginBottom: '24px' }}>
-        <h2 style={{ fontSize: '16px', margin: '0 0 8px' }}>User benefit</h2>
-        <p style={{ margin: 0, color: 'var(--text-secondary)', lineHeight: 1.55 }}>
-          {latest?.whatUsersCanDo ?? 'Unknown. Missing user-benefit evidence is not treated as a failed product.'}
-        </p>
-      </section>
-
-      <section style={{ marginBottom: '24px' }}>
-        <h2 style={{ fontSize: '16px', margin: '0 0 8px' }}>Token economics</h2>
-        <HolderBadges labels={report.economics.labels} />
-        <p style={{ margin: '10px 0 0', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{report.economics.summary}</p>
-        <p style={{ margin: '8px 0 0', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{report.economics.caveat}</p>
-        {report.economics.source && (
-          <p style={{ margin: '8px 0 0', fontSize: '13px' }}>
-            <a href={report.economics.source} target="_blank" rel="noopener noreferrer">
-              Token-role source
-            </a>
+      <section style={{ marginBottom: '28px' }}>
+        <h2 className="section-title">Named builders</h2>
+        <div className="editorial-card">
+          <p style={{ margin: 0, lineHeight: 1.55 }}>
+            <strong>{report.developerName}</strong>
+            {report.developerLogin ? ` (${report.developerLogin})` : ''}
+            {report.developerRole ? ` · ${report.developerRole}` : ''}
           </p>
-        )}
-      </section>
-
-      <section style={{ marginBottom: '24px' }}>
-        <h2 style={{ fontSize: '16px', margin: '0 0 8px' }}>Named developers</h2>
-        <p style={{ margin: 0, lineHeight: 1.55 }}>
-          {report.developerName}
-          {report.developerLogin ? ` (${report.developerLogin})` : ''}
-          {report.developerCredit ? ` · ${report.developerCredit}` : ''}
-        </p>
-        {report.developerIdentitySource && (
-          <p style={{ margin: '6px 0 0', fontSize: '13px' }}>
-            <a href={report.developerIdentitySource} target="_blank" rel="noopener noreferrer">
-              Identity source
-            </a>
-          </p>
-        )}
-        <p style={{ margin: '8px 0 0', fontSize: '13px', color: 'var(--text-muted)' }}>{report.identityCaveat}</p>
-      </section>
-
-      {report.scorecard && (
-        <section style={{ marginBottom: '24px' }}>
-          <h2 style={{ fontSize: '16px', margin: '0 0 8px' }}>Software grades</h2>
-          <p style={{ margin: '0 0 12px', fontSize: '13px', color: 'var(--text-secondary)' }}>
-            Short verdict: grades withheld until every required check is known. Holder Economics stays separate.
-          </p>
-          <GradeTiles
-            cards={[
-              report.scorecard.builderActivity,
-              report.scorecard.productUtility,
-              report.scorecard.builderStandards,
-            ]}
-          />
-        </section>
-      )}
-
-      {report.classification === 'reference_only' && (
-        <section style={{ marginBottom: '24px' }}>
-          <h2 style={{ fontSize: '16px', margin: '0 0 8px' }}>Software grades</h2>
-          <p style={{ margin: 0, color: 'var(--text-secondary)' }}>
-            Unranked reference. No letter grade is shown, and this report is excluded from core averages.
-          </p>
-        </section>
-      )}
-
-      <section style={{ marginBottom: '24px' }}>
-        <h2 style={{ fontSize: '16px', margin: '0 0 8px' }}>Repo cards</h2>
-        <div style={{ display: 'grid', gap: '10px' }}>
-          {report.repos.map(repo => {
-            const live = report.hint?.repos.find(r => r.fullName === repo.full_name)
-            return (
-              <article
-                key={repo.github_id}
-                style={{
-                  background: 'var(--surface-1)',
-                  border: '2px solid var(--border-strong)',
-                  borderRadius: 'var(--radius)',
-                  padding: '12px 14px',
-                }}
-              >
-                <strong>{repo.full_name}</strong>
-                <p style={{ margin: '6px 0 0', fontSize: '13px', color: 'var(--text-secondary)' }}>
-                  Role: {repo.role} · default branch {repo.default_branch} · GitHub id {repo.github_id}
-                </p>
-                {live?.lookup === 'ok' && live.lastCommitAt && (
-                  <p style={{ margin: '6px 0 0', fontSize: '13px' }}>
-                    Latest observed commit: {live.lastCommitAt.slice(0, 10)}
-                    {live.lastCommitMessage ? ` · ${live.lastCommitMessage}` : ''}
-                  </p>
-                )}
-                {live && live.lookup !== 'ok' && (
-                  <p style={{ margin: '6px 0 0', fontSize: '13px' }}>
-                    Live lookup {live.lookup}. Seeded repo card still shown.
-                  </p>
-                )}
-                <p style={{ margin: '8px 0 0', fontSize: '13px' }}>
-                  <a href={repo.url} target="_blank" rel="noopener noreferrer">
-                    GitHub
-                  </a>
-                  {' · '}
-                  <a href={repo.source} target="_blank" rel="noopener noreferrer">
-                    Roster source
-                  </a>
-                  {live?.lastCommitUrl && live.lookup === 'ok' ? (
-                    <>
-                      {' · '}
-                      <a href={live.lastCommitUrl} target="_blank" rel="noopener noreferrer">
-                        Latest commit
-                      </a>
-                    </>
-                  ) : null}
-                </p>
-              </article>
-            )
-          })}
+          {report.developerIdentitySource && (
+            <p style={{ margin: '8px 0 0', fontSize: '13px' }}>
+              <a href={report.developerIdentitySource} target="_blank" rel="noopener noreferrer">
+                Public credit
+              </a>
+            </p>
+          )}
+          <p style={{ margin: '8px 0 0', fontSize: '13px', color: 'var(--text-muted)' }}>{report.identityCaveat}</p>
         </div>
       </section>
 
-      <section style={{ marginBottom: '24px' }}>
-        <h2 style={{ fontSize: '16px', margin: '0 0 8px' }}>Evidence timeline</h2>
-        <ol style={{ margin: 0, paddingLeft: '18px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-          {report.stories.map(story => (
-            <li key={story.id} style={{ marginBottom: '8px' }}>
-              {story.dateLabel} · {story.status} · {story.headline}
-              {story.baseline ? ' · Baseline / historical' : ''}
-              {' · '}
-              <a href={story.proofs[0]?.url} target="_blank" rel="noopener noreferrer">
-                Proof
-              </a>
-            </li>
+      <section style={{ marginBottom: '28px' }}>
+        <h2 className="section-title">Tracked repositories</h2>
+        <div style={{ display: 'grid', gap: '12px' }}>
+          {report.repos.map(repo => (
+            <article key={repo.github_id} className="editorial-card editorial-card--strong">
+              <strong>{repo.full_name}</strong>
+              <p style={{ margin: '8px 0 0', fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                {pickCopy(normie, repo.description, repo.descriptionPressroom)}
+              </p>
+              <p style={{ margin: '8px 0 0', fontSize: '13px', color: 'var(--text-secondary)' }}>
+                Role: {repo.role}
+                {repo.language ? ` · ${repo.language}` : ''}
+                {repo.stars != null ? ` · ${repo.stars} stars` : ''}
+                {` · default branch ${repo.default_branch}`}
+              </p>
+              {repo.lastCommitAt && (
+                <p style={{ margin: '6px 0 0', fontSize: '13px' }}>
+                  Latest observed commit: {repo.lastCommitAt.slice(0, 10)}
+                  {repo.lastCommitMessage ? ` · ${repo.lastCommitMessage}` : ''}
+                </p>
+              )}
+              <p style={{ margin: '6px 0 0', fontSize: '13px' }}>
+                Notable: {repo.notableDate ? `${repo.notableDate} · ` : ''}
+                <a href={repo.notableUrl} target="_blank" rel="noopener noreferrer">
+                  {repo.notableLabel}
+                </a>
+              </p>
+              <p style={{ margin: '8px 0 0', fontSize: '13px' }}>
+                <a href={repo.url} target="_blank" rel="noopener noreferrer">
+                  GitHub
+                </a>
+                {' · '}
+                <a href={repo.source} target="_blank" rel="noopener noreferrer">
+                  Roster source
+                </a>
+                {repo.lastCommitUrl && repo.lookup === 'ok' ? (
+                  <>
+                    {' · '}
+                    <a href={repo.lastCommitUrl} target="_blank" rel="noopener noreferrer">
+                      Latest commit
+                    </a>
+                  </>
+                ) : null}
+              </p>
+            </article>
           ))}
-        </ol>
+        </div>
       </section>
 
-      <section style={{ marginBottom: '24px' }}>
-        <h2 style={{ fontSize: '16px', margin: '0 0 8px' }}>Score history</h2>
-        <p style={{ margin: 0, color: 'var(--text-secondary)' }}>
-          No dated letter-grade history yet. Current grades are withheld, so there is no score movement to chart.
+      <section style={{ marginBottom: '28px' }}>
+        <h2 className="section-title">Token utility and holder economics</h2>
+        <div className="editorial-card">
+          <HolderBadges labels={report.economics.labels} />
+          <p style={{ margin: '10px 0 0', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            {report.economics.summary}
+          </p>
+          <p style={{ margin: '8px 0 0', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+            {report.economics.caveat}
+          </p>
+          {report.economics.source && (
+            <p style={{ margin: '8px 0 0', fontSize: '13px' }}>
+              <a href={report.economics.source} target="_blank" rel="noopener noreferrer">
+                Token-role source
+              </a>
+            </p>
+          )}
+        </div>
+      </section>
+
+      <section style={{ marginBottom: '28px' }}>
+        <h2 className="section-title">Evidence timeline</h2>
+        <div style={{ display: 'grid', gap: '12px' }}>
+          {report.stories.map(story => (
+            <article key={story.id} className="editorial-card">
+              <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-muted)' }}>
+                {story.dateLabel} · {story.status}
+              </p>
+              <p style={{ margin: '8px 0', fontFamily: 'var(--font-display)', fontSize: '17px' }}>
+                {pickCopy(normie, story.headline, story.headlinePressroom)}
+              </p>
+              <p style={{ margin: '0 0 6px', fontSize: '13px' }}>
+                <strong>What changed?</strong> {pickCopy(normie, story.whatChanged, story.whatChangedPressroom)}
+              </p>
+              <p style={{ margin: '0 0 6px', fontSize: '13px' }}>
+                <strong>What can users do now?</strong>{' '}
+                {pickCopy(normie, story.whatUsersCanDo, story.whatUsersCanDoPressroom)}
+              </p>
+              <p style={{ margin: '0 0 6px', fontSize: '13px' }}>
+                <strong>Why should holders care?</strong>{' '}
+                {pickCopy(normie, story.whyHoldersCare, story.whyHoldersCarePressroom)}
+              </p>
+              <p style={{ margin: 0, fontSize: '13px' }}>
+                <strong>Proof</strong>{' '}
+                {story.proofs.map(proof => (
+                  <a key={proof.url} href={proof.url} target="_blank" rel="noopener noreferrer" style={{ marginRight: '8px' }}>
+                    {proof.label}
+                  </a>
+                ))}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="editorial-card">
+        <h2 className="section-title">What would change our view?</h2>
+        <p style={{ margin: 0, color: 'var(--text-secondary)', lineHeight: 1.55 }}>
+          {pickCopy(normie, report.questionPlain, report.question)}
         </p>
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: '16px', margin: '0 0 8px' }}>What would change our view?</h2>
-        <p style={{ margin: 0, color: 'var(--text-secondary)', lineHeight: 1.55 }}>{report.question}</p>
-        {report.referenceReason && (
+        {report.referenceReason && report.referenceReason !== report.question && (
           <p style={{ margin: '8px 0 0', color: 'var(--text-secondary)', lineHeight: 1.55 }}>{report.referenceReason}</p>
         )}
         {report.nativeReport && (

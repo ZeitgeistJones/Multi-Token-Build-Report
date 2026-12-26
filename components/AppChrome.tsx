@@ -68,7 +68,7 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
           color: 'var(--text-muted)',
         }}
       >
-        The Build Report · Multi-token is an independent community project. Not financial advice. Scores are interpretive.
+        The Build Report · Multi-token is an independent community project. Not financial advice. Initial grades update on rescore.
       </footer>
     </>
   )

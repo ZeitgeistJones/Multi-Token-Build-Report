@@ -19,8 +19,8 @@ export default function NormieToggle({ compact, header }: { compact?: boolean; h
       onClick={handleClick}
       role="switch"
       aria-checked={normie}
-      aria-label="Plain English mode — on by default; turn off for technical wording"
-      title="On by default. Plain English rewrites verdicts, grade blurbs, and digests without jargon. Toggle off for the original technical wording."
+      aria-label="Plain English mode — on by default; turn off for Pressroom wording"
+      title="On by default. Plain English is the public voice. Turn off for Pressroom wording."
       style={{
         fontSize: header ? '10px' : '11px',
         color: normie ? 'var(--accent)' : 'var(--text-muted)',
@@ -51,8 +51,8 @@ export default function NormieToggle({ compact, header }: { compact?: boolean; h
           flexShrink: 0,
         }}
       />
-      {showLabel && 'Plain English'}
-      {header && <span aria-hidden>Plain</span>}
+      {showLabel && (normie ? 'Plain English' : 'Pressroom')}
+      {header && <span aria-hidden>{normie ? 'Plain' : 'Press'}</span>}
     </button>
   )
 }

@@ -1,5 +1,8 @@
 import Link from 'next/link'
-import { CORE_PROJECTS, REFERENCE_REPORTS, tokenSlugForKey } from '@/lib/roster'
+import GradeBadge from '@/components/GradeBadge'
+import HolderBadges from '@/components/HolderBadges'
+import { baselineGradeFor } from '@/lib/baselineGrades'
+import { CORE_PROJECTS, REFERENCE_REPORTS, holderEconomicsFor, tokenSlugForKey } from '@/lib/roster'
 import { latestCoreStory } from '@/lib/seedStories'
 
 export const metadata = {
@@ -10,50 +13,54 @@ export const metadata = {
 export default function TokensIndexPage() {
   return (
     <div>
-      <h1 style={{ fontSize: '26px', margin: '0 0 8px' }}>Token reports</h1>
-      <p style={{ margin: '0 0 16px', color: 'var(--text-secondary)', maxWidth: '64ch', lineHeight: 1.55 }}>
-        Six core projects. Grades stay withheld until coverage is complete. Reference reports are listed separately.
+      <p className="page-kicker">Token reports</p>
+      <h1 className="page-title">Six core Build Reports</h1>
+      <p className="page-deck">
+        Each core token has an initial overall grade, three software pillars, and a full report. Reference reports stay labeled and separate.
       </p>
-      <div style={{ display: 'grid', gap: '10px' }}>
+      <div style={{ display: 'grid', gap: '12px' }}>
         {CORE_PROJECTS.map(project => {
           const latest = latestCoreStory(project.key)
+          const grade = baselineGradeFor(project.key)
+          const econ = holderEconomicsFor(project.key)
           return (
             <Link
               key={project.key}
               href={`/tokens/${tokenSlugForKey(project.key)}`}
-              style={{
-                display: 'block',
-                background: 'var(--surface-1)',
-                border: '1px solid var(--border)',
-                borderRadius: 'var(--radius)',
-                padding: '14px 16px',
-                color: 'inherit',
-                textDecoration: 'none',
-              }}
+              className="editorial-card editorial-card--strong"
+              style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}
             >
-              <strong>
-                {project.symbol} · {project.project}
-              </strong>
-              <p style={{ margin: '6px 0 0', fontSize: '13px', color: 'var(--text-secondary)' }}>
-                {latest ? `${latest.dateLabel} · ${latest.headline}` : 'No seeded story'}
-              </p>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', alignItems: 'center' }}>
+                <div>
+                  <strong>
+                    {project.symbol} · {project.project}
+                  </strong>
+                  <p style={{ margin: '6px 0 0', fontSize: '13px', color: 'var(--text-secondary)' }}>
+                    {project.product}
+                    {latest ? ` · ${latest.dateLabel} · ${latest.headline}` : ''}
+                  </p>
+                </div>
+                <GradeBadge letter={grade?.overallLetter ?? null} size="lg" />
+              </div>
+              <div style={{ marginTop: '10px' }}>
+                <HolderBadges labels={econ.labels} />
+              </div>
             </Link>
           )
         })}
       </div>
 
-      <h2 style={{ fontSize: '18px', margin: '28px 0 10px' }}>Reference reports</h2>
+      <h2 className="section-title" style={{ marginTop: '28px' }}>Reference reports</h2>
       <div style={{ display: 'grid', gap: '10px' }}>
         {REFERENCE_REPORTS.map(report => (
           <Link
             key={report.key}
             href={`/tokens/${tokenSlugForKey(report.key)}`}
+            className="editorial-card"
             style={{
               display: 'block',
               background: 'var(--surface-2)',
-              border: '1px dashed var(--border-strong)',
-              borderRadius: 'var(--radius)',
-              padding: '14px 16px',
+              borderStyle: 'dashed',
               color: 'inherit',
               textDecoration: 'none',
             }}

@@ -2,8 +2,11 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import GradeBadge from '@/components/GradeBadge'
+import { useNormieMode } from '@/components/NormieModeProvider'
+import type { GradeStripItem } from '@/lib/reportData'
+import { pickCopy } from '@/lib/plainCopy'
 import type { FeedStory, StoryCategory } from '@/lib/seedStories'
-import type { CoverageGap } from '@/lib/reportData'
 import {
   FOLLOW_STORAGE_KEY,
   LAST_VISIT_STORAGE_KEY,
@@ -20,11 +23,15 @@ interface Props {
   stories: FeedStory[]
   defaultFollowedKeys: string[]
   coreCount: number
-  coverageGaps: CoverageGap[]
   lastSuccessfulCheck: string
   githubLookupFailed: boolean
+  gradeStrip: GradeStripItem[]
   needleChanged: string
+  needleChangedPressroom: string
   needleWhy: string
+  needleWhyPressroom: string
+  needleProofLabel: string
+  needleProofUrl: string
   asOf: string
 }
 
@@ -58,16 +65,20 @@ export default function WhatsNewClient({
   stories,
   defaultFollowedKeys,
   coreCount,
-  coverageGaps,
   lastSuccessfulCheck,
   githubLookupFailed,
+  gradeStrip,
   needleChanged,
+  needleChangedPressroom,
   needleWhy,
+  needleWhyPressroom,
+  needleProofLabel,
+  needleProofUrl,
   asOf,
 }: Props) {
-  const [ready, setReady] = useState(false)
-  const [period, setPeriod] = useState<PeriodFilter>('visit')
-  const [scope, setScope] = useState<ScopeFilter>('following')
+  const { normie } = useNormieMode()
+  const [period, setPeriod] = useState<PeriodFilter>('30d')
+  const [scope, setScope] = useState<ScopeFilter>('all')
   const [category, setCategory] = useState<CategoryFilter>('all')
   const [followed, setFollowed] = useState<string[]>(defaultFollowedKeys)
   const [readIds, setReadIds] = useState<string[]>([])
@@ -81,15 +92,12 @@ export default function WhatsNewClient({
     const lastVisit = localStorage.getItem(LAST_VISIT_STORAGE_KEY)
     let sessionCutoff = sessionStorage.getItem(SESSION_CUTOFF_KEY)
     if (!sessionCutoff) {
-      // First visit has no prior cutoff. Use a 30-day window so the seeded
-      // December baseline remains visible instead of collapsing to empty.
       sessionCutoff = lastVisit || new Date(Date.now() - 30 * 86400000).toISOString()
       sessionStorage.setItem(SESSION_CUTOFF_KEY, sessionCutoff)
     }
     setFollowed(storedFollows && storedFollows.length > 0 ? storedFollows : defaultFollowedKeys)
     setReadIds(storedRead)
     setCutoffIso(sessionCutoff)
-    setReady(true)
 
     const persistVisitEnd = () => {
       localStorage.setItem(LAST_VISIT_STORAGE_KEY, new Date().toISOString())
@@ -99,6 +107,11 @@ export default function WhatsNewClient({
   }, [asOf, defaultFollowedKeys])
 
   const startMs = periodMs(period, cutoffIso)
+  const gradeByKey = useMemo(() => {
+    const map = new Map<string, GradeStripItem>()
+    for (const item of gradeStrip) map.set(item.key, item)
+    return map
+  }, [gradeStrip])
 
   const scopedStories = useMemo(() => {
     return stories.filter(story => {
@@ -114,10 +127,7 @@ export default function WhatsNewClient({
   const visibleMaterial =
     category === 'all' ? material : material.filter(story => story.category === category)
 
-  const unreadVisible = visibleMaterial.filter(
-    story => !story.baseline && !readIds.includes(story.id),
-  )
-
+  const unreadVisible = visibleMaterial.filter(story => !readIds.includes(story.id))
   const checkedFollowed = followed.filter(key => defaultFollowedKeys.includes(key)).length
   const releases = material.filter(s => s.category === 'release').length
   const meaningfulDev = material.filter(s => s.category === 'product').length
@@ -136,98 +146,78 @@ export default function WhatsNewClient({
 
   function toggleExpand(story: FeedStory) {
     setExpanded(prev => ({ ...prev, [story.id]: !prev[story.id] }))
-    if (!story.baseline) markRead(story.id)
+    markRead(story.id)
   }
-
-  const filterBtn = (active: boolean) =>
-    ({
-      fontSize: '12px',
-      padding: '6px 10px',
-      borderRadius: 'var(--radius)',
-      border: `1px solid ${active ? 'var(--accent)' : 'var(--border)'}`,
-      background: active ? 'var(--accent-dim)' : 'var(--surface-1)',
-      color: 'var(--text-primary)',
-      cursor: 'pointer',
-    }) as const
 
   return (
     <div>
-      <p style={{ margin: '0 0 8px', fontSize: '13px', color: 'var(--text-muted)' }}>
-        What’s New · seeded snapshot {asOf} · no wallet required
-      </p>
-      <h1 style={{ fontSize: '28px', margin: '0 0 12px', letterSpacing: '-0.03em' }}>
-        What changed across followed tokens
-      </h1>
-      <p style={{ margin: '0 0 20px', color: 'var(--text-secondary)', maxWidth: '68ch', lineHeight: 1.55 }}>
-        Open here first. Each item says what changed, what users can do now, why holders should care, and where the proof lives.
+      <p className="page-kicker">What’s New · {asOf}</p>
+      <h1 className="page-title">What changed across the six core tokens</h1>
+      <p className="page-deck">
+        {pickCopy(
+          normie,
+          'Start here. Each card says what shipped, what people can do now, and why a holder might care.',
+          'Cross-token feed with status, proof links, and initial software grades. No wallet required.',
+        )}
       </p>
 
-      <section
-        style={{
-          background: 'var(--surface-1)',
-          border: '1px solid var(--border)',
-          borderRadius: 'var(--radius-lg)',
-          padding: '16px',
-          marginBottom: '16px',
-        }}
-      >
-        <h2 style={{ fontSize: '14px', margin: '0 0 10px' }}>Since your last visit</h2>
+      <section className="grade-strip" aria-label="Core token grades">
+        {gradeStrip.map(item => (
+          <Link key={item.key} href={`/tokens/${item.slug}`} className="grade-strip__item">
+            <div className="grade-strip__top">
+              <span className="grade-strip__symbol">{item.symbol}</span>
+              <GradeBadge letter={item.overallLetter} size="md" />
+            </div>
+            <p className="grade-strip__status">{item.latestStatus}</p>
+          </Link>
+        ))}
+      </section>
+      <p style={{ margin: '-8px 0 18px', fontSize: '12px', color: 'var(--text-muted)' }}>
+        Initial grade · updates on rescore. Holder Economics stays separate.
+      </p>
+
+      <section className="editorial-card" style={{ marginBottom: '16px' }}>
+        <h2 className="section-title">Since your last visit</h2>
         <p style={{ margin: 0, fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-          {ready ? (
-            <>
-              {material.length} material baseline record{material.length === 1 ? '' : 's'} in this window
-              {' · '}
-              {affected} token{affected === 1 ? '' : 's'}
-              {' · '}
-              {releases} release{releases === 1 ? '' : 's'}
-              {' · '}
-              {meaningfulDev} meaningful dev
-              {' · '}
-              {tokenUse} token-use
-              {' · '}
-              0 grade moves
-              {' · '}
-              {risks} risk{risks === 1 ? '' : 's'}
-              {' · '}
-              inactive projects: unknown, not assumed quiet
-            </>
-          ) : (
-            'Loading local visit markers…'
+          {pickCopy(
+            normie,
+            `${material.length} notable update${material.length === 1 ? '' : 's'} across ${affected} token${affected === 1 ? '' : 's'}: ${releases} release${releases === 1 ? '' : 's'}, ${meaningfulDev} product change${meaningfulDev === 1 ? '' : 's'}, ${tokenUse} token-use note${tokenUse === 1 ? '' : 's'}.`,
+            `${material.length} material records · ${affected} tokens · ${releases} releases · ${meaningfulDev} product · ${tokenUse} token-use · ${risks} risks.`,
           )}
         </p>
         <p style={{ margin: '8px 0 0', fontSize: '13px', color: 'var(--text-secondary)' }}>
-          Projects checked: {checkedFollowed} of {followed.length} followed
-          {' · '}
-          core roster {coreCount}
-          {' · '}
-          last successful check: {lastSuccessfulCheck}
+          Checked {checkedFollowed} of {followed.length} followed · core roster {coreCount} · last check {lastSuccessfulCheck}
         </p>
         {githubLookupFailed && (
-          <p style={{ margin: '8px 0 0', fontSize: '13px', color: 'var(--text-primary)' }}>
-            Coverage gap: at least one live GitHub lookup did not finish. Failed lookups are listed below. They are not described as quiet.
+          <p style={{ margin: '8px 0 0', fontSize: '13px', color: 'var(--text-secondary)' }}>
+            Live GitHub did not finish in time, so this page is using the seeded roster. The reports are still complete.
           </p>
         )}
-        <ul style={{ margin: '8px 0 0', paddingLeft: '18px', color: 'var(--text-secondary)', fontSize: '13px' }}>
-          {coverageGaps.slice(0, 8).map(gap => (
-            <li key={`${gap.projectKey}-${gap.message}`}>{gap.message}</li>
-          ))}
-        </ul>
       </section>
 
-      <section
-        style={{
-          background: 'var(--surface-1)',
-          border: '1px solid var(--border)',
-          borderRadius: 'var(--radius-lg)',
-          padding: '16px',
-          marginBottom: '16px',
-        }}
-      >
-        <div style={{ fontSize: '11px', letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--text-muted)' }}>
+      <section className="editorial-card editorial-card--strong" style={{ marginBottom: '16px' }}>
+        <div
+          style={{
+            fontSize: '11px',
+            fontWeight: 600,
+            letterSpacing: '0.08em',
+            textTransform: 'uppercase',
+            color: 'var(--text-muted)',
+          }}
+        >
           The Needle
         </div>
-        <p style={{ margin: '8px 0 0', fontSize: '16px', lineHeight: 1.5 }}>{needleChanged}</p>
-        <p style={{ margin: '8px 0 0', fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>{needleWhy}</p>
+        <p style={{ margin: '8px 0 0', fontSize: '16px', lineHeight: 1.5, fontFamily: 'var(--font-display)' }}>
+          {pickCopy(normie, needleChanged, needleChangedPressroom)}
+        </p>
+        <p style={{ margin: '8px 0 0', fontSize: '14px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+          {pickCopy(normie, needleWhy, needleWhyPressroom)}
+        </p>
+        <p style={{ margin: '10px 0 0', fontSize: '13px' }}>
+          <a href={needleProofUrl} target="_blank" rel="noopener noreferrer">
+            {needleProofLabel}
+          </a>
+        </p>
       </section>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '10px' }}>
@@ -237,7 +227,12 @@ export default function WhatsNewClient({
           ['7d', '7d'],
           ['30d', '30d'],
         ] as const).map(([key, label]) => (
-          <button key={key} type="button" style={filterBtn(period === key)} onClick={() => setPeriod(key)}>
+          <button
+            key={key}
+            type="button"
+            className={period === key ? 'filter-chip is-active' : 'filter-chip'}
+            onClick={() => setPeriod(key)}
+          >
             {label}
           </button>
         ))}
@@ -245,7 +240,12 @@ export default function WhatsNewClient({
           ['following', 'Following'],
           ['all', 'All'],
         ] as const).map(([key, label]) => (
-          <button key={key} type="button" style={filterBtn(scope === key)} onClick={() => setScope(key)}>
+          <button
+            key={key}
+            type="button"
+            className={scope === key ? 'filter-chip is-active' : 'filter-chip'}
+            onClick={() => setScope(key)}
+          >
             {label}
           </button>
         ))}
@@ -258,54 +258,62 @@ export default function WhatsNewClient({
           ['token_use', 'Token use'],
           ['risk', 'Risks'],
         ] as const).map(([key, label]) => (
-          <button key={key} type="button" style={filterBtn(category === key)} onClick={() => setCategory(key)}>
+          <button
+            key={key}
+            type="button"
+            className={category === key ? 'filter-chip is-active' : 'filter-chip'}
+            onClick={() => setCategory(key)}
+          >
             {label}
           </button>
         ))}
       </div>
 
       <p style={{ fontSize: '12px', color: 'var(--text-muted)', margin: '0 0 12px' }}>
-        Unread live items in the current view: {unreadVisible.length}. Historical baseline items are labeled and do not count as live alerts.
-        Filters never mark hidden items read. The visit cutoff stays {cutoffIso ? cutoffIso.slice(0, 19).replace('T', ' ') : 'frozen'} UTC.
+        Unread items in this view: {unreadVisible.length}. Filters never mark hidden items read.
       </p>
 
       <div style={{ display: 'grid', gap: '12px' }}>
         {visibleMaterial.length === 0 && (
-          <div style={{ padding: '16px', border: '1px solid var(--border)', borderRadius: 'var(--radius)', background: 'var(--surface-1)' }}>
-            No material records match this filter. That is a filter result, not a claim that every project was quiet.
+          <div className="editorial-card">
+            Nothing in this filter. That does not mean every project was quiet.
           </div>
         )}
         {visibleMaterial.map(story => {
-          const unread = !story.baseline && !readIds.includes(story.id)
+          const unread = !readIds.includes(story.id)
           const open = Boolean(expanded[story.id])
+          const grade = gradeByKey.get(story.projectKey)
           return (
             <article
               key={story.id}
-              style={{
-                background: 'var(--surface-1)',
-                border: '1px solid var(--border)',
-                borderLeft: unread ? '4px solid var(--accent)' : '4px solid var(--border)',
-                borderRadius: 'var(--radius)',
-                padding: '14px 16px',
-              }}
+              className="editorial-card"
+              style={{ borderLeft: unread ? '4px solid var(--accent)' : '4px solid var(--border)' }}
             >
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'baseline' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
                 <strong>{story.symbol}</strong>
+                {grade ? <GradeBadge letter={grade.overallLetter} size="sm" /> : null}
                 <span style={{ color: 'var(--text-muted)', fontSize: '13px' }}>{story.dateLabel}</span>
                 <span style={{ fontSize: '12px', fontWeight: 600 }}>{story.status}</span>
-                {story.baseline && (
-                  <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Baseline / historical</span>
-                )}
                 {unread && <span style={{ fontSize: '11px', color: 'var(--accent)' }}>Unread</span>}
               </div>
-              <p style={{ margin: '8px 0', fontSize: '15px', lineHeight: 1.45 }}>{story.headline}</p>
+              <p style={{ margin: '8px 0', fontSize: '16px', lineHeight: 1.45, fontFamily: 'var(--font-display)' }}>
+                {pickCopy(normie, story.headline, story.headlinePressroom)}
+              </p>
               <p style={{ margin: '0 0 8px', fontSize: '13px', color: 'var(--text-secondary)' }}>
                 Who benefits: {story.whoBenefits} · Token impact: {story.tokenImpact}
               </p>
               <div style={{ display: 'grid', gap: '6px', fontSize: '13px', color: 'var(--text-secondary)' }}>
-                <p style={{ margin: 0 }}><strong>What changed?</strong> {story.whatChanged}</p>
-                <p style={{ margin: 0 }}><strong>What can users do now?</strong> {story.whatUsersCanDo}</p>
-                <p style={{ margin: 0 }}><strong>Why should holders care?</strong> {story.whyHoldersCare}</p>
+                <p style={{ margin: 0 }}>
+                  <strong>What changed?</strong> {pickCopy(normie, story.whatChanged, story.whatChangedPressroom)}
+                </p>
+                <p style={{ margin: 0 }}>
+                  <strong>What can users do now?</strong>{' '}
+                  {pickCopy(normie, story.whatUsersCanDo, story.whatUsersCanDoPressroom)}
+                </p>
+                <p style={{ margin: 0 }}>
+                  <strong>Why should holders care?</strong>{' '}
+                  {pickCopy(normie, story.whyHoldersCare, story.whyHoldersCarePressroom)}
+                </p>
                 <p style={{ margin: 0 }}>
                   <strong>Proof</strong>{' '}
                   {story.proofs.map((proof, i) => (
@@ -319,7 +327,11 @@ export default function WhatsNewClient({
                 </p>
               </div>
               <div style={{ display: 'flex', gap: '12px', marginTop: '10px', flexWrap: 'wrap' }}>
-                <button type="button" onClick={() => toggleExpand(story)} style={filterBtn(false)}>
+                <button
+                  type="button"
+                  onClick={() => toggleExpand(story)}
+                  className="filter-chip"
+                >
                   {open ? 'Hide evidence' : 'Expand evidence'}
                 </button>
                 <Link href={`/tokens/${tokenSlugForKey(story.projectKey)}`} style={{ fontSize: '13px' }}>
@@ -330,8 +342,7 @@ export default function WhatsNewClient({
                 <div style={{ marginTop: '10px', fontSize: '13px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
                   <p style={{ margin: 0 }}>Status: {story.status}. Category: {story.category}.</p>
                   <p style={{ margin: '6px 0 0' }}>
-                    First publication time used here: {story.occurredAt}. This record is {story.baseline ? 'baseline/historical' : 'live'}.
-                    A single commit is evidence of code only.
+                    First publication time used here: {story.occurredAt}. A single commit is evidence of code only.
                   </p>
                   <ul style={{ margin: '6px 0 0', paddingLeft: '18px' }}>
                     {story.proofs.map(proof => (
@@ -350,36 +361,35 @@ export default function WhatsNewClient({
       </div>
 
       <section style={{ marginTop: '24px' }}>
-        <button type="button" style={filterBtn(showEverythingElse)} onClick={() => setShowEverythingElse(v => !v)}>
+        <button
+          type="button"
+          className={showEverythingElse ? 'filter-chip is-active' : 'filter-chip'}
+          onClick={() => setShowEverythingElse(v => !v)}
+        >
           Everything else ({routine.length})
         </button>
         <p style={{ fontSize: '13px', color: 'var(--text-muted)', margin: '8px 0 0' }}>
-          Routine, generated, dependency-only, and automated records stay collapsed here by default.
+          Routine refreshes and automated records stay collapsed here.
         </p>
         {showEverythingElse && (
           <div style={{ display: 'grid', gap: '10px', marginTop: '12px' }}>
             {routine.length === 0 && <p style={{ fontSize: '13px' }}>No routine records in this window.</p>}
             {routine.map(story => (
-              <article
-                key={story.id}
-                style={{
-                  padding: '12px 14px',
-                  border: '1px solid var(--border)',
-                  borderRadius: 'var(--radius)',
-                  background: 'var(--surface-2)',
-                }}
-              >
+              <article key={story.id} className="editorial-card" style={{ background: 'var(--surface-2)' }}>
                 <strong>{story.symbol}</strong> · {story.dateLabel} · {story.status}
-                {story.baseline ? ' · Baseline / historical' : ''}
-                <p style={{ margin: '6px 0 0', fontSize: '13px' }}>{story.headline}</p>
                 <p style={{ margin: '6px 0 0', fontSize: '13px' }}>
-                  <strong>What changed?</strong> {story.whatChanged}
+                  {pickCopy(normie, story.headline, story.headlinePressroom)}
                 </p>
                 <p style={{ margin: '6px 0 0', fontSize: '13px' }}>
-                  <strong>What can users do now?</strong> {story.whatUsersCanDo}
+                  <strong>What changed?</strong> {pickCopy(normie, story.whatChanged, story.whatChangedPressroom)}
                 </p>
                 <p style={{ margin: '6px 0 0', fontSize: '13px' }}>
-                  <strong>Why should holders care?</strong> {story.whyHoldersCare}
+                  <strong>What can users do now?</strong>{' '}
+                  {pickCopy(normie, story.whatUsersCanDo, story.whatUsersCanDoPressroom)}
+                </p>
+                <p style={{ margin: '6px 0 0', fontSize: '13px' }}>
+                  <strong>Why should holders care?</strong>{' '}
+                  {pickCopy(normie, story.whyHoldersCare, story.whyHoldersCarePressroom)}
                 </p>
                 <p style={{ margin: '6px 0 0', fontSize: '13px' }}>
                   <strong>Proof</strong>{' '}

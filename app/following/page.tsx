@@ -6,7 +6,7 @@ export const revalidate = 300
 
 export const metadata = {
   title: 'Following — The Build Report · Multi-token',
-  description: 'Search core projects, choose follows locally, and keep reference reports in their own section.',
+  description: 'Follow core projects, see initial grades, and keep reference reports in their own section.',
 }
 
 export default async function FollowingPage() {

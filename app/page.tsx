@@ -12,11 +12,15 @@ export default async function HomePage() {
       stories={payload.stories}
       defaultFollowedKeys={payload.defaultFollowedKeys}
       coreCount={payload.coreCount}
-      coverageGaps={payload.coverageGaps}
       lastSuccessfulCheck={payload.lastSuccessfulCheck}
       githubLookupFailed={payload.githubLookupFailed}
+      gradeStrip={payload.gradeStrip}
       needleChanged={payload.needle.changed}
+      needleChangedPressroom={payload.needle.changedPressroom}
       needleWhy={payload.needle.why}
+      needleWhyPressroom={payload.needle.whyPressroom}
+      needleProofLabel={payload.needle.proofLabel}
+      needleProofUrl={payload.needle.proofUrl}
       asOf={payload.asOf}
     />
   )

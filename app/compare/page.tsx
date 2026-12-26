@@ -6,7 +6,7 @@ export const revalidate = 300
 
 export const metadata = {
   title: 'Compare — The Build Report · Multi-token',
-  description: 'Compare up to four core projects with aligned cutoff, coverage, and rubric.',
+  description: 'Compare up to four core projects with letter grades, token use, and plain-English takeaways.',
 }
 
 export default async function ComparePage() {

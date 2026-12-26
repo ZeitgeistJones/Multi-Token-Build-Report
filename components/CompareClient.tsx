@@ -2,6 +2,11 @@
 
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
+import GradeBadge from '@/components/GradeBadge'
+import HolderBadges from '@/components/HolderBadges'
+import { useNormieMode } from '@/components/NormieModeProvider'
+import { pickCopy } from '@/lib/plainCopy'
+import type { HolderEconomicsLabel } from '@/lib/roster'
 
 export interface CompareOption {
   key: string
@@ -18,12 +23,21 @@ export interface CompareRow {
   name: string
   product: string
   latestHeadline: string
+  latestHeadlinePressroom: string
   latestDate: string
   shipping: string
+  shippingPressroom: string
   users: string
+  usersPressroom: string
   requiredTokenUse: string
   unresolvedRisks: string
-  gradesWithheld: boolean
+  unresolvedRisksPlain: string
+  overallLetter: string | null
+  builderActivityLetter: string | null
+  productUtilityLetter: string | null
+  builderStandardsLetter: string | null
+  plainEnglish: string
+  plainEnglishPressroom: string
   coverage: string
   tokenLabels: string[]
 }
@@ -35,11 +49,11 @@ interface Props {
 }
 
 export default function CompareClient({ options, rows, cutoffLabel }: Props) {
+  const { normie } = useNormieMode()
   const [selected, setSelected] = useState<string[]>(options.slice(0, 2).map(o => o.key))
   const [sector, setSector] = useState('all')
 
   const sectors = useMemo(() => ['all', ...Array.from(new Set(options.map(o => o.product)))], [options])
-
   const visibleOptions = options.filter(o => sector === 'all' || o.product === sector)
 
   function toggle(key: string) {
@@ -54,13 +68,17 @@ export default function CompareClient({ options, rows, cutoffLabel }: Props) {
 
   return (
     <div>
-      <h1 style={{ fontSize: '26px', margin: '0 0 8px' }}>Compare</h1>
-      <p style={{ margin: '0 0 12px', color: 'var(--text-secondary)', maxWidth: '68ch', lineHeight: 1.55 }}>
-        Choose up to four core projects. Cutoff, coverage, and rubric stay aligned. Missing information stays unknown.
-        Code churn does not win a rank. Token evidence is not added to a software quality score.
+      <p className="page-kicker">Compare</p>
+      <h1 className="page-title">Side-by-side grades</h1>
+      <p className="page-deck">
+        {pickCopy(
+          normie,
+          'Pick up to four core projects. Same cutoff, same rubric, letter grades on every card.',
+          'Aligned cutoff and rubric. Software grades stay separate from Holder Economics.',
+        )}
       </p>
       <p style={{ margin: '0 0 16px', fontSize: '13px', color: 'var(--text-muted)' }}>
-        Shared cutoff: {cutoffLabel}. Rubric: proposal v1. Reference reports are excluded.
+        Shared cutoff: {cutoffLabel}. Initial grades · updates on rescore. Reference reports are excluded.
       </p>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '12px' }}>
@@ -69,13 +87,7 @@ export default function CompareClient({ options, rows, cutoffLabel }: Props) {
             key={item}
             type="button"
             onClick={() => setSector(item)}
-            style={{
-              fontSize: '12px',
-              padding: '6px 10px',
-              borderRadius: 'var(--radius)',
-              border: `1px solid ${sector === item ? 'var(--accent)' : 'var(--border)'}`,
-              background: sector === item ? 'var(--accent-dim)' : 'var(--surface-1)',
-            }}
+            className={sector === item ? 'filter-chip is-active' : 'filter-chip'}
           >
             {item === 'all' ? 'All sectors' : item}
           </button>
@@ -86,16 +98,8 @@ export default function CompareClient({ options, rows, cutoffLabel }: Props) {
         {visibleOptions.map(option => (
           <label
             key={option.key}
-            style={{
-              display: 'flex',
-              gap: '6px',
-              alignItems: 'center',
-              fontSize: '13px',
-              padding: '6px 10px',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius)',
-              background: selected.includes(option.key) ? 'var(--accent-dim)' : 'var(--surface-1)',
-            }}
+            className={selected.includes(option.key) ? 'filter-chip is-active' : 'filter-chip'}
+            style={{ display: 'flex', gap: '6px', alignItems: 'center' }}
           >
             <input
               type="checkbox"
@@ -107,53 +111,56 @@ export default function CompareClient({ options, rows, cutoffLabel }: Props) {
         ))}
       </div>
 
-      {chosen.length < 2 && (
-        <p style={{ fontSize: '14px' }}>Select at least two projects to compare.</p>
-      )}
+      {chosen.length < 2 && <p style={{ fontSize: '14px' }}>Select at least two projects to compare.</p>}
 
       {chosen.length >= 2 && (
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: `repeat(${chosen.length}, minmax(180px, 1fr))`,
+            gridTemplateColumns: `repeat(${chosen.length}, minmax(200px, 1fr))`,
             gap: '12px',
             overflowX: 'auto',
           }}
         >
           {chosen.map(row => (
-            <article
-              key={row.key}
-              style={{
-                background: 'var(--surface-1)',
-                border: '1px solid var(--border)',
-                borderRadius: 'var(--radius)',
-                padding: '14px',
-              }}
-            >
-              <h2 style={{ fontSize: '16px', margin: '0 0 8px' }}>
-                {row.symbol} · {row.name}
-              </h2>
-              <p style={{ margin: '0 0 8px', fontSize: '13px' }}>Sector: {row.product}</p>
-              <p style={{ margin: '0 0 8px', fontSize: '13px' }}>
-                Latest change: {row.latestDate} · {row.latestHeadline}
+            <article key={row.key} className="editorial-card editorial-card--strong">
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: '10px', alignItems: 'start' }}>
+                <h2 style={{ fontSize: '16px', margin: 0 }}>
+                  {row.symbol} · {row.name}
+                </h2>
+                <GradeBadge letter={row.overallLetter} size="lg" label="Overall" />
+              </div>
+              <p style={{ margin: '10px 0 8px', fontSize: '13px' }}>Sector: {row.product}</p>
+              <div className="mini-grades" style={{ marginBottom: '10px' }}>
+                <span className="mini-grades__item">
+                  Activity <GradeBadge letter={row.builderActivityLetter} size="sm" />
+                </span>
+                <span className="mini-grades__item">
+                  Utility <GradeBadge letter={row.productUtilityLetter} size="sm" />
+                </span>
+                <span className="mini-grades__item">
+                  Standards <GradeBadge letter={row.builderStandardsLetter} size="sm" />
+                </span>
+              </div>
+              <HolderBadges labels={row.tokenLabels as HolderEconomicsLabel[]} />
+              <p style={{ margin: '10px 0 8px', fontSize: '14px', lineHeight: 1.5 }}>
+                {pickCopy(normie, row.plainEnglish, row.plainEnglishPressroom)}
               </p>
               <p style={{ margin: '0 0 8px', fontSize: '13px' }}>
-                <strong>Shipping:</strong> {row.shipping}
+                Latest: {row.latestDate} · {pickCopy(normie, row.latestHeadline, row.latestHeadlinePressroom)}
               </p>
               <p style={{ margin: '0 0 8px', fontSize: '13px' }}>
-                <strong>Users:</strong> {row.users}
+                <strong>Shipping:</strong> {pickCopy(normie, row.shipping, row.shippingPressroom)}
               </p>
               <p style={{ margin: '0 0 8px', fontSize: '13px' }}>
-                <strong>Required token use:</strong> {row.requiredTokenUse}
+                <strong>Users:</strong> {pickCopy(normie, row.users, row.usersPressroom)}
               </p>
               <p style={{ margin: '0 0 8px', fontSize: '13px' }}>
-                <strong>Unresolved risks:</strong> {row.unresolvedRisks}
+                <strong>Token use:</strong> {row.requiredTokenUse}
               </p>
               <p style={{ margin: '0 0 8px', fontSize: '13px' }}>
-                Software grades: {row.gradesWithheld ? 'withheld / unknown coverage' : 'complete'}
+                <strong>Open question:</strong> {pickCopy(normie, row.unresolvedRisksPlain, row.unresolvedRisks)}
               </p>
-              <p style={{ margin: '0 0 8px', fontSize: '13px' }}>Holder labels: {row.tokenLabels.join(', ')}</p>
-              <p style={{ margin: '0 0 8px', fontSize: '12px', color: 'var(--text-muted)' }}>{row.coverage}</p>
               <Link href={`/tokens/${row.slug}`}>Open report</Link>
             </article>
           ))}
@@ -161,24 +168,18 @@ export default function CompareClient({ options, rows, cutoffLabel }: Props) {
       )}
 
       {chosen.length >= 2 && (
-        <section style={{ marginTop: '20px' }}>
-          <h2 style={{ fontSize: '16px' }}>Differences to notice</h2>
-          <ul style={{ color: 'var(--text-secondary)', lineHeight: 1.6 }}>
+        <section className="editorial-card" style={{ marginTop: '20px' }}>
+          <h2 className="section-title">What stands out</h2>
+          <ul style={{ color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0, paddingLeft: '18px' }}>
             <li>
-              Shipping: all selected projects currently have Builder Activity withheld, so none is ranked above another for code volume.
+              Overall grades:{' '}
+              {chosen.map(row => `${row.symbol} ${row.overallLetter ?? '—'}`).join(' · ')}
             </li>
             <li>
-              Users: Product Utility is withheld for incomplete corroboration. Missing user evidence is not scored as zero.
+              Token use:{' '}
+              {chosen.map(row => `${row.symbol} (${row.tokenLabels.join(', ')})`).join(' · ')}
             </li>
-            <li>
-              Required token use:{' '}
-              {chosen
-                .map(row => `${row.symbol} (${row.tokenLabels.includes('Required') ? 'Required' : 'not Required'})`)
-                .join(' · ')}
-            </li>
-            <li>
-              Unresolved risks stay attached to each project question. They are not collapsed into a single winner.
-            </li>
+            <li>Holder Economics stays beside the software grade. It is never mixed into Overall.</li>
           </ul>
         </section>
       )}

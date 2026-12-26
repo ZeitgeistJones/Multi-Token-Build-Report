@@ -109,7 +109,7 @@ const ROSTER = rosterJson as RosterFile
 
 export const ROSTER_AS_OF = ROSTER.as_of
 export const IDENTITY_CAVEAT =
-  'Public attribution is not legal identity, KYC, endorsement, or a project-wide identity claim.'
+  'This is a public credit, not a legal identity check.'
 
 export const CORE_PROJECTS: CoreProject[] = ROSTER.projects
 export const REFERENCE_REPORTS: ReferenceReport[] = ROSTER.reference_reports
@@ -183,7 +183,7 @@ export function holderEconomicsFor(key: string): HolderEconomicsProfile {
       return {
         labels: ['Required', 'Staking'],
         summary: 'Gnosis xBZZ pays for storage stamps and provides node stake.',
-        caveat: 'A storage reliability fix is not, by itself, a new token requirement.',
+        caveat: 'A storage reliability fix does not add a new token requirement.',
         source: 'https://docs.ethswarm.org/docs/concepts/incentives/redistribution-game/',
       }
     case 'nym':
@@ -191,7 +191,7 @@ export function holderEconomicsFor(key: string): HolderEconomicsProfile {
         labels: ['Staking'],
         summary: 'NYM backs node staking. Nym describes subscription-funded purchases.',
         caveat:
-          'Subscription-funded purchases are described. They are not treated as a proven buyback without dated order evidence.',
+          'Nym describes subscription-funded purchases. That is not treated as a proven buyback without dated order evidence.',
         source: 'https://nym.com/token',
       }
     case 'olas':
@@ -264,6 +264,11 @@ export function whatItIs(key: string): string {
     return 'MATRIOSHKA is kept as a labeled reference report for a Solana market-analysis brain and paper simulation.'
   }
   return 'This project is not in the roster.'
+}
+
+/** Chain is omitted unless chain_bindings or a cited source records it. Bindings are empty in v1. */
+export function documentedChainLabel(_key: string): string | null {
+  return null
 }
 
 export function whyHoldersCare(key: string): string {

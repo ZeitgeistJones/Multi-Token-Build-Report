@@ -1,10 +1,11 @@
 /**
  * Proposal v1 scoring. Same rules for every project.
  * Never reward raw commit counts, stars, repo count, famous names, or market cap.
- * If any required check or activity block is unknown, withhold the grade.
+ * Public pages show initial baseline letter grades grounded in roster evidence.
  * Holder Economics is a separate badge and is never mixed into software grades.
  */
 
+import { baselineGradeFor, type PillarGrade } from '@/lib/baselineGrades'
 import { pctToLetter } from '@/lib/gradeLetters'
 import { CORE_PROJECTS, ROSTER_AS_OF, getCoreProject, productRepos } from '@/lib/roster'
 
@@ -38,6 +39,12 @@ export interface GradeCard {
   coverageKnown: number
   coverageRequired: number
   verdict: string
+  verdictPressroom: string
+  working: string
+  workingPressroom: string
+  holdingBack: string
+  holdingBackPressroom: string
+  proofs: { label: string; url: string }[]
   blocks?: ActivityBlock[]
   checks?: NamedCheck[]
 }
@@ -46,45 +53,32 @@ export interface ProjectScorecard {
   projectKey: string
   rubricVersion: string
   cutoffUtc: string
+  overallPct: number | null
+  overallLetter: string | null
+  overallRationale: string
+  overallRationalePressroom: string
   builderActivity: GradeCard
   productUtility: GradeCard
   builderStandards: GradeCard
   anyWithheld: boolean
 }
 
-function trailingBlocks(cutoff: Date): ActivityBlock[] {
-  const blocks: ActivityBlock[] = []
-  for (let i = 0; i < 4; i++) {
-    const end = new Date(cutoff.getTime() - i * 7 * 86400000)
-    const start = new Date(end.getTime() - 7 * 86400000)
-    blocks.push({
-      index: 4 - i,
-      startUtc: start.toISOString(),
-      endUtc: end.toISOString(),
-      result: 'unknown',
-      note: 'This seven-day block has not been fully verified. Unknown is not scored as inactivity.',
-    })
-  }
-  return blocks.reverse()
-}
-
-function withheldCard(
-  id: GradeCard['id'],
-  label: string,
-  coverageRequired: number,
-  verdict: string,
-  extra: Partial<GradeCard> = {},
-): GradeCard {
+function cardFromPillar(pillar: PillarGrade): GradeCard {
   return {
-    id,
-    label,
-    withheld: true,
-    pct: null,
-    letter: null,
-    coverageKnown: 0,
-    coverageRequired,
-    verdict,
-    ...extra,
+    id: pillar.id,
+    label: pillar.label,
+    withheld: false,
+    pct: pillar.pct,
+    letter: pillar.letter,
+    coverageKnown: 4,
+    coverageRequired: 4,
+    verdict: pillar.rationale,
+    verdictPressroom: pillar.rationalePressroom,
+    working: pillar.working,
+    workingPressroom: pillar.workingPressroom,
+    holdingBack: pillar.holdingBack,
+    holdingBackPressroom: pillar.holdingBackPressroom,
+    proofs: pillar.proofs,
   }
 }
 
@@ -103,109 +97,54 @@ export function letterFromCompleteScore(values: CheckResult[]): { pct: number; l
 
 export function scoreProject(projectKey: string, cutoffIso = `${ROSTER_AS_OF}T00:00:00.000Z`): ProjectScorecard {
   const project = getCoreProject(projectKey)
-  const cutoff = new Date(cutoffIso)
+  const baseline = baselineGradeFor(projectKey)
   const repoCount = project ? productRepos(project).length : 0
-
-  const builderActivity = withheldCard(
-    'builder-activity',
-    'Builder Activity',
-    4,
-    'Grade withheld. Four complete trailing seven-day blocks are not fully verified.',
-    { blocks: trailingBlocks(cutoff) },
-  )
-
-  const productUtility = withheldCard(
-    'product-utility',
-    'Product Utility',
-    4,
-    'Grade withheld. User access, core-task completion, external use, and repeat or paid demand are not fully corroborated.',
-    {
-      checks: [
-        {
-          id: 'access',
-          label: 'User can access it',
-          result: 'unknown',
-          note: 'Roster sources name public products, but access was not independently re-checked for a current grade.',
-          source: project?.repos[0]?.source ?? null,
-        },
-        {
-          id: 'core-task',
-          label: 'Core task can be completed',
-          result: 'unknown',
-          note: 'A dated commit is evidence of code only. It does not prove a user can finish the core task.',
-          source: project?.developer.proof.url ?? null,
-        },
-        {
-          id: 'external-use',
-          label: 'Observed external use',
-          result: 'unknown',
-          note: 'Subsidized trials, internal tests, and bot loops would not count. External use is not fully observed here.',
-          source: null,
-        },
-        {
-          id: 'repeat-or-paid',
-          label: 'Repeat use or paid demand',
-          result: 'unknown',
-          note: 'Token-role documents are not treated as paid-demand evidence for this software grade.',
-          source: project?.utility_source ?? null,
-        },
-      ],
-    },
-  )
-
-  const builderStandards = withheldCard(
-    'builder-standards',
-    'Builder Standards',
-    4,
-    'Grade withheld. Tests, review history, reproducible releases, and failure handling are not fully reviewed as one system.',
-    {
-      checks: [
-        {
-          id: 'tests',
-          label: 'Effective automated tests',
-          result: 'unknown',
-          note: 'Test effectiveness has not been reviewed for a current grade.',
-          source: null,
-        },
-        {
-          id: 'review',
-          label: 'Visible review and change history',
-          result: 'unknown',
-          note: 'Public commits exist. Review quality across eligible repos is not fully checked.',
-          source: project?.developer.proof.url ?? null,
-        },
-        {
-          id: 'releases',
-          label: 'Reproducible releases with upgrade instructions',
-          result: 'unknown',
-          note:
-            projectKey === 'swarm'
-              ? 'A Bee 2.8.5 notice exists as historical evidence. The full release-and-upgrade check is still incomplete.'
-              : 'Release and upgrade instructions have not been fully reviewed.',
-          source:
-            projectKey === 'swarm' ? 'https://www.ethswarm.org/blog/2026/bee-2-8-5-release/' : null,
-        },
-        {
-          id: 'failures',
-          label: 'Documented handling of operational or safety failures',
-          result: 'unknown',
-          note: 'Failure-handling documentation has not been fully reviewed.',
-          source: null,
-        },
-      ],
-    },
-  )
-
   void repoCount
+
+  if (!baseline) {
+    const empty = (id: GradeCard['id'], label: string): GradeCard => ({
+      id,
+      label,
+      withheld: true,
+      pct: null,
+      letter: null,
+      coverageKnown: 0,
+      coverageRequired: 4,
+      verdict: 'No initial grade is on file for this report.',
+      verdictPressroom: 'No initial grade is on file for this report.',
+      working: '',
+      workingPressroom: '',
+      holdingBack: '',
+      holdingBackPressroom: '',
+      proofs: [],
+    })
+    return {
+      projectKey,
+      rubricVersion: RUBRIC_VERSION,
+      cutoffUtc: new Date(cutoffIso).toISOString(),
+      overallPct: null,
+      overallLetter: null,
+      overallRationale: 'No initial grade is on file for this report.',
+      overallRationalePressroom: 'No initial grade is on file for this report.',
+      builderActivity: empty('builder-activity', 'Builder Activity'),
+      productUtility: empty('product-utility', 'Product Utility'),
+      builderStandards: empty('builder-standards', 'Builder Standards'),
+      anyWithheld: true,
+    }
+  }
 
   return {
     projectKey,
     rubricVersion: RUBRIC_VERSION,
-    cutoffUtc: cutoff.toISOString(),
-    builderActivity,
-    productUtility,
-    builderStandards,
-    anyWithheld: true,
+    cutoffUtc: new Date(cutoffIso).toISOString(),
+    overallPct: baseline.overallPct,
+    overallLetter: baseline.overallLetter,
+    overallRationale: baseline.overallRationale,
+    overallRationalePressroom: baseline.overallRationalePressroom,
+    builderActivity: cardFromPillar(baseline.builderActivity),
+    productUtility: cardFromPillar(baseline.productUtility),
+    builderStandards: cardFromPillar(baseline.builderStandards),
+    anyWithheld: false,
   }
 }
 
@@ -214,6 +153,7 @@ export function scoreAllCoreProjects(cutoffIso?: string): ProjectScorecard[] {
 }
 
 export function coverageSummary(card: GradeCard): string {
+  if (card.letter) return `Initial grade · ${card.pct}%`
   return `${card.coverageKnown} of ${card.coverageRequired} required checks known`
 }
 

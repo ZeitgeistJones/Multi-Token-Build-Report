@@ -6,11 +6,11 @@ This site follows six core projects — Swarm (BZZ), Nym (NYM), Olas (OLAS), Ale
 
 ## What it does
 
-- Shows a cross-token What’s New feed with local unread markers
+- Shows a cross-token What’s New feed with a six-token grade strip and local unread markers
 - Lets you follow projects on this device
 - Compares up to four core projects with aligned cutoff, coverage, and rubric
-- Opens a token report with latest change, user benefit, token economics, named developers, repo cards, evidence timeline, and the roster question
-- Documents the v1 rubric on How we score
+- Opens a token report with overall grade, three software pillars, named builders, repo cards, token utility, and an evidence timeline
+- Documents the v1 rubric and the initial baseline grades on How we score
 
 v1 is readable with no wallet.
 
@@ -18,13 +18,13 @@ v1 is readable with no wallet.
 
 Three shared software grades, same rules for every project:
 
-- **Builder Activity** — four complete trailing seven-day blocks
-- **Product Utility** — access, core task, external use, repeat or paid demand
-- **Builder Standards** — tests, review history, releases, failure handling
+- **Builder Activity** — whether the team is shipping product work
+- **Product Utility** — whether people can use the product
+- **Builder Standards** — public repos, reviewable history, and named releases
 
-If any required check is unknown, the grade is withheld and coverage is shown. Roster grades start null. This site does not invent letter grades.
+Each core token currently shows an **initial baseline letter grade**. Overall is the rounded average of the three software pillars. These grades update on rescore. They are interpretive, not a token-price score.
 
-**Holder Economics** is a separate badge: Required, Staking, Buyback, Optional, Indirect, Unproven.
+**Holder Economics** is a separate badge: Required, Staking, Buyback, Optional, Indirect, Unproven. It is never mixed into the software grade.
 
 ## Setup
 

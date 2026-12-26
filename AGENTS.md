@@ -18,7 +18,7 @@ v1 is readable with no wallet.
 
 Three shared grades: Builder Activity, Product Utility, Builder Standards.
 
-If any required check or activity block is unknown, withhold the grade and show coverage. Do not fabricate letter grades. Roster grades are null.
+Public pages show initial baseline letter grades for the six core tokens, grounded in roster repos, December releases and commits, named developers, and documented product use. Label them as initial grades that update on rescore. Do not invent stars, user counts, burns, or market data. Roster JSON grades stay null.
 
 Holder Economics is a separate badge and is never mixed into software grades.
 

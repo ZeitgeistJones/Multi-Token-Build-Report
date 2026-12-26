@@ -91,14 +91,15 @@ export default function NavBar() {
         href="/"
         className="site-masthead"
         style={{
-          fontFamily: 'var(--font-mono)',
-          fontWeight: 500,
-          fontSize: '13px',
-          color: 'var(--accent)',
-          letterSpacing: '0.02em',
+          fontFamily: 'var(--font-display)',
+          fontWeight: 700,
+          fontSize: '16px',
+          color: 'var(--text-primary)',
+          letterSpacing: '-0.02em',
+          textDecoration: 'none',
         }}
       >
-        Multi-Token Build Report
+        The Build Report
       </a>
 
       {isMobile ? (
